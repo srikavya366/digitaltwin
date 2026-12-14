@@ -11,6 +11,7 @@ import os, warnings
 warnings.filterwarnings('ignore')
 import openpyxl
 import lp
+import kpis
 
 SHEETS = ['Settings', 'Nodes', 'Materials', 'BOM', 'Lanes', 'Production',
           'Opening inventory', 'Scheduled receipts', 'Demand', 'Recovery options']
@@ -72,6 +73,7 @@ def read_network(src):
         last=_i(settings.get('Horizon last day'), 14),
         escalation=_f(settings.get('Escalation penalty per unit'), 50000.0),
         currency=_s(settings.get('Currency'), 'USD'),
+        carry_days=_f(settings.get('Carry-over days after horizon'), 0.0),
         nodes={}, materials={}, bom=[], lanes={}, production=[],
         opening=[], receipts=[], demand=[], options=[],
     )
@@ -130,7 +132,9 @@ def read_network(src):
             customer=c, material=m, day=_i(r.get('Day')), qty=_f(r.get('Quantity')),
             tier=_i(r.get('Tier'), 4), price=_f(r.get('Price per unit')),
             vcost=_f(r.get('Variable cost per unit')),
-            penalty=_f(r.get('Penalty per unit per day'))))
+            penalty=_f(r.get('Penalty per unit per day')),
+            lost_share=min(1.0, max(0.0, _f(r.get('Lost share if unmet at end'), 0.0))),
+            weight=_f(r.get('Strategic weight per unit'), 0.0)))
 
     for r in _rows(wb, 'Recovery options'):
         oid = _s(r.get('Option id'))
@@ -138,6 +142,7 @@ def read_network(src):
             continue
         net['options'].append(dict(
             id=oid, label=_s(r.get('Label'), oid),
+            group=_s(r.get('Group'), '') or oid,
             kind=_s(r.get('Type'), 'extra_supply').lower(),
             node=_s(r.get('Target node')), material=_s(r.get('Target material')),
             max_qty=_f(r.get('Maximum quantity'), 0.0),
@@ -193,6 +198,7 @@ def solve(net, use_options=None, label='plan'):
             and (use_options is None or o['id'] in use_options)]
 
     p = lp.problem(f'net_{label}'.replace(' ', '_'))
+    names = {}          # constraint name -> plain words, for the binding report
     pairs = [(n, m) for n in nodes for m in mats]
 
     inv = {(n, m): lp.var_dict(p, f'inv_{n}_{m}', days, 0, None) for n, m in pairs}
@@ -214,7 +220,9 @@ def solve(net, use_options=None, label='plan'):
         k = (d['customer'], d['material'])
         if k not in terms:
             terms[k] = dict(tier=d['tier'], price=d['price'],
-                            vcost=d['vcost'], penalty=d['penalty'])
+                            vcost=d['vcost'], penalty=d['penalty'],
+                            lost_share=d.get('lost_share', 0.0),
+                            weight=d.get('weight', 0.0))
         else:
             terms[k]['tier'] = min(terms[k]['tier'], d['tier'])
 
@@ -269,17 +277,20 @@ def solve(net, use_options=None, label='plan'):
                   + receipts.get((n, m, d), 0.0) + lp.lpSum(extra)
                   - lp.lpSum(depart) - lp.lpSum(used) - lp.lpSum(sold),
                   f'bal_{n}_{m}_{d}')
+            names[f'bal_{n}_{m}_{d}'] = (f'{n} stock of {m} on day {d}', 'bal', d)
 
     for pr in net['production']:
         key = (pr['node'], pr['material'])
         for d in days:
             p += (prod[key][d] <= pr['cap'] + ovt[key][d], f"cap_{key[0]}_{key[1]}_{d}")
+            names[f"cap_{key[0]}_{key[1]}_{d}"] = (f'{key[0]} capacity for {key[1]} on day {d}', 'cap', d)
 
     for lid, l in lanes.items():
         if l['cap'] != float('inf'):
             for d in days:
                 ms = [fv[d] for (ll, mm), fv in flow.items() if ll == lid]
                 p += (lp.lpSum(ms) <= l['cap'], f'lane_{lid}_{d}')
+                names[f'lane_{lid}_{d}'] = (f'lane {lid} on day {d}', 'lane', d)
 
     for k in dem_keys:
         for i, d in enumerate(days):
@@ -297,6 +308,7 @@ def solve(net, use_options=None, label='plan'):
         slack[k] = lp.var(p, f'esc_{k[0]}_{k[1]}', 0, None)
         p += (lp.lpSum(deliver[k][d] for d in days) + slack[k] >= total,
               f'tier1_{k[0]}_{k[1]}')
+        names[f'tier1_{k[0]}_{k[1]}'] = (f'tier-1 commitment to {k[0]}', 'tier1', None)
 
     contrib = lp.lpSum((terms[k]['price'] - terms[k]['vcost']) * deliver[k][d]
                        for k in dem_keys for d in days)
@@ -312,7 +324,15 @@ def solve(net, use_options=None, label='plan'):
         else:
             opt_cost.append(ovar[o['id']] * o['cost'])
     esc = lp.lpSum(net['escalation'] * s for s in slack.values())
-    p += contrib - delay - lane_cost - prod_cost - lp.lpSum(opt_cost) - esc
+    carry = net.get('carry_days', 0.0)
+    term_unit = {k: (terms[k]['lost_share'] * (terms[k]['price'] - terms[k]['vcost'])
+                     + (1 - terms[k]['lost_share']) * terms[k]['penalty'] * carry)
+                 for k in dem_keys}
+    terminal = lp.lpSum(term_unit[k] * backlog[k][days[-1]] for k in dem_keys)
+    # tier 3: governance weight; steers the plan, excluded from every money figure
+    strategic = lp.lpSum(terms[k]['weight'] * deliver[k][d] for k in dem_keys for d in days)
+    p += (contrib - delay - terminal - lane_cost - prod_cost - lp.lpSum(opt_cost) - esc
+          + strategic)
 
     if not lp.solve(p):
         return dict(status='infeasible', label=label)
@@ -328,6 +348,20 @@ def solve(net, use_options=None, label='plan'):
         chosen[o['id']] = (sum(v(ovar[o['id']][d]) for d in days)
                            if o['kind'] == 'overtime' else v(ovar[o['id']]))
     rec_cost = sum(chosen[o['id']] * o['cost'] for o in opts)
+    contribution = sum((terms[k]['price'] - terms[k]['vcost'])
+                       * delivered[f'{k[0]}|{k[1]}'] for k in dem_keys)
+    delay_cost = sum(terms[k]['penalty'] * v(backlog[k][d]) for k in dem_keys for d in days)
+    terminal_cost = sum(term_unit[k] * v(backlog[k][days[-1]]) for k in dem_keys)
+    other_cost = (sum(lanes[lid]['cost'] * v(fv[d]) for (lid, mm), fv in flow.items() for d in days)
+                  + sum(pr['cost'] * v(prod[(pr['node'], pr['material'])][d])
+                        for pr in net['production'] for d in days))
+    risk = {f'{k[0]}|{k[1]}': kpis.segment_risk(
+        {d: dmap.get((k[0], k[1], d), 0.0) for d in days},
+        {d: v(deliver[k][d]) for d in days}, days,
+        terms[k]['price'], terms[k]['price'] - terms[k]['vcost'], terms[k]['lost_share'])
+        for k in dem_keys}
+    cap_days = sorted({names[c][2] for c, pi in duals.items()
+                       if c in names and names[c][1] == 'cap' and abs(pi) > 1e-6})
 
     rows = []
     for d in days:
@@ -347,11 +381,19 @@ def solve(net, use_options=None, label='plan'):
         backlog_end={f'{k[0]}|{k[1]}': v(backlog[k][days[-1]]) for k in dem_keys},
         options=chosen,
         option_labels={o['id']: o['label'] for o in opts},
+        option_groups={o['id']: o['group'] for o in opts},
         recovery_cost=round(rec_cost, 2),
-        contribution=round(sum((terms[k]['price'] - terms[k]['vcost'])
-                               * delivered[f'{k[0]}|{k[1]}'] for k in dem_keys), 2),
-        delay_cost=round(sum(terms[k]['penalty'] * v(backlog[k][d])
-                             for k in dem_keys for d in days), 2),
+        contribution=round(contribution, 2),
+        delay_cost=round(delay_cost, 2),
+        terminal_cost=round(terminal_cost, 2),
+        other_cost=round(other_cost, 2),
+        net=round(contribution - delay_cost - terminal_cost - other_cost - rec_cost, 2),
+        risk=risk, risk_total=kpis.total(risk),
+        capacity_binding_days=cap_days,
+        constraint_names=names,
+        deliver_by_day={f'{k[0]}|{k[1]}': {d: v(deliver[k][d]) for d in days} for k in dem_keys},
+        inventory_close={f'{n}|{m}': v(inv[(n, m)][days[-1]]) for n, m in pairs},
+        produced={f'{n}|{m}': sum(v(pv[d]) for d in days) for (n, m), pv in prod.items()},
         escalation={f'{k[0]}|{k[1]}': v(s) for k, s in slack.items()},
         hard_commitments={f'{k[0]}|{k[1]}': q for k, q in hard.items()},
         objective=round(lp.value(p.objective), 2),
@@ -360,17 +402,13 @@ def solve(net, use_options=None, label='plan'):
 
 
 def binding(result, top=4):
+    """The constraints with the largest shadow prices, in plain words."""
+    names = result.get('constraint_names', {})
     items = [(k, val) for k, val in result.get('duals', {}).items() if abs(val) > 1e-6]
     items.sort(key=lambda kv: -abs(kv[1]))
     out = []
     for name, pi in items[:top]:
-        parts = name.split('_')
-        if parts[0] == 'bal' and len(parts) >= 4:
-            out.append(f'{parts[1]} stock of {parts[2]} on day {parts[-1]} ({pi:,.0f}/unit)')
-        elif parts[0] == 'cap':
-            out.append(f'{parts[1]} capacity day {parts[-1]} ({pi:,.0f}/unit)')
-        elif parts[0] == 'lane':
-            out.append(f'lane {parts[1]} day {parts[-1]} ({pi:,.0f}/unit)')
-        elif parts[0] == 'tier1':
-            out.append(f'tier-1 commitment {parts[1]}')
+        if name in names:
+            text, kind, _ = names[name]
+            out.append(text if kind == 'tier1' else f'{text} ({pi:,.0f}/unit)')
     return '; '.join(out) if out else 'none'

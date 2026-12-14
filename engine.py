@@ -5,6 +5,7 @@ Both run on the same inputs. A scenario is a change to those inputs, nothing mor
 from copy import deepcopy
 import lp
 import config as C
+import kpis
 
 
 # --------------------------------------------------------------- inputs
@@ -15,8 +16,24 @@ def base_inputs():
         capacity={d: C.BUILD_CAPACITY for d in C.HORIZON},
         demand=C.demand_table(),
         recovery=deepcopy(C.RECOVERY),
+        # commercial assumptions travel WITH the inputs, so a slider in one
+        # browser session never changes another session's numbers
+        segments=deepcopy(C.SEGMENTS),
+        pack_kwh=C.PACK_KWH,
         note='baseline',
     )
+
+
+def econ(inp):
+    """Per-segment unit economics for these inputs."""
+    segs, kwh = inp.get('segments', C.SEGMENTS), inp.get('pack_kwh', C.PACK_KWH)
+    return {s: dict(price=C.price(s, segs, kwh), contribution=C.contribution(s, segs, kwh),
+                    penalty=C.penalty_per_day(s, segs, kwh),
+                    terminal=C.terminal_cost_per_pack(s, segs, kwh),
+                    weight=segs[s].get('strategic_weight', 0.0),
+                    lost_share=segs[s].get('lost_share', 0.0),
+                    tier1=segs[s].get('tier1_minimum', 0))
+            for s in segs}
 
 
 def apply_disruption(inp, kind, **kw):
@@ -94,8 +111,10 @@ def simulate(inp, segments=('EV',)):
 
 
 # -------------------------------------------------------------- optimiser
-def optimise(inp, use=('air', 'overtime', 'alternate'), decision_day=None,
-             label='plan'):
+ALL_OPTIONS = ('air', 'overtime', 'alternate', 'reposition')
+
+
+def optimise(inp, use=ALL_OPTIONS, decision_day=None, label='plan'):
     """Time-phased LP. Chooses production, recovery and allocation together.
 
     Returns the plan, the KPIs, and the shadow price of every constraint,
@@ -106,6 +125,8 @@ def optimise(inp, use=('air', 'overtime', 'alternate'), decision_day=None,
     segs = list(inp['demand'].keys())
     days = C.HORIZON
     rec = inp['recovery']
+    rec.setdefault('reposition', deepcopy(C.RECOVERY['reposition']))
+    E = econ(inp)
     p = lp.problem(f'abc_{label}'.replace(' ', '_'))
 
     build = lp.var_dict(p, 'build', days, 0, None)
@@ -123,6 +144,11 @@ def optimise(inp, use=('air', 'overtime', 'alternate'), decision_day=None,
                and rec['alternate']['qualified'] else 0)
     air = lp.var(p, 'air_kits', 0, air_cap)
     alt = lp.var(p, 'alt_kits', 0, alt_cap)
+    rep_cap = (rec['reposition']['max_packs']
+               if 'reposition' in use and rec['reposition']['enabled'] else 0)
+    rep = lp.var(p, 'repo_packs', 0, rep_cap)
+    # trucked to the ABC finished-goods store, then the normal store-to-customer leg
+    rep_day = decision_day + rec['reposition']['lead_days'] + C.LEAD_STORE_TO_CUSTOMER
     short_t1 = {s: lp.var(p, f'tier1_short_{s}', 0, None) for s in segs}
 
     air_day = decision_day + rec['air']['lead_days']
@@ -149,7 +175,8 @@ def optimise(inp, use=('air', 'overtime', 'alternate'), decision_day=None,
         prev = inv_fg[days[i - 1]] if i else 0
         src = days.index(d) - C.LEAD_BUILD_TO_CUSTOMER
         arriving = build[days[src]] if src >= 0 else 0
-        p += (inv_fg[d] == prev + arriving + inp['pipeline'].get(d, 0)
+        moved = rep if d == rep_day else 0
+        p += (inv_fg[d] == prev + arriving + inp['pipeline'].get(d, 0) + moved
               - lp.lpSum(deliver[s][d] for s in segs), f'fg_{d}')
 
     # demand balance
@@ -161,18 +188,22 @@ def optimise(inp, use=('air', 'overtime', 'alternate'), decision_day=None,
 
     # tier-1 hard commitments: never relaxed quietly, only escalated
     for s in segs:
-        m = C.SEGMENTS[s]['tier1_minimum']
+        m = E[s]['tier1']
         if m:
             p += (lp.lpSum(deliver[s][d] for d in days) + short_t1[s] >= m,
                   f'tier1_{s}')
 
-    revenue = lp.lpSum(C.contribution(s) * deliver[s][d] for s in segs for d in days)
-    delay = lp.lpSum(C.penalty_per_day(s) * backlog[s][d] for s in segs for d in days)
+    revenue = lp.lpSum(E[s]['contribution'] * deliver[s][d] for s in segs for d in days)
+    delay = lp.lpSum(E[s]['penalty'] * backlog[s][d] for s in segs for d in days)
+    terminal = lp.lpSum(E[s]['terminal'] * backlog[s][days[-1]] for s in segs)
     cost = (air * rec['air']['premium_per_kit']
             + alt * rec['alternate']['premium_per_kit']
+            + rep * rec['reposition']['cost_per_pack']
             + lp.lpSum(ot[d] * rec['overtime']['cost_per_pack'] for d in days))
     escal = lp.lpSum(C.ESCALATION_PENALTY * short_t1[s] for s in segs)
-    p += revenue - delay - cost - escal
+    # tier 3: governance weight, steers the plan but never enters a reported figure
+    strategic = lp.lpSum(E[s]['weight'] * deliver[s][d] for s in segs for d in days)
+    p += revenue - delay - terminal - cost - escal + strategic
 
     if not lp.solve(p):
         return dict(status='infeasible', label=label)
@@ -189,22 +220,41 @@ def optimise(inp, use=('air', 'overtime', 'alternate'), decision_day=None,
                          marginal_value=round(duals.get(f'fg_{d}', 0.0), 2)))
 
     delivered = {s: sum(val(deliver[s][d]) for d in days) for s in segs}
+    contribution = sum(E[s]['contribution'] * delivered[s] for s in segs)
+    delay_cost = sum(E[s]['penalty'] * val(backlog[s][d]) for s in segs for d in days)
+    terminal_cost = sum(E[s]['terminal'] * val(backlog[s][days[-1]]) for s in segs)
+    recovery_cost = (val(air) * rec['air']['premium_per_kit']
+                     + val(alt) * rec['alternate']['premium_per_kit']
+                     + val(rep) * rec['reposition']['cost_per_pack']
+                     + sum(val(ot[d]) for d in days) * rec['overtime']['cost_per_pack'])
+    risk = {s: kpis.segment_risk(inp['demand'][s],
+                                 {d: val(deliver[s][d]) for d in days}, days,
+                                 E[s]['price'], E[s]['contribution'], E[s]['lost_share'])
+            for s in segs}
+    cap_binding = [d for d in days if abs(duals.get(f'cap_{d}', 0.0)) > 1e-6]
     return dict(
         status='optimal', label=label, note=inp['note'], rows=rows,
-        air_kits=val(air), alt_kits=val(alt),
+        air_kits=val(air), alt_kits=val(alt), repo_packs=val(rep),
         overtime_packs=sum(val(ot[d]) for d in days),
         delivered=delivered, delivered_total=sum(delivered.values()),
         demanded={s: sum(inp['demand'][s].values()) for s in segs},
         backlog_end={s: val(backlog[s][days[-1]]) for s in segs},
         backlog_unit_days={s: sum(val(backlog[s][d]) for d in days) for s in segs},
         tier1_shortfall={s: val(short_t1[s]) for s in segs},
-        contribution=round(sum(C.contribution(s) * delivered[s] for s in segs), 2),
-        delay_cost=round(sum(C.penalty_per_day(s) * val(backlog[s][d])
-                             for s in segs for d in days), 2),
-        recovery_cost=round(val(air) * rec['air']['premium_per_kit']
-                            + val(alt) * rec['alternate']['premium_per_kit']
-                            + sum(val(ot[d]) for d in days)
-                            * rec['overtime']['cost_per_pack'], 2),
+        contribution=round(contribution, 2),
+        delay_cost=round(delay_cost, 2),
+        terminal_cost=round(terminal_cost, 2),
+        recovery_cost=round(recovery_cost, 2),
+        # net value: money only. The strategic weight is excluded on purpose.
+        net=round(contribution - delay_cost - terminal_cost - recovery_cost, 2),
+        risk=risk, risk_total=kpis.total(risk),
+        capacity_binding_days=cap_binding,
         objective=round(lp.value(p.objective), 2),
         duals=duals,
+        # raw plan quantities, for the conservation checks
+        build={d: val(build[d]) for d in days},
+        deliver={s: {d: val(deliver[s][d]) for d in days} for s in segs},
+        fg_close=val(inv_fg[days[-1]]),
+        comp_close={c: val(inv_c[c][days[-1]]) for c in C.COMPONENTS},
+        arrival_days=dict(air=air_day, alternate=alt_day, reposition=rep_day),
     )

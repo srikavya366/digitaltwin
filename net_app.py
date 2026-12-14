@@ -2,33 +2,16 @@
 
     py -m streamlit run net_app.py
 """
-import os, csv, copy, datetime, warnings
+import os, copy, warnings
 warnings.filterwarnings('ignore')
 import pandas as pd
 import streamlit as st
-import netmodel, net_template
+import netmodel, net_template, auditlog
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEMPLATE = os.path.join(HERE, 'network_template.xlsx')
-LOG = os.path.join(HERE, 'network_approval_log.csv')
-LOG_COLS = ['timestamp', 'rec_id', 'scenario', 'actions', 'cost',
-            'binding_constraint', 'status', 'approver', 'override_reason']
 
 st.set_page_config(page_title='Supply network twin', layout='wide')
-
-
-def read_log():
-    return pd.read_csv(LOG) if os.path.exists(LOG) else pd.DataFrame(columns=LOG_COLS)
-
-
-def write_log(row):
-    new = not os.path.exists(LOG)
-    with open(LOG, 'a', newline='', encoding='utf-8') as f:
-        w = csv.DictWriter(f, fieldnames=LOG_COLS)
-        if new:
-            w.writeheader()
-        w.writerow(row)
-
 
 # --------------------------------------------------------------- network
 st.sidebar.title('Your network')
@@ -52,6 +35,9 @@ except ValueError as exc:
 except Exception as exc:
     st.error(f'Could not open that file: {exc}')
     st.stop()
+
+CUR = net.get('currency') or ''
+money = lambda x: f"{CUR} {x:,.0f}".strip()
 
 origin = 'your uploaded network' if up is not None else 'the built-in example network'
 st.sidebar.success(f"{len(net['nodes'])} nodes · {len(net['materials'])} materials · "
@@ -107,29 +93,39 @@ elif kind in ('Slow down a lane', 'Close a lane') and net['lanes']:
         work['lanes'][lid]['lead'] = int(new)
         label = f'Lane {lid} lead time {cur} to {int(new)} days'
 
+disrupted = label != 'No disruption'
+
+# Options that share a Group (e.g. the three components of one air-freight kit)
+# are switched on, and compared, together: one component alone builds nothing.
 st.sidebar.divider()
 st.sidebar.title('Recovery options')
 available = [o for o in net['options'] if o['enabled'] and o['qualified']]
 blocked = [o for o in net['options'] if o['enabled'] and not o['qualified']]
-chosen_ids = [o['id'] for o in available
-              if st.sidebar.checkbox(o['label'], True, key='opt_' + o['id'])]
+groups = {}
+for o in available:
+    groups.setdefault(o['group'], []).append(o['id'])
+chosen_groups = [g for g in groups
+                 if st.sidebar.checkbox(g, True, key='grp_' + g,
+                                        help=', '.join(o['label'] for o in available
+                                                       if o['group'] == g))]
+chosen_ids = [i for g in chosen_groups for i in groups[g]]
 for o in blocked:
     st.sidebar.caption(f"{o['label']} - not qualified, so the model will not use it")
 
 # ---------------------------------------------------------------- solve
 with st.spinner('Solving the network...'):
     base = netmodel.solve(net, use_options=[], label='base')
+    base_best = netmodel.solve(net, use_options=chosen_ids, label='base_best')
     dis = netmodel.solve(work, use_options=[], label='dis')
     rec = netmodel.solve(work, use_options=chosen_ids, label='rec')
 
-if rec['status'] != 'optimal':
+if rec['status'] != 'optimal' or base['status'] != 'optimal' or dis['status'] != 'optimal':
     st.error('No feasible plan. Check capacities, lead times and the horizon.')
     st.stop()
 
-net_val = rec['contribution'] - rec['delay_cost'] - rec['recovery_cost']
-
 st.title('Supply network digital twin')
-st.caption(f'{label}  ·  days {net["first"]} to {net["last"]}  ·  running on {origin}')
+st.caption(f'{label}  ·  days {net["first"]} to {net["last"]}  ·  running on {origin}'
+           f'  ·  money in {CUR or "the workbook currency"}, figures illustrative')
 if up is None:
     st.info('**Running on the built-in example network.** Download the template in the '
             'sidebar, replace the rows with your own nodes, lanes, materials and demand, '
@@ -139,37 +135,55 @@ c = st.columns(5)
 c[0].metric('Delivered', f"{rec['delivered_total']:,.0f}",
             f"{rec['delivered_total'] - dis['delivered_total']:+,.0f} vs no action")
 c[1].metric('Demanded', f"{rec['demanded_total']:,.0f}")
-c[2].metric('Contribution', f"{rec['contribution']:,.0f}")
-c[3].metric('Delay + recovery cost', f"{rec['delay_cost'] + rec['recovery_cost']:,.0f}")
-c[4].metric('Net value', f"{net_val:,.0f}")
+c[2].metric('Revenue at risk', money(rec['risk_total']['revenue_at_risk']),
+            help='Units not delivered on their due date, at price. Exposure, not loss.')
+c[3].metric('Confirmed revenue loss', money(rec['risk_total']['revenue_lost']),
+            help='Units still owed at the end that the customer will not wait for.')
+c[4].metric('Net value', money(rec['net']),
+            help='Contribution less delay penalties, end-of-horizon cost and recovery cost. '
+                 'Strategic weights are excluded.')
 
 esc = {k: v for k, v in rec.get('escalation', {}).items() if v > 0.5}
 if esc:
     st.error('Hard commitments that cannot be met, escalated rather than relaxed: '
-             + ', '.join(f'{k} short by {v:,.0f}' for k, v in esc.items()))
+             + ', '.join(f"{k.split('|')[0]} short by {v:,.0f}" for k, v in esc.items()))
 
-tabs = st.tabs(['Recommendation', 'Options', 'Network', 'Plan', 'Approval log'])
+tabs = st.tabs(['Recommendation', 'Options', 'Money at risk', 'Network', 'Plan',
+                'Approval log'])
 
 with tabs[0]:
+    cover = base['delivered_total'] / max(base['demanded_total'], 1)
+    st.write(f"- Before anything goes wrong the network covers **{cover:.0%}** of demand: "
+             f"{base['delivered_total']:,.0f} of {base['demanded_total']:,.0f} units. "
+             f"That structural shortfall is reported separately from any disruption.")
     lost = base['delivered_total'] - dis['delivered_total']
-    if lost > 0.5:
+    if not disrupted:
+        st.write('- No disruption applied.')
+    elif lost > 0.5:
         st.write(f"- Without action this disruption costs **{lost:,.0f} units**: "
                  f"deliveries fall from {base['delivered_total']:,.0f} to "
                  f"{dis['delivered_total']:,.0f}.")
     else:
-        cover = dis['delivered_total'] / max(dis['demanded_total'], 1)
-        st.write(f"- No disruption applied. The undisturbed network covers "
-                 f"**{cover:.0%}** of demand: {dis['delivered_total']:,.0f} of "
-                 f"{dis['demanded_total']:,.0f} units.")
+        st.write(f"- This disruption does not reduce volume inside the horizon, but it shifts "
+                 f"timing: net value moves by **{money(dis['net'] - base['net'])}**.")
     used = {rec['option_labels'][k]: v for k, v in rec['options'].items() if v > 0.5}
     if used:
         st.write('- Recommended: ' + ', '.join(f'**{k}** {v:,.0f} units'
                                                for k, v in used.items())
-                 + f" at a recovery cost of **{rec['recovery_cost']:,.0f}**, "
-                   f"lifting delivery to {rec['delivered_total']:,.0f} units.")
+                 + f" at a recovery cost of **{money(rec['recovery_cost'])}**, "
+                   f"bringing delivery to {rec['delivered_total']:,.0f} units.")
     else:
         st.write('- No recovery option improves on doing nothing under these settings.')
+    if disrupted:
+        st.write(f"- After recovery the disruption still costs **{money(base_best['net'] - rec['net'])}** "
+                 f"of net value against the best plan with no disruption and the same options. "
+                 f"That is the figure attributable to this event.")
     st.write(f"- Binding constraint: **{netmodel.binding(rec, 3)}**")
+    if rec['capacity_binding_days']:
+        st.write(f"- Production capacity also binds on day(s) "
+                 f"{', '.join(map(str, rec['capacity_binding_days']))}, so overtime can add value.")
+    else:
+        st.write('- Production capacity does not bind anywhere in this plan.')
 
     st.subheader('Delivery by customer')
     rows = [dict(Customer=k.split('|')[0], Material=k.split('|')[1],
@@ -181,8 +195,8 @@ with tabs[0]:
 
 with tabs[1]:
     st.subheader('Each option on the same disrupted state')
-    combos = [([], 'Do nothing')] + [([o['id']], o['label']) for o in available]
-    if len(available) > 1:
+    combos = [([], 'Do nothing')] + [(groups[g], g) for g in groups]
+    if len(chosen_groups) > 1:
         combos.append((chosen_ids, 'Everything selected'))
     out = []
     prog = st.progress(0.0)
@@ -192,17 +206,46 @@ with tabs[1]:
         if r['status'] != 'optimal':
             continue
         out.append(dict(Option=name, Delivered=round(r['delivered_total'], 1),
-                        Contribution=r['contribution'], Delay=r['delay_cost'],
-                        **{'Recovery cost': r['recovery_cost'],
-                           'Net': round(r['contribution'] - r['delay_cost'] - r['recovery_cost'], 2),
+                        Contribution=round(r['contribution']), Delay=round(r['delay_cost']),
+                        **{'End-of-horizon cost': round(r['terminal_cost']),
+                           'Recovery cost': round(r['recovery_cost']),
+                           'Net': round(r['net']),
                            'Escalated': round(sum(r.get('escalation', {}).values()), 1),
                            'Binding constraint': netmodel.binding(r, 2)}))
     prog.empty()
     st.dataframe(pd.DataFrame(out), hide_index=True, width='stretch')
-    st.caption('Every row is solved against the same disrupted network, so the '
-               'comparison is like for like.')
+    st.caption('Every row is solved against the same disrupted network, so the comparison '
+               'is like for like. Options in one group (for example the three components '
+               'of an air-freight kit) are evaluated together.')
 
 with tabs[2]:
+    st.subheader('Revenue at risk, kept apart from confirmed loss')
+    st.caption('Units at risk are those not delivered on their due date, oldest order '
+               'first, each counted once. They split, with nothing counted twice, into '
+               'units recovered late inside the horizon, units carried past the last day, '
+               'and units lost because the customer will not wait.')
+    rk = []
+    for k, r in rec['risk'].items():
+        rk.append({'Customer': k.split('|')[0], 'Units at risk': round(r['units_at_risk']),
+                   'Recovered late': round(r['recovered_late']),
+                   'Carried over': round(r['units_carried']),
+                   'Lost': round(r['units_lost']),
+                   'Revenue at risk': round(r['revenue_at_risk']),
+                   'Confirmed revenue loss': round(r['revenue_lost']),
+                   'Contribution lost': round(r['contribution_lost'])})
+    t = rec['risk_total']
+    rk.append({'Customer': 'Total', 'Units at risk': round(t['units_at_risk']),
+               'Recovered late': round(t['recovered_late']),
+               'Carried over': round(t['units_carried']), 'Lost': round(t['units_lost']),
+               'Revenue at risk': round(t['revenue_at_risk']),
+               'Confirmed revenue loss': round(t['revenue_lost']),
+               'Contribution lost': round(t['contribution_lost'])})
+    st.dataframe(pd.DataFrame(rk), hide_index=True, width='stretch')
+    st.write(f"Without recovery: revenue at risk {money(dis['risk_total']['revenue_at_risk'])}, "
+             f"confirmed loss {money(dis['risk_total']['revenue_lost'])}. With the recommended "
+             f"recovery: {money(t['revenue_at_risk'])} and {money(t['revenue_lost'])}.")
+
+with tabs[3]:
     st.subheader('The network as the model read it')
     a, b = st.columns(2)
     a.write('**Nodes**')
@@ -223,8 +266,16 @@ with tabs[2]:
     st.dataframe(pd.DataFrame([dict(Node=x['node'], Output=x['out'], Input=x['inp'],
                                     **{'Qty per unit': x['qty']}) for x in net['bom']]),
                  hide_index=True, width='stretch')
+    st.write('**Recovery options**')
+    st.dataframe(pd.DataFrame([dict(Group=o['group'], Id=o['id'], Label=o['label'],
+                                    Type=o['kind'], Node=o['node'], Material=o['material'],
+                                    Max=o['max_qty'], **{'Lead days': o['lead'],
+                                                         'Cost per unit': o['cost'],
+                                                         'Qualified': o['qualified']})
+                               for o in net['options']]),
+                 hide_index=True, width='stretch')
 
-with tabs[3]:
+with tabs[4]:
     st.subheader('The plan, period by period')
     st.dataframe(pd.DataFrame(rec['rows']), hide_index=True, width='stretch')
     cum, chart = {}, []
@@ -239,27 +290,34 @@ with tabs[3]:
     st.line_chart(pd.DataFrame(chart).set_index('Day'))
     st.caption('Cumulative delivery by customer.')
 
-with tabs[4]:
+with tabs[5]:
     st.subheader('Approval and override trail')
     actions = ', '.join(f'{rec["option_labels"][k]} {v:,.0f}'
                         for k, v in rec['options'].items() if v > 0.5) or 'no recovery action'
-    st.write(f'**Proposed:** {actions}  ·  **Cost:** {rec["recovery_cost"]:,.0f}')
+    fp, _ = auditlog.fingerprint(work)
+    st.write(f'**Proposed:** {actions}  ·  **Cost:** {money(rec["recovery_cost"])}  ·  '
+             f'**Inputs fingerprint:** `{fp}`')
     who = st.text_input('Approver name')
     why = st.text_area('Override reason (only if overriding)', height=80)
     c1, c2 = st.columns(2)
-    stamp = lambda s, r: dict(
-        timestamp=datetime.datetime.now().isoformat(timespec='seconds'),
-        rec_id=f'NET-{len(read_log()) + 1:03d}', scenario=label, actions=actions,
-        cost=round(rec['recovery_cost'], 2), binding_constraint=netmodel.binding(rec, 1),
-        status=s, approver=who.strip(), override_reason=r)
+
+    def record(status, reason=''):
+        return auditlog.append('net', label, actions, rec['recovery_cost'],
+                               netmodel.binding(rec, 1), status, who.strip(), work, reason)
+
     if c1.button('Approve', type='primary', width='stretch'):
         if not who.strip():
             st.warning('Enter an approver name first.')
         else:
-            write_log(stamp('APPROVED', '')); st.success('Approved and logged.')
+            st.success(f'Approved and logged as {record("APPROVED")}.')
     if c2.button('Override', width='stretch'):
         if not who.strip() or not why.strip():
             st.warning('An override needs both an approver and a reason.')
         else:
-            write_log(stamp('OVERRIDDEN', why.strip())); st.warning('Override logged.')
-    st.dataframe(read_log(), hide_index=True, width='stretch')
+            st.warning(f'Override logged as {record("OVERRIDDEN", why.strip())}.')
+    st.dataframe(auditlog.read('net'), hide_index=True, width='stretch')
+    st.download_button('Download the decision record (CSV, with inputs)',
+                       auditlog.csv_bytes('net'), file_name='decision_record.csv')
+    st.caption('The record is append-only: the database refuses edits and deletes. Each row '
+               'keeps a copy of the inputs it was decided on. On Streamlit Community Cloud '
+               'the disk is wiped when the app sleeps, so download the record after a session.')

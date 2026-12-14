@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+decisions.db
+network_template.xlsx
+ABC_digital_twin_results_new.xlsx

@@ -99,6 +99,10 @@ def write_template(path):
              'Fraction of price per unit per day late.'),
             (f'{s} tier-1 minimum packs', g['tier1_minimum'],
              'Ring-fenced commitment. A shortfall is escalated, never relaxed.'),
+            (f'{s} lost share at end', g['lost_share'],
+             'Share of packs still owed on the last day that the customer will not wait for.'),
+            (f'{s} strategic weight per pack', g['strategic_weight'],
+             'Tier 3 priority set by Supply Planning with Sales. Not money: excluded from all financials.'),
         ]
     for i, (a, b, n) in enumerate(rows, start=2):
         _editable(ws, i, [a, b])
@@ -115,6 +119,9 @@ def write_template(path):
                       C.RECOVERY['alternate']['premium_per_kit'], 1])
     _editable(ws, 4, ['Overtime', C.RECOVERY['overtime']['extra_per_day'], 0,
                       C.RECOVERY['overtime']['cost_per_pack'], 1])
+    _editable(ws, 5, ['Reposition stock', C.RECOVERY['reposition']['max_packs'],
+                      C.RECOVERY['reposition']['lead_days'],
+                      C.RECOVERY['reposition']['cost_per_pack'], 1])
     wb.save(path)
     return path
 
@@ -191,7 +198,8 @@ def read_inputs(src):
             msgs.append(f'commercial: {len(commercial)} parameters')
 
     if 'Recovery' in wb.sheetnames:
-        keymap = {'air freight': 'air', 'alternate supplier': 'alternate', 'overtime': 'overtime'}
+        keymap = {'air freight': 'air', 'alternate supplier': 'alternate',
+                  'overtime': 'overtime', 'reposition stock': 'reposition'}
         for row in wb['Recovery'].iter_rows(min_row=2, values_only=True):
             key = keymap.get(str(row[0]).strip().lower()) if row[0] else None
             if not key:
@@ -201,6 +209,10 @@ def read_inputs(src):
             r['enabled'] = bool(on)
             if key == 'overtime':
                 if mx is not None: r['extra_per_day'] = int(mx)
+                if cost is not None: r['cost_per_pack'] = cost
+            elif key == 'reposition':
+                if mx is not None: r['max_packs'] = int(mx)
+                if lead is not None: r['lead_days'] = int(lead)
                 if cost is not None: r['cost_per_pack'] = cost
             else:
                 if mx is not None: r['max_kits'] = int(mx)
@@ -212,21 +224,24 @@ def read_inputs(src):
     return inp, commercial, msgs
 
 
-def apply_commercial(commercial):
-    """Push uploaded commercial parameters into the live config."""
+def apply_commercial(commercial, inp):
+    """Write uploaded commercial parameters into THESE inputs (never the shared config)."""
     if not commercial:
-        return
+        return inp
     if 'Pack size (kWh)' in commercial:
-        C.PACK_KWH = commercial['Pack size (kWh)']
-    for s in C.SEGMENTS:
+        inp['pack_kwh'] = commercial['Pack size (kWh)']
+    for s in inp['segments']:
         for suffix, field in (('price per kWh', 'price_per_kwh'),
                               ('contribution margin', 'margin'),
                               ('delay penalty per day', 'penalty_pct_per_day'),
-                              ('tier-1 minimum packs', 'tier1_minimum')):
+                              ('tier-1 minimum packs', 'tier1_minimum'),
+                              ('lost share at end', 'lost_share'),
+                              ('strategic weight per pack', 'strategic_weight')):
             k = f'{s} {suffix}'
             if k in commercial:
                 val = commercial[k]
-                C.SEGMENTS[s][field] = int(val) if field == 'tier1_minimum' else val
+                inp['segments'][s][field] = int(val) if field == 'tier1_minimum' else val
+    return inp
 
 
 if __name__ == '__main__':

@@ -43,6 +43,8 @@ SEGMENTS = {
         margin=0.12,
         penalty_pct_per_day=0.0050,     # line-stop exposure, just-in-sequence
         tier1_minimum=1000,             # ring-fenced platform commitment, packs
+        strategic_weight=0.0,           # governance weight per pack, NOT money (see below)
+        lost_share=0.25,                # share of packs still open at day 74 that are lost
         why='Traction pack for a BEV platform, delivered just-in-sequence.',
     ),
     'IND': dict(
@@ -51,6 +53,8 @@ SEGMENTS = {
         margin=0.14,
         penalty_pct_per_day=0.0015,
         tier1_minimum=0,
+        strategic_weight=0.0,
+        lost_share=0.50,                # buys elsewhere if still short after the horizon
         why='Same cell stack in a commercial-vehicle variant. Pays more, tolerates days.',
     ),
     'GRID': dict(
@@ -59,6 +63,8 @@ SEGMENTS = {
         margin=0.10,
         penalty_pct_per_day=0.0005,
         tier1_minimum=0,
+        strategic_weight=0.0,
+        lost_share=0.10,                # project batches slip rather than cancel
         why='Stationary rack variant, no mobility duty cycle. Flexible dates.',
     ),
 }
@@ -69,6 +75,23 @@ SEGMENTS = {
 #   GRID    = 12% of EV horizon volume, delivered in two project batches
 IND_SHARE, GRID_SHARE = 0.20, 0.12
 GRID_BATCH_DAYS = [68, 74]
+
+# Contract tiers (Industry Partner, 13 Nov): 1 hard, 2 soft contractual,
+# 3 strategic, 4 commercial. Tier 1 = tier1_minimum (escalated, never relaxed).
+# Tier 2 = the delay penalty. Tier 3 = strategic_weight: a per-pack priority
+# set by Supply Planning with Sales, added to the objective so a strategic
+# account is served ahead of pure contribution. It is a governance input, not
+# money, so it is EXCLUDED from every reported financial figure. Default 0:
+# the team has not been given a value; the sensitivity run shows where it bites.
+# Tier 4 = contribution, penalties and recovery cost in the objective.
+
+# End of horizon. Packs still owed on day 74 do not vanish. Each segment loses
+# lost_share of them outright (contribution forgone); the rest are carried to
+# the next supply, the day-80 shipment, built and delivered by day 82, so they
+# pay CARRY_DAYS more days of delay penalty. Without this, shorting a customer
+# late in the horizon would look almost free.
+TERMINAL_VALUATION = True
+CARRY_DAYS = 8                  # day 74 -> day 82 (day-80 receipts + 2 days)
 
 ESCALATION_PENALTY = 50_000.0   # per pack of tier-1 shortfall: forces escalation,
                                 # never a quiet relaxation of the commitment
@@ -82,13 +105,24 @@ RECOVERY = dict(
         max_kits=600,               # what a charter can realistically lift
         lead_days=5,                # 3-7 days on major lanes, 2026 published rates
         premium_per_kit=280.0,      # 8x ocean on a $40 base = $320, less the $40 saved
-        label='Air-freight components',
+        # C1 cell modules are lithium-ion (UN3480, Class 9 dangerous goods): by air
+        # they move on cargo aircraft only, at no more than 30% state of charge
+        # (IATA DGR, Packing Instruction 965). Legal but restricted capacity, so
+        # max_kits is a charter assumption and the premium is stress-tested to 16x.
+        label='Air-freight components (cargo aircraft, DG Class 9)',
     ),
     overtime=dict(
         enabled=True,
         extra_per_day=86,           # 294 -> 380 packs a day
         cost_per_pack=120.0,
         label='Overtime at ABC',
+    ),
+    reposition=dict(
+        enabled=True,
+        max_packs=120,              # safety stock held at the second regional DC
+        lead_days=2,                # truck transfer to the ABC finished-goods store
+        cost_per_pack=160.0,        # $60 transfer + $100 premium to rebuild that buffer
+        label='Reposition stock from second DC',
     ),
     alternate=dict(
         enabled=True,
@@ -101,16 +135,26 @@ RECOVERY = dict(
 )
 
 
-def price(seg):
-    return SEGMENTS[seg]['price_per_kwh'] * PACK_KWH
+def price(seg, segs=None, pack_kwh=None):
+    g = (segs or SEGMENTS)[seg]
+    return g['price_per_kwh'] * (pack_kwh or PACK_KWH)
 
 
-def contribution(seg):
-    return price(seg) * SEGMENTS[seg]['margin']
+def contribution(seg, segs=None, pack_kwh=None):
+    return price(seg, segs, pack_kwh) * (segs or SEGMENTS)[seg]['margin']
 
 
-def penalty_per_day(seg):
-    return price(seg) * SEGMENTS[seg]['penalty_pct_per_day']
+def penalty_per_day(seg, segs=None, pack_kwh=None):
+    return price(seg, segs, pack_kwh) * (segs or SEGMENTS)[seg]['penalty_pct_per_day']
+
+
+def terminal_cost_per_pack(seg, segs=None, pack_kwh=None):
+    """What one pack still owed on the last day costs after the horizon."""
+    if not TERMINAL_VALUATION:
+        return 0.0
+    g = (segs or SEGMENTS)[seg]
+    return (g['lost_share'] * contribution(seg, segs, pack_kwh)
+            + (1 - g['lost_share']) * penalty_per_day(seg, segs, pack_kwh) * CARRY_DAYS)
 
 
 def demand_table():

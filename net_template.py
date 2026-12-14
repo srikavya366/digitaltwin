@@ -72,12 +72,22 @@ def write(path):
         ('1  hard commitment. Regulatory, safety-critical or ring-fenced. If it cannot be met the', BLACK),
         ('   model reports the shortfall and escalates. It never relaxes it quietly.', BLACK),
         ('2  soft contractual. Breakable, but the penalty column prices it.', BLACK),
-        ('3  strategic. 4  commercial. Both settled on contribution and penalties.', BLACK),
-        ('Mark individual rows tier 1 to ring-fence just part of a customer\'s volume.', BLACK),
+('3  strategic. Optional Strategic weight per unit: a priority set by Supply Planning', BLACK),
+        ('   with Sales. It steers the plan but is excluded from every money figure.', BLACK),
+        ('4  commercial. Settled on contribution, penalties and recovery cost.', BLACK),
+('Mark individual rows tier 1 to ring-fence just part of a customer\'s volume.', BLACK),
+        ('', None),
+        ('END OF THE HORIZON, on the Demand and Settings sheets', BOLD),
+        ('Units still owed on the last day are not free. Lost share if unmet at end is the part the', BLACK),
+        ('customer will not wait for (its contribution is lost). The rest waits Carry-over days more', BLACK),
+        ('and pays the daily penalty for them. Set both to 0 to switch this off.', BLACK),
         ('', None),
         ('RECOVERY OPTION TYPES', BOLD),
         ('extra_supply   brings extra material to a node after its lead time, at a cost per unit.', BLACK),
-        ('               Covers air freight, alternate suppliers and spot purchases.', BLACK),
+('               Covers air freight, alternate suppliers, spot buys and repositioning stock', BLACK),
+        ('               from another warehouse.', BLACK),
+        ('Group          options sharing a group are switched on and compared together, e.g. the', BLACK),
+        ('               three components of one air-freight kit. Blank means its own group.', BLACK),
         ('overtime       raises production capacity at a node, at a cost per unit.', BLACK),
         ('Set Qualified to 0 for a source that exists but is not approved. The model will not use it.', BLACK),
         ('', None),
@@ -91,7 +101,8 @@ def write(path):
 
     sheet(wb, 'Settings', ['Setting', 'Value'], [
         ['Horizon first day', 61], ['Horizon last day', 74],
-        ['Escalation penalty per unit', 50000], ['Currency', 'USD']],
+        ['Escalation penalty per unit', 50000], ['Currency', 'USD'],
+        ['Carry-over days after horizon', 8]],
         [34, 16])
 
     sheet(wb, 'Nodes', ['Node id', 'Name', 'Type'], [
@@ -100,7 +111,8 @@ def write(path):
         ['STORE', 'ABC finished goods store', 'warehouse'],
         ['EV', 'EV car maker', 'customer'],
         ['IND', 'Industrial buyer', 'customer'],
-        ['GRID', 'Grid storage buyer', 'customer']],
+        ['GRID', 'Grid storage buyer', 'customer'],
+        ['DC2', 'Second regional DC (repositioning source)', 'warehouse']],
         [14, 34, 14], note='Type is a label for readability. Any text is accepted.')
 
     sheet(wb, 'Materials', ['Material id', 'Name'], [
@@ -141,32 +153,46 @@ def write(path):
           [14, 14, 10, 14],
           note='Confirmed arrivals. The day-80 rows land after the horizon and cannot help: that is the point.')
 
+    # ring-fenced EV platform commitment: the first 1,000 packs of the horizon
+    # (52 + 293 + 159 + 496) are tier 1, matching tier1_minimum in config.py
+    EV = (6240, 5491.2, 31.20, 0.25, 0)
+    IND = (7020, 6037.2, 10.53, 0.50, 0)
+    GRID = (5340, 4806, 2.67, 0.10, 0)
     dem = []
     for d in DAYS:
-        dem.append(['EV', 'PACK', d, EV_DEMAND[d], 2, 6240, 5491.2, 31.20])
-    ind_total, per, rem = 601, 601 // 14, 601 % 14
+        q = EV_DEMAND[d]
+        if d < 64:
+            dem.append(['EV', 'PACK', d, q, 1, *EV])
+        elif d == 64:
+            dem.append(['EV', 'PACK', d, 496, 1, *EV])
+            dem.append(['EV', 'PACK', d, q - 496, 2, *EV])
+        else:
+            dem.append(['EV', 'PACK', d, q, 2, *EV])
+    per, rem = 601 // 14, 601 % 14
     for i, d in enumerate(DAYS):
-        dem.append(['IND', 'PACK', d, per + (1 if i < rem else 0), 3, 7020, 6037.2, 10.53])
-    dem.append(['GRID', 'PACK', 68, 180, 4, 5340, 4806, 2.67])
-    dem.append(['GRID', 'PACK', 74, 180, 4, 5340, 4806, 2.67])
+        dem.append(['IND', 'PACK', d, per + (1 if i < rem else 0), 3, *IND])
+    dem.append(['GRID', 'PACK', 68, 180, 4, *GRID])
+    dem.append(['GRID', 'PACK', 74, 180, 4, *GRID])
     sheet(wb, 'Demand', ['Customer node', 'Material', 'Day', 'Quantity', 'Tier',
                          'Price per unit', 'Variable cost per unit',
-                         'Penalty per unit per day'], dem,
-          [16, 12, 9, 12, 8, 15, 19, 19],
+                         'Penalty per unit per day', 'Lost share if unmet at end',
+                         'Strategic weight per unit'], dem,
+          [16, 12, 9, 12, 8, 15, 19, 19, 20, 20],
           note='Tier 1 rows are hard commitments. See the Read me sheet.')
 
     sheet(wb, 'Recovery options',
           ['Option id', 'Label', 'Type', 'Target node', 'Target material',
-           'Maximum quantity', 'Lead days', 'Cost per unit', 'Enabled', 'Qualified'],
-          [['AIR_C1', 'Air-freight cell modules', 'extra_supply', 'PLANT', 'C1', 6000, 5, 28, 1, 1],
-           ['AIR_C2', 'Air-freight cooling plates', 'extra_supply', 'PLANT', 'C2', 3600, 5, 28, 1, 1],
-           ['AIR_C3', 'Air-freight structural members', 'extra_supply', 'PLANT', 'C3', 2400, 5, 28, 1, 1],
-           ['ALT_C1', 'Alternate supplier, cell modules', 'extra_supply', 'PLANT', 'C1', 4000, 4, 45, 1, 1],
-           ['ALT_C2', 'Alternate supplier, cooling plates', 'extra_supply', 'PLANT', 'C2', 2400, 4, 45, 1, 1],
-           ['ALT_C3', 'Alternate supplier, structural', 'extra_supply', 'PLANT', 'C3', 1600, 4, 45, 1, 1],
-           ['OT_PLANT', 'Overtime at the plant', 'overtime', 'PLANT', 'PACK', 86, 0, 120, 1, 1]],
-          [13, 32, 15, 13, 15, 17, 12, 14, 10, 11],
-          note='extra_supply quantities are in units of the target material, not finished packs.')
+           'Maximum quantity', 'Lead days', 'Cost per unit', 'Enabled', 'Qualified', 'Group'],
+          [['AIR_C1', 'Air-freight cell modules (DG Class 9, cargo aircraft)', 'extra_supply', 'PLANT', 'C1', 6000, 5, 14, 1, 1, 'Air freight'],
+           ['AIR_C2', 'Air-freight cooling plates', 'extra_supply', 'PLANT', 'C2', 3600, 5, 14, 1, 1, 'Air freight'],
+           ['AIR_C3', 'Air-freight structural members', 'extra_supply', 'PLANT', 'C3', 2400, 5, 14, 1, 1, 'Air freight'],
+           ['ALT_C1', 'Alternate supplier, cell modules', 'extra_supply', 'PLANT', 'C1', 4000, 4, 22.5, 1, 1, 'Alternate supplier'],
+           ['ALT_C2', 'Alternate supplier, cooling plates', 'extra_supply', 'PLANT', 'C2', 2400, 4, 22.5, 1, 1, 'Alternate supplier'],
+           ['ALT_C3', 'Alternate supplier, structural', 'extra_supply', 'PLANT', 'C3', 1600, 4, 22.5, 1, 1, 'Alternate supplier'],
+           ['REPO_DC2', 'Reposition packs from second DC', 'extra_supply', 'STORE', 'PACK', 120, 2, 160, 1, 1, 'Reposition stock'],
+           ['OT_PLANT', 'Overtime at the plant', 'overtime', 'PLANT', 'PACK', 86, 0, 120, 1, 1, 'Overtime']],
+          [13, 40, 15, 13, 15, 17, 12, 14, 10, 11, 20],
+          note='extra_supply quantities and costs are per unit of the target material, not per pack: a pack needs 10 + 6 + 4 = 20 components, so $14 a component is $280 a kit.')
 
     wb.save(path)
     return path

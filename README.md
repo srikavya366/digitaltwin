@@ -1,3 +1,21 @@
+# One app, two pages
+
+`app.py` and `net_app.py` are now identical thin entry points. Whichever one
+Streamlit runs, you get the same app with a page switcher at the top of the
+sidebar:
+
+* **ABC case** - the project's story: allocation against naive rules, money at
+  risk, sensitivity. Seven tabs.
+* **Any network** - upload a workbook describing any network and plan it.
+
+So a single deployed app carries everything; there is no need for two.
+
+    py -m streamlit run app.py
+
+The pages themselves are `page_abc.py` and `page_network.py`. Only the entry
+file may call `st.set_page_config`, which is why the page files no longer do.
+`ui.py` holds the shared number and table formatting.
+
 # ABC Components digital twin
 
 Team 13 | IIM Udaipur GSCM 2026-27 | Industry partner: Infosys

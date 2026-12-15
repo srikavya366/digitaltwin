@@ -1,0 +1,4 @@
+date,type,scope,severity,duration_days,source_system,description,confidence,url
+2026-12-14,capacity,unlocated,0.35,0,GDELT DOC 2.0,Power rationing reported in manufacturing province,0.28,https://example.com/c
+2026-12-13,logistics,Load port,0.72,11,GDELT DOC 2.0,Berth backlog builds at major export terminal,0.45,https://example.com/a
+2026-12-11,supply,Supplier region,0.88,18,USGS FDSN,"M6.2 earthquake, 140 km from Supplier region",0.95,https://example.com/b

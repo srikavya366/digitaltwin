@@ -45,6 +45,42 @@ EPISODES = [
 ]
 
 
+MODE = 'synthetic'
+SOURCE_NOTE = 'Four invented episodes. Nothing here was observed.'
+
+
+def _load_manifest():
+    """If realhistory.py has written a manifest, generate THAT span instead.
+
+    This keeps every process consistent. detect.py and daily.py read START,
+    DAYS and EPISODES from this module, so overriding them here means they
+    line up with whatever is actually in data/ without any of them knowing
+    where it came from.
+    """
+    global START, DAYS, EPISODES, MODE, SOURCE_NOTE
+    path = os.path.join(OUT, 'history_manifest.json')
+    if not os.path.exists(path):
+        return
+    try:
+        import json
+        with open(path, encoding='utf-8') as f:
+            m = json.load(f)
+        START = dt.date.fromisoformat(m['start'])
+        DAYS = int(m['days'])
+        EPISODES = m['episodes']
+        for e in EPISODES:                      # JSON has lists; the code wants tuples
+            for k in ('extra_lead', 'short', 'uplift', 'downtime'):
+                if k in e and isinstance(e[k], list):
+                    e[k] = tuple(e[k])
+        MODE = m.get('mode', 'real-event')
+        SOURCE_NOTE = m.get('note', '')
+    except Exception as exc:                    # a broken manifest must not hide itself
+        print(f'history: ignoring data/history_manifest.json ({exc})')
+
+
+_load_manifest()
+
+
 def episode_on(i, kind):
     for e in EPISODES:
         if e['kind'] == kind and e['start'] <= i < e['start'] + e['length']:
@@ -234,6 +270,45 @@ def disruptions(rng, lane_rows, production_rows, quality_rows):
     return rows
 
 
+# -------------------------------------------------------------- eta updates
+def eta_updates(rng, receipt_rows):
+    """What a visibility platform would have reported while the ship was at sea.
+
+    A tracker does not hand you an arrival date. It hands you an ETA, revised
+    every few days as the voyage progresses. That revision trail is the part
+    with real value: a worsening ETA is visible while the vessel is still
+    mid-ocean, days or weeks before any shipment is actually late.
+
+    Delay is revealed progressively, not all at once. The exponent below makes
+    roughly half of an eventual delay visible by a third of the way through,
+    which is how congestion behaves: a ship sitting at anchor is observable
+    long before it misses its berth.
+    """
+    rows = []
+    for r in receipt_rows:
+        ordered = dt.date.fromisoformat(r[0])
+        po, lane, mat = r[1], r[9], r[4]
+        promised = dt.date.fromisoformat(r[6])
+        actual = dt.date.fromisoformat(r[7])
+        planned_days = (promised - ordered).days
+        actual_days = (actual - ordered).days
+        delay = actual_days - planned_days
+        step = 4
+        for t in range(step, actual_days + 1, step):
+            revealed = min(1.0, (t / max(1, actual_days)) ** 0.6)
+            noise = rng.gauss(0, 0.8) if delay else rng.gauss(0, 0.4)
+            eta_days = planned_days + delay * revealed + noise
+            eta = ordered + dt.timedelta(days=int(round(eta_days)))
+            rows.append([
+                po, lane, mat, r[0],
+                (ordered + dt.timedelta(days=t)).isoformat(),
+                eta.isoformat(), promised.isoformat(),
+                round(eta_days - planned_days, 1),
+                max(0, actual_days - t),
+            ])
+    return rows
+
+
 def build(seed=SEED):
     rng = random.Random(seed)
     dem, _ = demand(rng)
@@ -242,6 +317,7 @@ def build(seed=SEED):
     qual = quality(rng)
     inv = inventory(rng, rec, prod)
     dis = disruptions(rng, lanes, prod, qual)
+    etas = eta_updates(rng, rec)
 
     written = [
         _write('demand_history.csv', dem,
@@ -263,6 +339,9 @@ def build(seed=SEED):
         _write('disruption_log.csv', dis,
                ['date', 'type', 'scope', 'severity', 'duration_days',
                 'source_system', 'description']),
+        _write('eta_updates.csv', etas,
+               ['po_id', 'lane', 'material', 'order_date', 'observed_on',
+                'eta_date', 'promised_arrival', 'drift_days', 'days_to_arrival']),
     ]
     return written
 

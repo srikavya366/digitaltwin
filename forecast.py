@@ -215,10 +215,21 @@ def disruption_rates(as_of=None):
     by = defaultdict(list)
     for r in rows:
         by[r['type']].append(float(r['duration_days'] or 0))
-    return {k: dict(events=len(v), per_90_days=round(len(v) * 90 / span, 1),
-                    mean_duration_days=round(sum(v) / len(v), 2),
-                    worst_duration_days=round(max(v), 2))
-            for k, v in by.items()}
+    out = {}
+    for k, v in by.items():
+        # A disruption that runs for months is not an episode, it is a new
+        # baseline. Averaging it in with week-long events makes the mean
+        # meaningless, so sustained events are counted and reported apart.
+        sustained = [d for d in v if d >= 90]
+        episodic = [d for d in v if d < 90]
+        out[k] = dict(
+            events=len(v), span_days=span,
+            per_90_days=round(len(v) * 90 / span, 2),
+            mean_duration_days=round(sum(episodic) / len(episodic), 2) if episodic else 0.0,
+            worst_duration_days=round(max(episodic), 2) if episodic else 0.0,
+            sustained=len(sustained),
+            sustained_days=round(max(sustained), 0) if sustained else 0)
+    return out
 
 
 def capacity_availability(as_of=None):
@@ -277,8 +288,13 @@ if __name__ == '__main__':
               f"p95 {v['p95']}  worst {v['worst']}  on-time {v['on_time_rate']:.0%}")
     print('\nDISRUPTION RATES')
     for k, v in disruption_rates().items():
-        print(f"  {k:10s} {v['per_90_days']:5.1f} per 90 days, "
-              f"mean {v['mean_duration_days']} days, worst {v['worst_duration_days']}")
+        line = (f"  {k:10s} {v['events']:4d} events in {v['span_days']}d "
+                f"({v['per_90_days']:.2f} per 90d), episodic mean "
+                f"{v['mean_duration_days']:.1f}d, worst {v['worst_duration_days']:.0f}d")
+        if v['sustained']:
+            line += (f"  + {v['sustained']} sustained event(s) of up to "
+                     f"{v['sustained_days']:.0f} days, excluded from the mean")
+        print(line)
     print('\nCAPACITY AVAILABILITY', capacity_availability())
     print('\nDEMAND METHOD SELECTED BY BACKTEST, 14 days ahead, rolling origin')
     ser, _ = demand_series()

@@ -69,6 +69,17 @@ def features():
         if i is not None:
             inv[r['material']][i] += float(r['on_hand'])
 
+    # What the visibility platform is saying about ships still at sea.
+    # This is the only signal that can move BEFORE a shipment is actually late.
+    drift = [[] for _ in range(n)]
+    try:
+        for r in _read('eta_updates.csv'):
+            i = idx.get(_d(r['observed_on']))
+            if i is not None and int(r['days_to_arrival']) > 0:
+                drift[i].append(float(r['drift_days']))
+    except FileNotFoundError:
+        pass
+
     quality = [0.0] * n
     for r in _read('quality_events.csv'):
         i = idx.get(_d(r['date']))
@@ -80,7 +91,7 @@ def features():
 
     names = ['demand', 'arrivals', 'lateness', 'short_rate', 'built',
              'downtime', 'inv_C1', 'inv_C2', 'inv_C3', 'inv_PACK', 'quality',
-             'cover_days', 'backlog_proxy']
+             'cover_days', 'backlog_proxy', 'eta_drift', 'eta_worsening']
     rows = []
     for i in range(n):
         burn = max(1.0, mean(built[max(0, i - 13):i + 1], 1.0))
@@ -91,6 +102,8 @@ def features():
             inv['C1'][i], inv['C2'][i], inv['C3'][i], inv['PACK'][i],
             quality[i], cover,
             max(0.0, demand[i] - built[i]),
+            mean(drift[i]),
+            float(sum(1 for x in drift[i] if x > 2.0)),
         ])
     return days, names, rows
 
@@ -270,4 +283,65 @@ def warning_time():
         print(f"{r['name'][:33]:34s}{r['detected_on'].isoformat():>12s}"
               f"{(hit.isoformat() if hit else '--'):>14s}"
               f"{(str(w) + 'd' if w is not None else '--'):>10s}")
+    return out
+
+
+# ---------------------------------------------------------------- tripwire
+def eta_alarm(sigma=2.5, window=14):
+    """A single-signal tripwire on ETA drift. TESTED AND REJECTED - kept so the
+    idea is not re-invented.
+
+    The reasoning looked sound: the PCA detector reduces fifteen signals to two
+    components, so a move in any one is diluted; a dedicated tripwire on the lane
+    should be sharper and could fire while every ship is still at sea.
+
+    It is not. Measured against the five real episodes it misses four of them at
+    2.5 sigma, and loosening the threshold only picks them up later than the
+    full detector already does. Using the 90th percentile of drift instead of the
+    mean, on the theory that a congestion event moves the tail first, does not
+    rescue it either.
+
+    The reason is worth understanding, because it argues FOR the design we have.
+    Background congestion on this lane is autocorrelated and frequent, so a normal
+    day already carries about 3 days of mean drift and 5 at the 90th percentile.
+    An episode adds 5 to 16 days on top of that, and only to newly ordered
+    shipments, so a single signal cannot separate episode from background.
+
+    The PCA detector succeeds on the same data because it uses the COMBINATION:
+    drift rising WHILE inventory falls WHILE the short-ship rate climbs is
+    distinctive. Drift rising on its own is not. Adding eta_drift as a feature
+    improved the full detector on three of five episodes and halved its false
+    alarm rate; promoting it to a tripwire of its own made it worse.
+    """
+    days, names, raw = features()
+    j = names.index('eta_drift')
+    series = [r[j] for r in raw]
+    ok = normal_mask(len(series))
+    base = [series[i] for i in range(len(series)) if ok[i]]
+    mu = sum(base) / len(base)
+    sd = (sum((x - mu) ** 2 for x in base) / max(1, len(base) - 1)) ** 0.5
+    thr = mu + sigma * sd
+
+    smooth, flags = [], []
+    for i in range(len(series)):
+        chunk = series[max(0, i - window + 1):i + 1]
+        v = sum(chunk) / len(chunk)
+        smooth.append(v)
+        flags.append(v > thr)
+
+    fa = sum(1 for i in range(len(series)) if ok[i] and flags[i])
+    print(f'ETA-drift tripwire: baseline {mu:.2f}d, threshold {thr:.2f}d, '
+          f'false alarms {fa} ({100.0*fa/max(1,sum(ok)):.2f}%)')
+    print(f"{'episode':34s}{'begins':>12s}{'tripwire':>12s}{'lag':>6s}")
+    out = []
+    for name, kind, s, t in episode_windows():
+        lag = None
+        for i in range(s, min(len(series), t + SHADOW)):
+            if flags[i]:
+                lag = i - s
+                break
+        when = days[s + lag].isoformat() if lag is not None else 'missed'
+        out.append((name, lag))
+        print(f"{name[:33]:34s}{days[s].isoformat():>12s}{when:>12s}"
+              f"{(str(lag) + 'd' if lag is not None else '--'):>6s}")
     return out

@@ -15,17 +15,19 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 usd = lambda x: f"-${-x:,.0f}" if x < 0 else f"${x:,.0f}"
 
 # ------------------------------------------------------------- sidebar
-st.sidebar.title('Inputs')
+st.sidebar.title('Set up the run')
+st.sidebar.caption('Three steps. The plan re-solves the moment anything changes — '
+                   'there is no button to press.')
+
+# --- step 1 ------------------------------------------------------------
+st.sidebar.markdown('### 1 · Your numbers')
 
 TEMPLATE = os.path.join(HERE, 'inputs_template.xlsx')
 if not os.path.exists(TEMPLATE):
     inputs_io.write_template(TEMPLATE)
-with open(TEMPLATE, 'rb') as fh:
-    st.sidebar.download_button('Download the inputs template', fh.read(),
-                               file_name='inputs_template.xlsx', width='stretch')
 
 uploaded_file = st.sidebar.file_uploader(
-    'Upload your filled-in workbook', type=['xlsx'],
+    'Upload a filled-in workbook', type=['xlsx'],
     help='Arrivals, demand, capacity, commercial assumptions and recovery options. '
          'Any sheet you leave out keeps the source value.')
 
@@ -40,38 +42,46 @@ if uploaded_file is not None:
     except Exception as exc:
         st.sidebar.error(f'Could not read that workbook: {exc}')
 
+if not uploaded:
+    with open(TEMPLATE, 'rb') as fh:
+        st.sidebar.download_button('Download the blank template', fh.read(),
+                                   file_name='inputs_template.xlsx', width='stretch')
+    st.sidebar.caption('Or skip this — the published source dataset is loaded already.')
+
 # Every run starts from a fresh copy. Sliders change THIS copy only, so two
 # people using the app at once never change each other's numbers.
 base = deepcopy(uploaded_inputs) if uploaded else engine.base_inputs()
 
-st.sidebar.divider()
-st.sidebar.title('Scenario')
-mode = st.sidebar.radio('Define the disruption',
-                        ['No disruption', 'From an alert', 'Set it manually'])
+# --- step 2 ------------------------------------------------------------
+st.sidebar.markdown('### 2 · What went wrong')
+mode = st.sidebar.radio('How do you want to describe it?',
+                        ['Nothing — show the baseline',
+                         'Paste an alert and let the agent read it',
+                         'Set it myself'],
+                        label_visibility='collapsed')
 
 scenario = None
 scenario_label = 'Baseline, no disruption'
 
-if mode == 'From an alert':
+if mode.startswith('Paste'):
     txt = st.sidebar.text_area(
         'Paste the alert',
         'Customs have placed an export licence hold on the shipment due day 66. '
         'Expected to clear in 6 days.', height=110)
     parsed = agent.parse_alert(txt)
     if parsed:
-        st.sidebar.success(f"Agent reads this as: {parsed['reading']}")
+        st.sidebar.success(f"Read as: {parsed['reading']}")
         scenario = parsed
         scenario_label = parsed['reading']
     else:
-        st.sidebar.warning('The agent could not turn this into a scenario. '
-                           'Use "Set it manually".')
+        st.sidebar.warning('The agent could not turn this into a scenario. Use "Set it myself".')
 
-elif mode == 'Set it manually':
-    kind = st.sidebar.selectbox('Disruption type',
+elif mode.startswith('Set it myself'):
+    kind = st.sidebar.selectbox('Type',
                                 ['shipment_delay', 'capacity_cut', 'material_shortage'],
-                                format_func={'shipment_delay': 'Shipment delayed',
-                                             'capacity_cut': 'Plant capacity cut',
-                                             'material_shortage': 'Short shipment or quality rejection'}.get)
+                                format_func={'shipment_delay': 'A shipment is late',
+                                             'capacity_cut': 'The plant loses capacity',
+                                             'material_shortage': 'A receipt is short or rejected'}.get)
     if kind == 'shipment_delay':
         frm = st.sidebar.selectbox('Shipment due on day', [61, 66, 73], index=1)
         to = st.sidebar.slider('Now arriving on day', frm, 85, min(frm + 6, 85))
@@ -79,29 +89,32 @@ elif mode == 'Set it manually':
         scenario_label = f'Shipment due day {frm} arrives day {to}'
     elif kind == 'capacity_cut':
         a, b = st.sidebar.slider('Days affected', C.FIRST, C.LAST, (63, 65))
-        sev = st.sidebar.slider('Severity', 0.0, 1.0, 0.30, 0.05)
+        sev = st.sidebar.slider('How much capacity is lost', 0.0, 1.0, 0.30, 0.05)
         scenario = dict(kind='capacity_cut', start=a, end=b, severity=sev)
         scenario_label = f'Capacity down {sev:.0%}, days {a}-{b}'
     else:
         day = st.sidebar.selectbox('Receipt on day', [61, 66, 73], index=1)
         comp = st.sidebar.selectbox('Component', C.COMPONENTS)
-        sev = st.sidebar.slider('Shortfall', 0.0, 1.0, 0.50, 0.05)
+        sev = st.sidebar.slider('How much is missing', 0.0, 1.0, 0.50, 0.05)
         scenario = dict(kind='material_shortage', day=day, component=comp, severity=sev)
         scenario_label = f'{comp} receipt day {day} down {sev:.0%}'
 
-st.sidebar.divider()
-st.sidebar.subheader('Recovery options available')
-use_air = st.sidebar.checkbox('Air freight (cargo aircraft, DG Class 9)', True)
+# --- step 3 ------------------------------------------------------------
+st.sidebar.markdown('### 3 · What we are allowed to do')
+st.sidebar.caption('Untick anything that is not available this week.')
+use_air = st.sidebar.checkbox('Air freight', True,
+                              help='Cargo aircraft only, DG Class 9 — lithium cells cannot fly passenger.')
 use_alt = st.sidebar.checkbox('Alternate supplier', True)
-use_rep = st.sidebar.checkbox('Reposition stock from second DC', True)
-use_ot = st.sidebar.checkbox('Overtime', True)
+use_rep = st.sidebar.checkbox('Reposition stock from the second DC', True)
+use_ot = st.sidebar.checkbox('Overtime at the plant', True)
 
 R = base['recovery']
+st.sidebar.divider()
 if uploaded:
-    st.sidebar.caption('Recovery and commercial parameters are coming from your uploaded '
-                       'workbook, so the sliders are off.')
+    st.sidebar.caption('Recovery and commercial parameters come from your workbook, '
+                       'so the sliders below are switched off.')
 else:
-    with st.sidebar.expander('Recovery parameters', expanded=False):
+    with st.sidebar.expander('Change the recovery assumptions'):
         R['air']['premium_per_kit'] = st.slider('Air premium, $/kit', 100, 900, int(R['air']['premium_per_kit']), 20)
         R['air']['lead_days'] = st.slider('Air lead time, days', 1, 20, R['air']['lead_days'])
         R['air']['max_kits'] = st.slider('Air capacity, kits', 0, 1500, R['air']['max_kits'], 50)
@@ -110,16 +123,17 @@ else:
         R['reposition']['max_packs'] = st.slider('Packs at the second DC', 0, 400, R['reposition']['max_packs'], 10)
         R['reposition']['cost_per_pack'] = st.slider('Repositioning cost, $/pack', 50, 600, int(R['reposition']['cost_per_pack']), 10)
     G = base['segments']
-    with st.sidebar.expander('Commercial assumptions'):
+    with st.sidebar.expander('Change the commercial assumptions'):
+        st.caption('Illustrative values with documented rationale. No client ratios are used.')
         G['EV']['margin'] = st.slider('EV margin', 0.02, 0.30, G['EV']['margin'], 0.01)
         G['IND']['margin'] = st.slider('Industrial margin', 0.02, 0.30, G['IND']['margin'], 0.01)
         G['EV']['penalty_pct_per_day'] = st.slider(
             'EV delay penalty, % of price per day', 0.000, 0.030,
             G['EV']['penalty_pct_per_day'], 0.001, format='%.3f')
         G['EV']['tier1_minimum'] = st.slider(
-            'EV ring-fenced commitment (tier 1), packs', 0, 3000, G['EV']['tier1_minimum'], 100)
+            'EV ring-fenced commitment, packs', 0, 3000, G['EV']['tier1_minimum'], 100)
         G['EV']['strategic_weight'] = st.slider(
-            'EV strategic weight (tier 3), $/pack', 0, 1000, int(G['EV']['strategic_weight']), 25,
+            'EV strategic weight, $/pack', 0, 1000, int(G['EV']['strategic_weight']), 25,
             help='A priority set by Supply Planning with Sales. It steers the plan towards the '
                  'strategic account but is not money, so it is excluded from every reported figure.')
         G['EV']['lost_share'] = st.slider(
@@ -152,41 +166,100 @@ routing = agent.route_approval(rec)
 st.title('ABC Components supply network digital twin')
 st.caption(f'{scenario_label}  ·  planning horizon days {C.FIRST} to {C.LAST}  ·  '
            + ('inputs from your uploaded workbook'
-              if uploaded else 'inputs from the source dataset')
-           + '  ·  money in USD, figures illustrative, see the assumptions register')
+              if uploaded else 'inputs from the published source dataset')
+           + '  ·  money in USD, figures illustrative')
 
-if uploaded:
-    st.success('**Running on your uploaded workbook.** Loaded ' + ', '.join(upload_msgs)
-               + '. Remove the file in the sidebar to go back to the source dataset.')
-else:
-    st.info('**Running on the published source dataset.** '
-            'Download the inputs template in the sidebar, edit the yellow cells and '
-            'upload it to drive the model with your own numbers. There is no button to '
-            'press - the plan re-solves the moment anything changes.')
-
-cols = st.columns(5)
-cols[0].metric('Packs delivered', f"{rec['delivered_total']:,.0f}",
-               f"{rec['delivered_total'] - disrupted['delivered_total']:+,.0f} vs no action")
-cols[1].metric('Revenue at risk', ui.short_money(rec['risk_total']['revenue_at_risk']),
-               help='Packs not delivered on their due date, at price. Exposure, not loss. '
-                    'Exactly ' + ui.exact_money(rec['risk_total']['revenue_at_risk']) + '.')
-cols[2].metric('Confirmed loss', ui.short_money(rec['risk_total']['revenue_lost']),
-               help='Packs still owed on day 74 that the customer will not wait for. '
-                    'Exactly ' + ui.exact_money(rec['risk_total']['revenue_lost']) + '.')
-cols[3].metric('Recovery cost', ui.short_money(rec['recovery_cost']),
-               help='Exactly ' + ui.exact_money(rec['recovery_cost']) + '.')
-cols[4].metric('Net value', ui.short_money(rec['net']),
-               f"{rec['net'] - disrupted['net']:+,.0f} vs no action",
-               help='Contribution less delay penalties, end-of-horizon cost and recovery cost. '
-                    'The strategic weight is excluded. Exactly '
-                    + ui.exact_money(rec['net']) + '.')
-
+# ---- the answer, in one sentence -------------------------------------
+gain = rec['delivered_total'] - disrupted['delivered_total']
+value = rec['net'] - disrupted['net']
 short = sum(rec['tier1_shortfall'].values())
-if short > 0.5:
-    st.error(f'Tier-1 commitment short by {short:,.0f} packs. Escalated, not relaxed.')
 
-tabs = st.tabs(['Recommendation', 'Options', 'Allocation', 'Money at risk',
-                'Sensitivity', 'Plan', 'Approval log'])
+with st.container(border=True):
+    if not scenario:
+        st.markdown(f"#### Nothing is wrong. The plan delivers "
+                    f"**{baseline['delivered_total']:,.0f} packs** over the next "
+                    f"{len(C.HORIZON)} days.")
+        if rec['delivered_total'] > baseline['delivered_total'] + 0.5:
+            st.caption(
+                f"Switch the supply levers off in step 3 and that is the number. Left on, the "
+                f"plan reaches {rec['delivered_total']:,.0f} packs, because at these prices more "
+                f"components are worth buying even when nothing is wrong. "
+                f"Describe a disruption in step 2 to see what changes.")
+        else:
+            st.caption('Describe a disruption in step 2 of the sidebar to see what changes.')
+    elif gain < 0.5:
+        st.markdown(f"#### No action helps. Delivery stays at "
+                    f"**{rec['delivered_total']:,.0f} packs**.")
+        st.caption('Every available lever is either at its ceiling or costs more than it returns.')
+    else:
+        st.markdown(
+            f"#### Doing nothing delivers **{disrupted['delivered_total']:,.0f} packs**. "
+            f"The recommended actions deliver **{rec['delivered_total']:,.0f}** — "
+            f"**{gain:,.0f} more** — for {ui.short_money(rec['recovery_cost'])}, "
+            f"worth **{ui.short_money(value)}** more overall.")
+        st.caption(f"Approval needed from: {', '.join(routing['approvers'])}. "
+                   f"Details in **What should we do?** below.")
+
+    if short > 0.5:
+        st.error(f'The tier-1 commitment is short by {short:,.0f} packs. '
+                 f'This is escalated, never quietly relaxed — a human has to decide.')
+
+# ---- the numbers ------------------------------------------------------
+vs = 'vs doing nothing' if scenario else 'vs no recovery actions'
+cols = st.columns(3)
+cols[0].metric('Packs delivered', f"{rec['delivered_total']:,.0f}",
+               f"{gain:+,.0f} {vs}")
+cols[1].metric('Net value', ui.short_money(rec['net']),
+               f"{value:+,.0f} {vs}",
+               help='Contribution less delay penalties, end-of-horizon cost and recovery cost. '
+                    'The strategic weight is excluded. Exactly ' + ui.exact_money(rec['net']) + '.')
+cols[2].metric('What recovery costs', ui.short_money(rec['recovery_cost']),
+               help='Exactly ' + ui.exact_money(rec['recovery_cost']) + '.')
+
+cols = st.columns(3)
+cols[0].metric('Revenue at risk', ui.short_money(rec['risk_total']['revenue_at_risk']),
+               help='Packs not delivered on their due date, at price. This is exposure you can '
+                    'still recover, not money lost. Exactly '
+                    + ui.exact_money(rec['risk_total']['revenue_at_risk']) + '.')
+cols[1].metric('Confirmed loss', ui.short_money(rec['risk_total']['revenue_lost']),
+               help='Packs still owed on day 74 that the customer will not wait for. '
+                    'This is gone. Exactly '
+                    + ui.exact_money(rec['risk_total']['revenue_lost']) + '.')
+bind_txt = S.binding_constraints(rec, top=1)
+if bind_txt and bind_txt != 'none' and ' (' in bind_txt:
+    bind_name, _, bind_price = bind_txt.partition(' (')
+    bind_price = bind_price.rstrip(')')
+else:
+    bind_name, bind_price = (bind_txt or 'none'), ''
+cols[2].metric('What is stopping us', bind_price or '—',
+               help='The constraint the plan runs into first, and what one more unit of it '
+                    'would be worth. This is a shadow price: it falls out of the solved '
+                    'problem and is the ceiling on what to pay to expedite.')
+cols[2].caption(bind_name)
+
+with st.expander('New here? How to read this page'):
+    st.markdown("""
+**The idea.** When there are not enough components to serve every customer, this works out
+who gets what, on which day, and what that choice costs.
+
+**The three states.** *Baseline* is nothing going wrong. *Doing nothing* is the disruption
+with no response. *Recommended* is the disruption with the best set of actions. The tabs
+below compare them.
+
+**Words you will meet**
+
+| Term | What it means |
+| --- | --- |
+| Binding constraint | The thing you run out of first. The number beside it is what one more unit would be worth. |
+| Revenue at risk | Exposure you can still recover by acting. Not a loss. |
+| Confirmed loss | Orders the customer will not wait for. Gone. |
+| Tier 1 | A hard contractual commitment. Never traded away quietly. |
+| End-of-horizon cost | What packs still owed on the last day cost you afterwards. |
+""")
+
+tabs = st.tabs(['What should we do?', 'What are the choices?',
+                'Better than a simple rule?', 'What is at risk?',
+                'How sure are we?', 'The day-by-day plan', 'Sign-off'])
 
 with tabs[0]:
     st.subheader('What the twin recommends')

@@ -1,0 +1,63 @@
+{
+  "start": "2021-01-01",
+  "days": 2175,
+  "episodes": [
+    {
+      "name": "Suez Canal blockage (Ever Given)",
+      "kind": "logistics",
+      "start": 81,
+      "length": 32,
+      "note": "Canal blocked 23-29 March 2021, six days and seven hours. Over 430 vessels queued; congestion effects ran for weeks afterwards.",
+      "extra_lead": [
+        6,
+        14
+      ]
+    },
+    {
+      "name": "Yantian port closure",
+      "kind": "logistics",
+      "start": 144,
+      "length": 30,
+      "note": "Operations suspended after a COVID outbreak; partial closure ran over two weeks. Maersk reported delays of up to 16 days.",
+      "extra_lead": [
+        10,
+        16
+      ]
+    },
+    {
+      "name": "Vietnam factory closures",
+      "kind": "supply",
+      "start": 181,
+      "length": 60,
+      "note": "An outbreak closed factories in Vietnam from July 2021. Modelled as confirmed orders arriving short rather than cancelled.",
+      "short": [
+        0.2,
+        0.5
+      ]
+    },
+    {
+      "name": "Ningbo Meishan terminal closure",
+      "kind": "logistics",
+      "start": 222,
+      "length": 16,
+      "note": "Partial closure of the port of Ningbo in August 2021.",
+      "extra_lead": [
+        5,
+        11
+      ]
+    },
+    {
+      "name": "Red Sea diversions",
+      "kind": "logistics",
+      "start": 1078,
+      "length": 400,
+      "note": "Sustained rerouting around the Cape of Good Hope from December 2023. Lead-time penalty reflects the longer routing, not a one-off delay.",
+      "extra_lead": [
+        10,
+        14
+      ]
+    }
+  ],
+  "mode": "real-event",
+  "note": "Event timeline from public reporting; operational response generated. See data/PROVENANCE.md."
+}

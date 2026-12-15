@@ -1,7 +1,7 @@
 """The planning page. One page, two ways to get a network into it.
 
 The ABC case IS a network - the generic engine solves it from a workbook and
-returns the same 1,451 / 798 / 1,884. Splitting them into two pages exposed
+returns the same 1,451 / 798 / 2,004. Splitting them into two pages exposed
 an implementation detail (two engines) as a navigation choice, which is not
 the user's problem. So the choice moved to the top of the sidebar.
 

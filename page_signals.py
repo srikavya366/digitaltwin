@@ -29,8 +29,15 @@ st.caption('Is today normal, and is anything on its way? Nothing on this page '
 
 
 # ------------------------------------------------------------- internal
+def _data_stamp():
+    """Changes whenever the history is regenerated, so the cache cannot go stale."""
+    names = ('demand_history.csv', 'eta_updates.csv', 'history_manifest.json')
+    return tuple(os.path.getmtime(os.path.join(DATA, n)) if os.path.exists(os.path.join(DATA, n)) else 0
+                 for n in names)
+
+
 @st.cache_data(show_spinner='Training the detector on normal days…')
-def _detect():
+def _detect(stamp):
     import detect
     days, errs, flags, results, det = detect.run(verbose=False)
     ok = detect.normal_mask(len(days))
@@ -48,11 +55,11 @@ def _detect():
 
 
 st.subheader('Internal detector')
-st.caption('Thirteen daily signals from our own data, reduced to two principal '
+st.caption('Fifteen daily signals from our own data, reduced to two principal '
            'components. A day is flagged when it cannot be reconstructed.')
 
 try:
-    rows, meta = _detect()
+    rows, meta = _detect(_data_stamp())
 except Exception as e:
     st.error(f'The detector could not run: {e}')
     st.caption('Run `py history.py` first — the detector needs the files in data/.')
@@ -68,14 +75,19 @@ else:
         st.warning('The most recent scored day does not look normal. '
                    'Check the plan before relying on it.')
 
-    st.markdown('**How it performed on the four planted episodes**')
+    st.markdown(f'**How it performed on the {len(rows)} known episodes**')
     ui.table(pd.DataFrame(rows))
     caught = [r for r in rows if r['Lag (days)'] is not None]
     if caught:
         mean_lag = sum(r['Lag (days)'] for r in caught) / len(caught)
-        st.caption(f'{len(caught)} of {len(rows)} caught, mean lag {mean_lag:.1f} days. '
-                   'These are our own generated episodes, so read this as a sanity '
-                   'check rather than a claim about live performance.')
+        running = [r for r in caught if (r['Lag (days)'] or 0) <= 7]
+        st.caption(
+            f'{len(caught)} of {len(rows)} have an alarm, mean lag {mean_lag:.1f} days, '
+            f'but only {len(running)} were flagged within a week of starting. Origin '
+            'events (a factory or terminal closing) show at once; lane events (a canal, '
+            'a reroute) reach our numbers only when late ships arrive. The dates are '
+            'real, the operational data around them is simulated, so read this as a '
+            'sanity check rather than a claim about live performance.')
 
 st.divider()
 
@@ -144,5 +156,6 @@ st.divider()
 st.caption(
     'Why these are kept apart: the internal detector is high-confidence and '
     'always located, but only moves once a disruption has reached our numbers. '
-    'External sources are noisier, yet can move first. On the July supplier '
-    'fire the internal detector flagged day 7; a news item could appear on day 1.')
+    'External sources are noisier, yet can move first. The Suez blockage took the '
+    'internal detector 33 days, because the lane is 20 days long; a news item was '
+    'available the same week it happened.')

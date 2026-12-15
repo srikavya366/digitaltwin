@@ -77,7 +77,14 @@ def _get(url, parse_json=True):
     req = urllib.request.Request(url, headers={'User-Agent': UA})
     with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
         raw = r.read().decode('utf-8', 'replace')
-    return json.loads(raw) if parse_json else raw
+    if not parse_json:
+        return raw
+    try:
+        return json.loads(raw)
+    except json.JSONDecodeError:
+        # Some APIs (GDELT among them) answer a bad query with plain text and
+        # HTTP 200. Treating that as "no results" would hide a broken query.
+        raise ValueError(f'not JSON from {url[:60]}...: {raw[:160]!r}')
 
 
 def _km(lat1, lon1, lat2, lon2):
@@ -127,7 +134,7 @@ def usgs(days=7, min_mag=5.0):
         mag = p.get('mag') or 0
         # severity: M5 barely matters, M7+ closes things for weeks
         sev = max(0.0, min(1.0, (mag - 4.5) / 2.5))
-        when = dt.datetime.utcfromtimestamp((p.get('time') or 0) / 1000).date().isoformat()
+        when = dt.datetime.fromtimestamp((p.get('time') or 0) / 1000, tz=dt.timezone.utc).date().isoformat()
         out.append(_row(when, w['kind'], w['name'], sev,
                         max(1, int(sev * 21)), 'USGS FDSN',
                         f"M{mag} earthquake, {int(d)} km from {w['name']}: {p.get('place')}",
@@ -140,7 +147,7 @@ def gdelt(timespan='7d', per_query=40):
     """News matching the disruption rules. Keyless; 65 languages."""
     out, seen = [], set()
     for kind, weight, phrases in NEWS_RULES:
-        query = ' OR '.join(f'"{p}"' for p in phrases)
+        query = '(' + ' OR '.join(f'"{p}"' for p in phrases) + ')'
         q = urllib.parse.urlencode(dict(query=query, mode='artlist', format='json',
                                         maxrecords=per_query, timespan=timespan,
                                         sort='datedesc'))
@@ -230,10 +237,13 @@ def _pw_fields(rows):
 def portwatch(days=60):
     """Chokepoint transit counts, flagged when they fall below their own baseline."""
     since = dt.date.today() - dt.timedelta(days=days)
-    where = f"date >= DATE '{since.isoformat()}'"
-    q = urllib.parse.urlencode({'where': where, 'outFields': '*',
+    # The date field's name is discovered from the rows, not assumed, so the
+    # server-side filter is left open and the window is applied client-side.
+    # Chokepoint data is small (~30 rows a day), so this costs little.
+    q = urllib.parse.urlencode({'where': '1=1', 'outFields': '*',
                                 'outSR': '4326', 'f': 'json',
-                                'resultRecordCount': 2000})
+                                'resultRecordCount': 2000,
+                                'orderByFields': 'OBJECTID DESC'})
     data = _get(PW_BASE + '?' + q)
     feats = data.get('features') or []
     rows = [f.get('attributes') or {} for f in feats]
@@ -253,8 +263,10 @@ def portwatch(days=60):
         raw, val = r.get(kdate), r.get(kcount)
         if raw is None or val is None:
             continue
-        when = (dt.datetime.utcfromtimestamp(raw / 1000).date() if isinstance(raw, (int, float))
+        when = (dt.datetime.fromtimestamp(raw / 1000, tz=dt.timezone.utc).date() if isinstance(raw, (int, float))
                 else dt.date.fromisoformat(str(raw)[:10]))
+        if when < since:
+            continue
         series.setdefault(nm, []).append((when, float(val)))
 
     out = []

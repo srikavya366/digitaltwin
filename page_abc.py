@@ -231,6 +231,11 @@ if bind_txt and bind_txt != 'none' and ' (' in bind_txt:
     bind_price = bind_price.rstrip(')')
 else:
     bind_name, bind_price = (bind_txt or 'none'), ''
+# A dual above the escalation charge is the forcing device talking, not a price.
+_num = bind_price.replace('$', '').split('/')[0].replace(',', '')
+if _num.replace('.', '', 1).isdigit() and float(_num) >= C.ESCALATION_PENALTY / 2:
+    bind_price = 'Tier-1 breach'
+    bind_name = 'escalated - no price applies until a human decides'
 cols[2].metric('What is stopping us', bind_price or '—',
                help='The constraint the plan runs into first, and what one more unit of it '
                     'would be worth. This is a shadow price: it falls out of the solved '

@@ -1,9 +1,8 @@
 date,type,scope,severity,duration_days,source_system,description
+2021-01-02,quality,PLANT C1,0.0967,3,QMS hold notice,"reject rate 9.7% on 672 units, 3-day hold"
 2021-01-03,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2021-01-06,capacity,PLANT,0.18,1,MES downtime record,"planned maintenance, 4.3 hours lost"
-2021-01-07,quality,PLANT C2,0.1764,2,QMS hold notice,"reject rate 17.6% on 867 units, 2-day hold"
 2021-01-10,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2021-01-13,quality,PLANT C2,0.218,2,QMS hold notice,"reject rate 21.8% on 975 units, 2-day hold"
+2021-01-12,quality,PLANT C1,0.0714,2,QMS hold notice,"reject rate 7.1% on 2490 units, 2-day hold"
 2021-01-14,logistics,lane L_C2,10,10,carrier milestone feed,L_C2 running 10 days beyond the planned 20
 2021-01-17,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2021-01-21,logistics,lane L_C3,17,17,carrier milestone feed,L_C3 running 17 days beyond the planned 20
@@ -13,13 +12,12 @@ date,type,scope,severity,duration_days,source_system,description
 2021-01-28,logistics,lane L_C2,16,16,carrier milestone feed,L_C2 running 16 days beyond the planned 20
 2021-01-31,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2021-02-07,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2021-02-08,quality,PLANT C3,0.0714,2,QMS hold notice,"reject rate 7.1% on 2490 units, 2-day hold"
 2021-02-14,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2021-02-15,capacity,PLANT,0.32,1,MES downtime record,"labour shortage, 7.7 hours lost"
 2021-02-21,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2021-02-22,logistics,lane L_C2,15,15,carrier milestone feed,L_C2 running 15 days beyond the planned 20
 2021-02-22,logistics,lane L_C3,10,10,carrier milestone feed,L_C3 running 10 days beyond the planned 20
 2021-02-28,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2021-03-04,quality,PLANT C3,0.0865,1,QMS hold notice,"reject rate 8.6% on 2961 units, 1-day hold"
 2021-03-07,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2021-03-11,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
 2021-03-11,logistics,lane L_C3,18,18,carrier milestone feed,L_C3 running 18 days beyond the planned 20
@@ -34,17 +32,17 @@ date,type,scope,severity,duration_days,source_system,description
 2021-03-29,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
 2021-04-01,logistics,lane L_C1,10,10,carrier milestone feed,L_C1 running 10 days beyond the planned 20
 2021-04-01,logistics,lane L_C2,14,14,carrier milestone feed,L_C2 running 14 days beyond the planned 20
-2021-04-01,quality,PLANT C2,0.0865,1,QMS hold notice,"reject rate 8.6% on 2961 units, 1-day hold"
-2021-04-02,capacity,PLANT,0.37,1,MES downtime record,"planned maintenance, 8.8 hours lost"
 2021-04-04,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2021-04-05,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
 2021-04-05,logistics,lane L_C2,11,11,carrier milestone feed,L_C2 running 11 days beyond the planned 20
 2021-04-08,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
 2021-04-08,logistics,lane L_C3,13,13,carrier milestone feed,L_C3 running 13 days beyond the planned 20
 2021-04-11,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2021-04-11,quality,PLANT C3,0.0614,2,QMS hold notice,"reject rate 6.1% on 1296 units, 2-day hold"
 2021-04-12,logistics,lane L_C1,17,17,carrier milestone feed,L_C1 running 17 days beyond the planned 20
 2021-04-12,logistics,lane L_C2,26,26,carrier milestone feed,L_C2 running 26 days beyond the planned 20
 2021-04-12,logistics,lane L_C3,9,9,carrier milestone feed,L_C3 running 9 days beyond the planned 20
+2021-04-14,capacity,PLANT,0.32,1,MES downtime record,"labour shortage, 7.6 hours lost"
 2021-04-15,logistics,lane L_C1,11,11,carrier milestone feed,L_C1 running 11 days beyond the planned 20
 2021-04-15,logistics,lane L_C2,14,14,carrier milestone feed,L_C2 running 14 days beyond the planned 20
 2021-04-15,logistics,lane L_C3,9,9,carrier milestone feed,L_C3 running 9 days beyond the planned 20
@@ -53,14 +51,14 @@ date,type,scope,severity,duration_days,source_system,description
 2021-04-19,logistics,lane L_C2,14,14,carrier milestone feed,L_C2 running 14 days beyond the planned 20
 2021-04-22,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
 2021-04-22,logistics,lane L_C2,17,17,carrier milestone feed,L_C2 running 17 days beyond the planned 20
+2021-04-22,capacity,PLANT,0.4,1,MES downtime record,"power interruption, 9.7 hours lost"
 2021-04-25,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2021-04-28,capacity,PLANT,0.37,1,MES downtime record,"tooling changeover, 8.8 hours lost"
+2021-04-30,capacity,PLANT,0.34,1,MES downtime record,"power interruption, 8.2 hours lost"
 2021-05-02,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2021-05-03,capacity,PLANT,0.19,1,MES downtime record,"material starvation, 4.6 hours lost"
 2021-05-09,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2021-05-09,quality,PLANT C2,0.0614,2,QMS hold notice,"reject rate 6.1% on 1296 units, 2-day hold"
 2021-05-16,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2021-05-23,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2021-05-24,capacity,PLANT,0.22,1,MES downtime record,"power interruption, 5.3 hours lost"
 2021-05-25,logistics,Yantian port closure,1.0,30,risk monitoring feed,Operations suspended after a COVID outbreak; partial closure ran over two weeks. Maersk reported delays of up to 16 days.
 2021-05-27,logistics,lane L_C1,12,12,carrier milestone feed,L_C1 running 12 days beyond the planned 20
 2021-05-27,logistics,lane L_C2,18,18,carrier milestone feed,L_C2 running 18 days beyond the planned 20
@@ -72,18 +70,21 @@ date,type,scope,severity,duration_days,source_system,description
 2021-06-03,logistics,lane L_C1,22,22,carrier milestone feed,L_C1 running 22 days beyond the planned 20
 2021-06-03,logistics,lane L_C2,17,17,carrier milestone feed,L_C2 running 17 days beyond the planned 20
 2021-06-03,logistics,lane L_C3,18,18,carrier milestone feed,L_C3 running 18 days beyond the planned 20
+2021-06-05,capacity,PLANT,0.34,1,MES downtime record,"line fault, 8.1 hours lost"
 2021-06-06,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2021-06-07,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
 2021-06-07,logistics,lane L_C2,15,15,carrier milestone feed,L_C2 running 15 days beyond the planned 20
 2021-06-07,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
+2021-06-07,quality,PLANT C2,0.2156,2,QMS hold notice,"reject rate 21.6% on 2786 units, 2-day hold"
 2021-06-10,logistics,lane L_C1,17,17,carrier milestone feed,L_C1 running 17 days beyond the planned 20
 2021-06-10,logistics,lane L_C2,17,17,carrier milestone feed,L_C2 running 17 days beyond the planned 20
 2021-06-10,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
-2021-06-11,capacity,PLANT,0.36,1,MES downtime record,"tooling changeover, 8.7 hours lost"
 2021-06-13,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2021-06-13,quality,PLANT C1,0.1826,2,QMS hold notice,"reject rate 18.3% on 2500 units, 2-day hold"
 2021-06-14,logistics,lane L_C1,12,12,carrier milestone feed,L_C1 running 12 days beyond the planned 20
 2021-06-14,logistics,lane L_C2,11,11,carrier milestone feed,L_C2 running 11 days beyond the planned 20
 2021-06-14,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
+2021-06-14,quality,PLANT C3,0.1074,5,QMS hold notice,"reject rate 10.7% on 2057 units, 5-day hold"
 2021-06-17,logistics,lane L_C1,12,12,carrier milestone feed,L_C1 running 12 days beyond the planned 20
 2021-06-17,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
 2021-06-17,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
@@ -93,14 +94,13 @@ date,type,scope,severity,duration_days,source_system,description
 2021-06-21,logistics,lane L_C3,17,17,carrier milestone feed,L_C3 running 17 days beyond the planned 20
 2021-06-27,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2021-07-01,supply,Vietnam factory closures,1.0,60,risk monitoring feed,An outbreak closed factories in Vietnam from July 2021. Modelled as confirmed orders arriving short rather than cancelled.
+2021-07-02,capacity,PLANT,0.31,1,MES downtime record,"labour shortage, 7.5 hours lost"
+2021-07-02,quality,PLANT C3,0.2464,1,QMS hold notice,"reject rate 24.6% on 892 units, 1-day hold"
 2021-07-04,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2021-07-05,quality,PLANT C1,0.2156,2,QMS hold notice,"reject rate 21.6% on 2786 units, 2-day hold"
-2021-07-10,quality,PLANT C3,0.1826,2,QMS hold notice,"reject rate 18.3% on 2500 units, 2-day hold"
 2021-07-11,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2021-07-12,quality,PLANT C2,0.1074,5,QMS hold notice,"reject rate 10.7% on 2057 units, 5-day hold"
 2021-07-18,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2021-07-25,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2021-07-30,quality,PLANT C2,0.2464,1,QMS hold notice,"reject rate 24.6% on 892 units, 1-day hold"
+2021-07-25,quality,PLANT C1,0.2177,5,QMS hold notice,"reject rate 21.8% on 2050 units, 5-day hold"
 2021-08-01,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2021-08-05,logistics,lane L_C1,17,17,carrier milestone feed,L_C1 running 17 days beyond the planned 20
 2021-08-08,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
@@ -108,31 +108,31 @@ date,type,scope,severity,duration_days,source_system,description
 2021-08-12,logistics,lane L_C1,12,12,carrier milestone feed,L_C1 running 12 days beyond the planned 20
 2021-08-12,logistics,lane L_C2,26,26,carrier milestone feed,L_C2 running 26 days beyond the planned 20
 2021-08-12,logistics,lane L_C3,11,11,carrier milestone feed,L_C3 running 11 days beyond the planned 20
+2021-08-14,capacity,PLANT,0.35,1,MES downtime record,"line fault, 8.5 hours lost"
 2021-08-15,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2021-08-16,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
 2021-08-16,logistics,lane L_C3,29,29,carrier milestone feed,L_C3 running 29 days beyond the planned 20
-2021-08-16,capacity,PLANT,0.27,1,MES downtime record,"power interruption, 6.5 hours lost"
-2021-08-18,capacity,PLANT,0.33,1,MES downtime record,"tooling changeover, 7.9 hours lost"
 2021-08-19,logistics,lane L_C2,18,18,carrier milestone feed,L_C2 running 18 days beyond the planned 20
 2021-08-19,logistics,lane L_C3,10,10,carrier milestone feed,L_C3 running 10 days beyond the planned 20
-2021-08-21,quality,PLANT C3,0.2177,5,QMS hold notice,"reject rate 21.8% on 2050 units, 5-day hold"
 2021-08-22,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2021-08-23,logistics,lane L_C2,11,11,carrier milestone feed,L_C2 running 11 days beyond the planned 20
 2021-08-26,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
 2021-08-29,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2021-08-30,logistics,lane L_C1,20,20,carrier milestone feed,L_C1 running 20 days beyond the planned 20
-2021-09-03,capacity,PLANT,0.2,1,MES downtime record,"tooling changeover, 4.7 hours lost"
 2021-09-05,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2021-09-12,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2021-09-16,logistics,lane L_C2,16,16,carrier milestone feed,L_C2 running 16 days beyond the planned 20
 2021-09-19,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2021-09-25,quality,PLANT C1,0.2041,2,QMS hold notice,"reject rate 20.4% on 2314 units, 2-day hold"
 2021-09-26,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2021-09-30,logistics,lane L_C2,19,19,carrier milestone feed,L_C2 running 19 days beyond the planned 20
 2021-10-03,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2021-10-04,capacity,PLANT,0.21,1,MES downtime record,"labour shortage, 5.0 hours lost"
 2021-10-10,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2021-10-14,logistics,lane L_C3,10,10,carrier milestone feed,L_C3 running 10 days beyond the planned 20
+2021-10-16,capacity,PLANT,0.25,1,MES downtime record,"labour shortage, 6.1 hours lost"
 2021-10-17,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2021-10-22,quality,PLANT C3,0.2041,2,QMS hold notice,"reject rate 20.4% on 2314 units, 2-day hold"
+2021-10-17,quality,PLANT C2,0.1257,1,QMS hold notice,"reject rate 12.6% on 1650 units, 1-day hold"
 2021-10-24,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2021-10-25,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
 2021-10-25,logistics,lane L_C2,20,20,carrier milestone feed,L_C2 running 20 days beyond the planned 20
@@ -141,876 +141,931 @@ date,type,scope,severity,duration_days,source_system,description
 2021-11-01,logistics,lane L_C2,18,18,carrier milestone feed,L_C2 running 18 days beyond the planned 20
 2021-11-07,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2021-11-14,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2021-11-14,quality,PLANT C1,0.1257,1,QMS hold notice,"reject rate 12.6% on 1650 units, 1-day hold"
 2021-11-15,logistics,lane L_C1,10,10,carrier milestone feed,L_C1 running 10 days beyond the planned 20
 2021-11-21,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2021-11-22,quality,PLANT C2,0.1683,1,QMS hold notice,"reject rate 16.8% on 2956 units, 1-day hold"
 2021-11-25,logistics,lane L_C3,17,17,carrier milestone feed,L_C3 running 17 days beyond the planned 20
 2021-11-28,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2021-11-29,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
+2021-12-03,capacity,PLANT,0.4,1,MES downtime record,"power interruption, 9.7 hours lost"
 2021-12-05,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2021-12-12,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2021-12-16,logistics,lane L_C3,13,13,carrier milestone feed,L_C3 running 13 days beyond the planned 20
-2021-12-17,capacity,PLANT,0.32,1,MES downtime record,"labour shortage, 7.6 hours lost"
 2021-12-19,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2021-12-20,quality,PLANT C1,0.1683,1,QMS hold notice,"reject rate 16.8% on 2956 units, 1-day hold"
-2021-12-25,capacity,PLANT,0.4,1,MES downtime record,"power interruption, 9.7 hours lost"
 2021-12-26,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2021-12-27,logistics,lane L_C3,9,9,carrier milestone feed,L_C3 running 9 days beyond the planned 20
 2021-12-30,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
 2022-01-02,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2022-01-03,capacity,PLANT,0.34,1,MES downtime record,"power interruption, 8.2 hours lost"
 2022-01-06,logistics,lane L_C3,19,19,carrier milestone feed,L_C3 running 19 days beyond the planned 20
 2022-01-09,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2022-01-11,quality,PLANT C2,0.0534,3,QMS hold notice,"reject rate 5.3% on 2192 units, 3-day hold"
 2022-01-16,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2022-01-17,logistics,lane L_C2,16,16,carrier milestone feed,L_C2 running 16 days beyond the planned 20
 2022-01-23,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2022-01-24,logistics,lane L_C1,8,8,carrier milestone feed,L_C1 running 8 days beyond the planned 20
 2022-01-24,logistics,lane L_C2,10,10,carrier milestone feed,L_C2 running 10 days beyond the planned 20
-2022-01-26,capacity,PLANT,0.22,1,MES downtime record,"power interruption, 5.3 hours lost"
 2022-01-27,logistics,lane L_C3,16,16,carrier milestone feed,L_C3 running 16 days beyond the planned 20
 2022-01-30,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2022-02-06,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2022-02-07,logistics,lane L_C3,10,10,carrier milestone feed,L_C3 running 10 days beyond the planned 20
-2022-02-08,capacity,PLANT,0.34,1,MES downtime record,"line fault, 8.1 hours lost"
-2022-02-08,quality,PLANT C1,0.0534,3,QMS hold notice,"reject rate 5.3% on 2192 units, 3-day hold"
 2022-02-13,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2022-02-14,logistics,lane L_C1,15,15,carrier milestone feed,L_C1 running 15 days beyond the planned 20
 2022-02-14,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
 2022-02-20,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2022-02-21,logistics,lane L_C1,10,10,carrier milestone feed,L_C1 running 10 days beyond the planned 20
 2022-02-27,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2022-02-28,quality,PLANT C3,0.2892,1,QMS hold notice,"reject rate 28.9% on 2258 units, 1-day hold"
 2022-03-03,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
 2022-03-03,logistics,lane L_C3,10,10,carrier milestone feed,L_C3 running 10 days beyond the planned 20
+2022-03-04,capacity,PLANT,0.25,1,MES downtime record,"labour shortage, 6.1 hours lost"
 2022-03-06,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2022-03-07,capacity,PLANT,0.31,1,MES downtime record,"labour shortage, 7.5 hours lost"
 2022-03-10,logistics,lane L_C3,9,9,carrier milestone feed,L_C3 running 9 days beyond the planned 20
 2022-03-13,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2022-03-14,logistics,lane L_C2,14,14,carrier milestone feed,L_C2 running 14 days beyond the planned 20
+2022-03-14,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
+2022-03-14,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
+2022-03-14,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
+2022-03-14,logistics,Shenzhen lockdown,1.0,12,risk monitoring feed,"Shenzhen, the third largest container port, locked down 14-20 March 2022, closing factories. Effects ran past the reopening."
+2022-03-17,logistics,lane L_C1,15,15,carrier milestone feed,L_C1 running 15 days beyond the planned 20
+2022-03-17,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
+2022-03-17,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
 2022-03-20,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2022-03-24,logistics,lane L_C2,16,16,carrier milestone feed,L_C2 running 16 days beyond the planned 20
+2022-03-21,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
+2022-03-23,capacity,PLANT,0.27,1,MES downtime record,"power interruption, 6.4 hours lost"
+2022-03-24,logistics,lane L_C1,27,27,carrier milestone feed,L_C1 running 27 days beyond the planned 20
+2022-03-24,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
 2022-03-27,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2022-03-28,quality,PLANT C2,0.2892,1,QMS hold notice,"reject rate 28.9% on 2258 units, 1-day hold"
-2022-03-31,logistics,lane L_C2,20,20,carrier milestone feed,L_C2 running 20 days beyond the planned 20
+2022-03-27,quality,PLANT C1,0.1997,2,QMS hold notice,"reject rate 20.0% on 1710 units, 2-day hold"
+2022-03-28,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
+2022-03-28,logistics,lane L_C2,18,18,carrier milestone feed,L_C2 running 18 days beyond the planned 20
+2022-03-28,logistics,lane L_C3,23,23,carrier milestone feed,L_C3 running 23 days beyond the planned 20
+2022-03-28,logistics,"Shanghai lockdown, port congestion",1.0,80,risk monitoring feed,"Partial lockdown became full city-wide on 5 April 2022; strictest measures lifted around 1 June. Trucking restricted and drivers barred from lockdown zones, so the constraint was landside, not berths."
+2022-03-31,logistics,lane L_C1,20,20,carrier milestone feed,L_C1 running 20 days beyond the planned 20
+2022-03-31,logistics,lane L_C2,26,26,carrier milestone feed,L_C2 running 26 days beyond the planned 20
+2022-03-31,logistics,lane L_C3,13,13,carrier milestone feed,L_C3 running 13 days beyond the planned 20
 2022-04-03,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2022-04-04,logistics,lane L_C1,26,26,carrier milestone feed,L_C1 running 26 days beyond the planned 20
+2022-04-04,logistics,lane L_C2,21,21,carrier milestone feed,L_C2 running 21 days beyond the planned 20
+2022-04-04,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
+2022-04-05,supply,"Shanghai lockdown, factory output",1.0,57,risk monitoring feed,"Factories closed as workers stayed home and could not get parts. 260,000 TEU of export cargo went unshipped from Shanghai in April alone. Modelled alongside the congestion entry because the lockdown hit both production and movement."
+2022-04-07,logistics,lane L_C1,22,22,carrier milestone feed,L_C1 running 22 days beyond the planned 20
+2022-04-07,logistics,lane L_C2,20,20,carrier milestone feed,L_C2 running 20 days beyond the planned 20
+2022-04-07,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
 2022-04-10,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2022-04-14,logistics,lane L_C2,20,20,carrier milestone feed,L_C2 running 20 days beyond the planned 20
+2022-04-11,logistics,lane L_C1,18,18,carrier milestone feed,L_C1 running 18 days beyond the planned 20
+2022-04-11,logistics,lane L_C2,16,16,carrier milestone feed,L_C2 running 16 days beyond the planned 20
+2022-04-11,logistics,lane L_C3,21,21,carrier milestone feed,L_C3 running 21 days beyond the planned 20
+2022-04-14,logistics,lane L_C1,27,27,carrier milestone feed,L_C1 running 27 days beyond the planned 20
+2022-04-14,logistics,lane L_C2,32,32,carrier milestone feed,L_C2 running 32 days beyond the planned 20
+2022-04-14,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
 2022-04-17,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2022-04-19,capacity,PLANT,0.35,1,MES downtime record,"line fault, 8.5 hours lost"
-2022-04-21,logistics,lane L_C1,20,20,carrier milestone feed,L_C1 running 20 days beyond the planned 20
-2022-04-21,logistics,lane L_C2,21,21,carrier milestone feed,L_C2 running 21 days beyond the planned 20
-2022-04-23,quality,PLANT C3,0.1997,2,QMS hold notice,"reject rate 20.0% on 1710 units, 2-day hold"
+2022-04-18,logistics,lane L_C1,19,19,carrier milestone feed,L_C1 running 19 days beyond the planned 20
+2022-04-18,logistics,lane L_C2,15,15,carrier milestone feed,L_C2 running 15 days beyond the planned 20
+2022-04-18,logistics,lane L_C3,22,22,carrier milestone feed,L_C3 running 22 days beyond the planned 20
+2022-04-20,quality,PLANT C2,0.0904,1,QMS hold notice,"reject rate 9.0% on 1423 units, 1-day hold"
+2022-04-21,logistics,lane L_C1,15,15,carrier milestone feed,L_C1 running 15 days beyond the planned 20
+2022-04-21,logistics,lane L_C2,10,10,carrier milestone feed,L_C2 running 10 days beyond the planned 20
+2022-04-21,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
 2022-04-24,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2022-04-25,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
+2022-04-25,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
+2022-04-25,logistics,lane L_C2,19,19,carrier milestone feed,L_C2 running 19 days beyond the planned 20
+2022-04-25,logistics,lane L_C3,28,28,carrier milestone feed,L_C3 running 28 days beyond the planned 20
+2022-04-28,logistics,lane L_C1,31,31,carrier milestone feed,L_C1 running 31 days beyond the planned 20
+2022-04-28,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
+2022-04-28,logistics,lane L_C3,25,25,carrier milestone feed,L_C3 running 25 days beyond the planned 20
+2022-04-29,quality,PLANT C3,0.1805,2,QMS hold notice,"reject rate 18.1% on 1372 units, 2-day hold"
 2022-05-01,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2022-05-02,logistics,lane L_C1,16,16,carrier milestone feed,L_C1 running 16 days beyond the planned 20
+2022-05-02,logistics,lane L_C2,22,22,carrier milestone feed,L_C2 running 22 days beyond the planned 20
+2022-05-02,logistics,lane L_C3,21,21,carrier milestone feed,L_C3 running 21 days beyond the planned 20
+2022-05-05,logistics,lane L_C1,25,25,carrier milestone feed,L_C1 running 25 days beyond the planned 20
+2022-05-05,logistics,lane L_C2,19,19,carrier milestone feed,L_C2 running 19 days beyond the planned 20
+2022-05-05,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
 2022-05-08,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2022-05-12,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
+2022-05-09,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
+2022-05-09,logistics,lane L_C2,15,15,carrier milestone feed,L_C2 running 15 days beyond the planned 20
+2022-05-09,logistics,lane L_C3,17,17,carrier milestone feed,L_C3 running 17 days beyond the planned 20
+2022-05-10,capacity,PLANT,0.24,1,MES downtime record,"line fault, 5.7 hours lost"
+2022-05-12,logistics,lane L_C1,20,20,carrier milestone feed,L_C1 running 20 days beyond the planned 20
+2022-05-12,logistics,lane L_C2,19,19,carrier milestone feed,L_C2 running 19 days beyond the planned 20
+2022-05-12,logistics,lane L_C3,20,20,carrier milestone feed,L_C3 running 20 days beyond the planned 20
+2022-05-12,quality,PLANT C3,0.2041,5,QMS hold notice,"reject rate 20.4% on 1066 units, 5-day hold"
 2022-05-15,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2022-05-18,quality,PLANT C1,0.0904,1,QMS hold notice,"reject rate 9.0% on 1423 units, 1-day hold"
+2022-05-16,logistics,lane L_C1,19,19,carrier milestone feed,L_C1 running 19 days beyond the planned 20
+2022-05-16,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
+2022-05-16,logistics,lane L_C3,13,13,carrier milestone feed,L_C3 running 13 days beyond the planned 20
+2022-05-19,logistics,lane L_C1,18,18,carrier milestone feed,L_C1 running 18 days beyond the planned 20
+2022-05-19,logistics,lane L_C2,14,14,carrier milestone feed,L_C2 running 14 days beyond the planned 20
+2022-05-19,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
 2022-05-22,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2022-05-23,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
-2022-05-27,quality,PLANT C2,0.1805,2,QMS hold notice,"reject rate 18.1% on 1372 units, 2-day hold"
+2022-05-23,logistics,lane L_C1,20,20,carrier milestone feed,L_C1 running 20 days beyond the planned 20
+2022-05-23,logistics,lane L_C2,20,20,carrier milestone feed,L_C2 running 20 days beyond the planned 20
+2022-05-23,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
+2022-05-24,quality,PLANT C2,0.1382,1,QMS hold notice,"reject rate 13.8% on 1185 units, 1-day hold"
+2022-05-26,logistics,lane L_C1,10,10,carrier milestone feed,L_C1 running 10 days beyond the planned 20
+2022-05-26,logistics,lane L_C2,21,21,carrier milestone feed,L_C2 running 21 days beyond the planned 20
+2022-05-26,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
 2022-05-29,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2022-06-02,logistics,lane L_C3,21,21,carrier milestone feed,L_C3 running 21 days beyond the planned 20
+2022-05-30,logistics,lane L_C1,22,22,carrier milestone feed,L_C1 running 22 days beyond the planned 20
+2022-05-30,logistics,lane L_C2,10,10,carrier milestone feed,L_C2 running 10 days beyond the planned 20
+2022-05-30,logistics,lane L_C3,17,17,carrier milestone feed,L_C3 running 17 days beyond the planned 20
+2022-06-02,logistics,lane L_C1,18,18,carrier milestone feed,L_C1 running 18 days beyond the planned 20
+2022-06-02,logistics,lane L_C2,17,17,carrier milestone feed,L_C2 running 17 days beyond the planned 20
+2022-06-02,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
 2022-06-05,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2022-06-08,capacity,PLANT,0.21,1,MES downtime record,"labour shortage, 5.0 hours lost"
-2022-06-09,quality,PLANT C2,0.2041,5,QMS hold notice,"reject rate 20.4% on 1066 units, 5-day hold"
+2022-06-06,logistics,lane L_C1,20,20,carrier milestone feed,L_C1 running 20 days beyond the planned 20
+2022-06-06,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
+2022-06-06,logistics,lane L_C3,21,21,carrier milestone feed,L_C3 running 21 days beyond the planned 20
+2022-06-09,logistics,lane L_C1,11,11,carrier milestone feed,L_C1 running 11 days beyond the planned 20
+2022-06-09,logistics,lane L_C2,19,19,carrier milestone feed,L_C2 running 19 days beyond the planned 20
+2022-06-09,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
 2022-06-12,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2022-06-13,logistics,lane L_C2,11,11,carrier milestone feed,L_C2 running 11 days beyond the planned 20
+2022-06-13,logistics,lane L_C1,18,18,carrier milestone feed,L_C1 running 18 days beyond the planned 20
+2022-06-13,logistics,lane L_C2,18,18,carrier milestone feed,L_C2 running 18 days beyond the planned 20
+2022-06-13,logistics,lane L_C3,21,21,carrier milestone feed,L_C3 running 21 days beyond the planned 20
+2022-06-17,capacity,PLANT,0.18,1,MES downtime record,"planned maintenance, 4.4 hours lost"
 2022-06-19,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2022-06-20,logistics,lane L_C3,18,18,carrier milestone feed,L_C3 running 18 days beyond the planned 20
-2022-06-21,capacity,PLANT,0.25,1,MES downtime record,"labour shortage, 6.1 hours lost"
-2022-06-21,quality,PLANT C1,0.1382,1,QMS hold notice,"reject rate 13.8% on 1185 units, 1-day hold"
+2022-06-20,logistics,lane L_C2,22,22,carrier milestone feed,L_C2 running 22 days beyond the planned 20
+2022-06-23,logistics,lane L_C1,15,15,carrier milestone feed,L_C1 running 15 days beyond the planned 20
 2022-06-26,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2022-06-27,logistics,lane L_C2,8,8,carrier milestone feed,L_C2 running 8 days beyond the planned 20
+2022-07-02,capacity,PLANT,0.23,1,MES downtime record,"line fault, 5.4 hours lost"
 2022-07-03,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2022-07-10,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2022-07-17,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2022-07-18,logistics,lane L_C1,12,12,carrier milestone feed,L_C1 running 12 days beyond the planned 20
-2022-07-18,logistics,lane L_C3,13,13,carrier milestone feed,L_C3 running 13 days beyond the planned 20
+2022-07-21,logistics,lane L_C3,8,8,carrier milestone feed,L_C3 running 8 days beyond the planned 20
 2022-07-24,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2022-07-31,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2022-07-31,quality,PLANT C1,0.0912,1,QMS hold notice,"reject rate 9.1% on 1461 units, 1-day hold"
+2022-08-04,logistics,lane L_C1,16,16,carrier milestone feed,L_C1 running 16 days beyond the planned 20
+2022-08-04,logistics,lane L_C3,19,19,carrier milestone feed,L_C3 running 19 days beyond the planned 20
 2022-08-07,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2022-08-08,capacity,PLANT,0.4,1,MES downtime record,"power interruption, 9.7 hours lost"
 2022-08-14,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2022-08-18,logistics,lane L_C3,8,8,carrier milestone feed,L_C3 running 8 days beyond the planned 20
 2022-08-21,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2022-08-27,quality,PLANT C3,0.0912,1,QMS hold notice,"reject rate 9.1% on 1461 units, 1-day hold"
+2022-08-25,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
+2022-08-25,capacity,PLANT,0.18,1,MES downtime record,"labour shortage, 4.3 hours lost"
 2022-08-28,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2022-09-01,logistics,lane L_C1,16,16,carrier milestone feed,L_C1 running 16 days beyond the planned 20
-2022-09-01,logistics,lane L_C3,19,19,carrier milestone feed,L_C3 running 19 days beyond the planned 20
 2022-09-04,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2022-09-08,capacity,PLANT,0.4,1,MES downtime record,"material starvation, 9.7 hours lost"
+2022-09-10,quality,PLANT C2,0.2403,2,QMS hold notice,"reject rate 24.0% on 543 units, 2-day hold"
 2022-09-11,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2022-09-18,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2022-09-22,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
 2022-09-25,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2022-09-26,capacity,PLANT,0.35,1,MES downtime record,"line fault, 8.4 hours lost"
 2022-10-02,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2022-10-08,quality,PLANT C1,0.2403,2,QMS hold notice,"reject rate 24.0% on 543 units, 2-day hold"
 2022-10-09,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2022-10-16,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2022-10-17,quality,PLANT C1,0.1444,3,QMS hold notice,"reject rate 14.4% on 2492 units, 3-day hold"
+2022-10-20,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
 2022-10-23,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2022-10-24,logistics,lane L_C1,11,11,carrier milestone feed,L_C1 running 11 days beyond the planned 20
 2022-10-30,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2022-11-03,logistics,lane L_C1,12,12,carrier milestone feed,L_C1 running 12 days beyond the planned 20
+2022-11-03,quality,PLANT C2,0.0504,1,QMS hold notice,"reject rate 5.0% on 1082 units, 1-day hold"
+2022-11-04,capacity,PLANT,0.18,1,MES downtime record,"tooling changeover, 4.4 hours lost"
 2022-11-06,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2022-11-07,capacity,PLANT,0.25,1,MES downtime record,"labour shortage, 6.1 hours lost"
+2022-11-07,logistics,lane L_C2,11,11,carrier milestone feed,L_C2 running 11 days beyond the planned 20
 2022-11-13,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2022-11-13,quality,PLANT C3,0.1444,3,QMS hold notice,"reject rate 14.4% on 2492 units, 3-day hold"
-2022-11-17,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
+2022-11-14,quality,PLANT C1,0.1257,5,QMS hold notice,"reject rate 12.6% on 465 units, 5-day hold"
 2022-11-20,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2022-11-21,logistics,lane L_C1,11,11,carrier milestone feed,L_C1 running 11 days beyond the planned 20
-2022-11-25,capacity,PLANT,0.27,1,MES downtime record,"power interruption, 6.4 hours lost"
+2022-11-21,logistics,lane L_C3,13,13,carrier milestone feed,L_C3 running 13 days beyond the planned 20
 2022-11-27,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2022-12-01,logistics,lane L_C1,12,12,carrier milestone feed,L_C1 running 12 days beyond the planned 20
-2022-12-01,quality,PLANT C1,0.0504,1,QMS hold notice,"reject rate 5.0% on 1082 units, 1-day hold"
+2022-11-28,logistics,lane L_C2,11,11,carrier milestone feed,L_C2 running 11 days beyond the planned 20
+2022-11-28,logistics,lane L_C3,22,22,carrier milestone feed,L_C3 running 22 days beyond the planned 20
+2022-12-01,capacity,PLANT,0.38,1,MES downtime record,"line fault, 9.2 hours lost"
 2022-12-04,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2022-12-05,logistics,lane L_C2,11,11,carrier milestone feed,L_C2 running 11 days beyond the planned 20
+2022-12-04,quality,PLANT C3,0.1666,1,QMS hold notice,"reject rate 16.7% on 1161 units, 1-day hold"
 2022-12-11,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2022-12-11,quality,PLANT C3,0.1257,5,QMS hold notice,"reject rate 12.6% on 465 units, 5-day hold"
 2022-12-18,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2022-12-19,logistics,lane L_C3,13,13,carrier milestone feed,L_C3 running 13 days beyond the planned 20
+2022-12-23,quality,PLANT C1,0.0851,2,QMS hold notice,"reject rate 8.5% on 1685 units, 2-day hold"
 2022-12-25,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2022-12-26,logistics,lane L_C2,11,11,carrier milestone feed,L_C2 running 11 days beyond the planned 20
-2022-12-26,logistics,lane L_C3,22,22,carrier milestone feed,L_C3 running 22 days beyond the planned 20
+2022-12-29,logistics,lane L_C3,19,19,carrier milestone feed,L_C3 running 19 days beyond the planned 20
 2023-01-01,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2023-01-01,quality,PLANT C2,0.1666,1,QMS hold notice,"reject rate 16.7% on 1161 units, 1-day hold"
+2023-01-02,capacity,PLANT,0.4,1,MES downtime record,"line fault, 9.5 hours lost"
 2023-01-08,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2023-01-12,capacity,PLANT,0.24,1,MES downtime record,"line fault, 5.7 hours lost"
+2023-01-12,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
 2023-01-15,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2023-01-19,quality,PLANT C3,0.0851,2,QMS hold notice,"reject rate 8.5% on 1685 units, 2-day hold"
 2023-01-22,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2023-01-26,logistics,lane L_C3,19,19,carrier milestone feed,L_C3 running 19 days beyond the planned 20
 2023-01-29,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2023-02-02,logistics,lane L_C3,13,13,carrier milestone feed,L_C3 running 13 days beyond the planned 20
+2023-02-02,quality,PLANT C1,0.0661,2,QMS hold notice,"reject rate 6.6% on 2254 units, 2-day hold"
 2023-02-05,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2023-02-09,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
+2023-02-06,logistics,lane L_C1,16,16,carrier milestone feed,L_C1 running 16 days beyond the planned 20
+2023-02-09,logistics,lane L_C3,23,23,carrier milestone feed,L_C3 running 23 days beyond the planned 20
 2023-02-12,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2023-02-19,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2023-02-20,capacity,PLANT,0.18,1,MES downtime record,"planned maintenance, 4.4 hours lost"
+2023-02-25,quality,PLANT C3,0.1133,2,QMS hold notice,"reject rate 11.3% on 1935 units, 2-day hold"
 2023-02-26,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2023-03-01,quality,PLANT C3,0.0661,2,QMS hold notice,"reject rate 6.6% on 2254 units, 2-day hold"
-2023-03-02,logistics,lane L_C3,13,13,carrier milestone feed,L_C3 running 13 days beyond the planned 20
 2023-03-05,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2023-03-06,logistics,lane L_C1,16,16,carrier milestone feed,L_C1 running 16 days beyond the planned 20
-2023-03-07,capacity,PLANT,0.23,1,MES downtime record,"line fault, 5.4 hours lost"
-2023-03-09,logistics,lane L_C3,23,23,carrier milestone feed,L_C3 running 23 days beyond the planned 20
+2023-03-09,capacity,PLANT,0.32,1,MES downtime record,"planned maintenance, 7.7 hours lost"
 2023-03-12,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2023-03-19,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2023-03-25,quality,PLANT C2,0.1133,2,QMS hold notice,"reject rate 11.3% on 1935 units, 2-day hold"
 2023-03-26,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2023-03-29,capacity,PLANT,0.41,1,MES downtime record,"tooling changeover, 9.9 hours lost"
+2023-04-01,capacity,PLANT,0.28,1,MES downtime record,"labour shortage, 6.7 hours lost"
 2023-04-02,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2023-04-09,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2023-04-16,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2023-04-17,logistics,lane L_C1,18,18,carrier milestone feed,L_C1 running 18 days beyond the planned 20
+2023-04-17,quality,PLANT C2,0.119,2,QMS hold notice,"reject rate 11.9% on 1965 units, 2-day hold"
 2023-04-23,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2023-04-29,capacity,PLANT,0.18,1,MES downtime record,"labour shortage, 4.3 hours lost"
+2023-04-24,logistics,lane L_C2,15,15,carrier milestone feed,L_C2 running 15 days beyond the planned 20
+2023-04-24,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
+2023-04-27,logistics,lane L_C1,16,16,carrier milestone feed,L_C1 running 16 days beyond the planned 20
+2023-04-27,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
+2023-04-27,logistics,lane L_C3,23,23,carrier milestone feed,L_C3 running 23 days beyond the planned 20
 2023-04-30,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2023-05-06,capacity,PLANT,0.17,1,MES downtime record,"line fault, 4.1 hours lost"
 2023-05-07,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2023-05-13,capacity,PLANT,0.4,1,MES downtime record,"material starvation, 9.7 hours lost"
+2023-05-09,quality,PLANT C1,0.0633,1,QMS hold notice,"reject rate 6.3% on 1338 units, 1-day hold"
 2023-05-14,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2023-05-15,logistics,lane L_C1,18,18,carrier milestone feed,L_C1 running 18 days beyond the planned 20
-2023-05-15,quality,PLANT C1,0.119,2,QMS hold notice,"reject rate 11.9% on 1965 units, 2-day hold"
+2023-05-15,logistics,lane L_C1,11,11,carrier milestone feed,L_C1 running 11 days beyond the planned 20
+2023-05-18,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
 2023-05-21,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2023-05-22,logistics,lane L_C2,15,15,carrier milestone feed,L_C2 running 15 days beyond the planned 20
-2023-05-22,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
-2023-05-25,logistics,lane L_C1,16,16,carrier milestone feed,L_C1 running 16 days beyond the planned 20
-2023-05-25,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
-2023-05-25,logistics,lane L_C3,23,23,carrier milestone feed,L_C3 running 23 days beyond the planned 20
 2023-05-28,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2023-05-31,capacity,PLANT,0.35,1,MES downtime record,"line fault, 8.4 hours lost"
 2023-06-04,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2023-06-05,quality,PLANT C3,0.0633,1,QMS hold notice,"reject rate 6.3% on 1338 units, 1-day hold"
+2023-06-04,quality,PLANT C3,0.1573,2,QMS hold notice,"reject rate 15.7% on 871 units, 2-day hold"
+2023-06-10,quality,PLANT C3,0.0891,1,QMS hold notice,"reject rate 8.9% on 2896 units, 1-day hold"
 2023-06-11,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2023-06-12,logistics,lane L_C1,11,11,carrier milestone feed,L_C1 running 11 days beyond the planned 20
-2023-06-15,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
+2023-06-11,quality,PLANT C2,0.1688,1,QMS hold notice,"reject rate 16.9% on 2972 units, 1-day hold"
 2023-06-18,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2023-06-19,logistics,lane L_C2,16,16,carrier milestone feed,L_C2 running 16 days beyond the planned 20
+2023-06-19,logistics,lane L_C3,11,11,carrier milestone feed,L_C3 running 11 days beyond the planned 20
+2023-06-24,capacity,PLANT,0.23,1,MES downtime record,"planned maintenance, 5.4 hours lost"
 2023-06-25,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2023-07-02,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2023-07-02,quality,PLANT C2,0.1573,2,QMS hold notice,"reject rate 15.7% on 871 units, 2-day hold"
-2023-07-08,quality,PLANT C2,0.0891,1,QMS hold notice,"reject rate 8.9% on 2896 units, 1-day hold"
+2023-07-06,logistics,lane L_C2,20,20,carrier milestone feed,L_C2 running 20 days beyond the planned 20
+2023-07-06,logistics,lane L_C3,18,18,carrier milestone feed,L_C3 running 18 days beyond the planned 20
 2023-07-09,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2023-07-09,quality,PLANT C1,0.1688,1,QMS hold notice,"reject rate 16.9% on 2972 units, 1-day hold"
-2023-07-10,capacity,PLANT,0.18,1,MES downtime record,"tooling changeover, 4.4 hours lost"
+2023-07-13,logistics,lane L_C1,15,15,carrier milestone feed,L_C1 running 15 days beyond the planned 20
 2023-07-16,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2023-07-17,logistics,lane L_C2,16,16,carrier milestone feed,L_C2 running 16 days beyond the planned 20
-2023-07-17,logistics,lane L_C3,11,11,carrier milestone feed,L_C3 running 11 days beyond the planned 20
 2023-07-23,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2023-07-27,capacity,PLANT,0.23,1,MES downtime record,"labour shortage, 5.5 hours lost"
 2023-07-30,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2023-08-03,logistics,lane L_C2,20,20,carrier milestone feed,L_C2 running 20 days beyond the planned 20
-2023-08-03,logistics,lane L_C3,18,18,carrier milestone feed,L_C3 running 18 days beyond the planned 20
-2023-08-05,capacity,PLANT,0.38,1,MES downtime record,"line fault, 9.2 hours lost"
+2023-07-31,logistics,lane L_C2,16,16,carrier milestone feed,L_C2 running 16 days beyond the planned 20
+2023-08-01,capacity,PLANT,0.22,1,MES downtime record,"material starvation, 5.2 hours lost"
 2023-08-06,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2023-08-10,logistics,lane L_C1,15,15,carrier milestone feed,L_C1 running 15 days beyond the planned 20
+2023-08-06,quality,PLANT C2,0.2367,2,QMS hold notice,"reject rate 23.7% on 692 units, 2-day hold"
+2023-08-10,logistics,lane L_C2,11,11,carrier milestone feed,L_C2 running 11 days beyond the planned 20
 2023-08-13,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2023-08-17,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
 2023-08-20,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2023-08-21,quality,PLANT C3,0.1069,2,QMS hold notice,"reject rate 10.7% on 2871 units, 2-day hold"
+2023-08-26,quality,PLANT C1,0.1825,5,QMS hold notice,"reject rate 18.2% on 1806 units, 5-day hold"
 2023-08-27,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2023-08-28,logistics,lane L_C2,16,16,carrier milestone feed,L_C2 running 16 days beyond the planned 20
+2023-08-31,logistics,lane L_C3,19,19,carrier milestone feed,L_C3 running 19 days beyond the planned 20
 2023-09-03,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2023-09-03,quality,PLANT C1,0.2367,2,QMS hold notice,"reject rate 23.7% on 692 units, 2-day hold"
-2023-09-06,capacity,PLANT,0.4,1,MES downtime record,"line fault, 9.5 hours lost"
-2023-09-07,logistics,lane L_C2,11,11,carrier milestone feed,L_C2 running 11 days beyond the planned 20
+2023-09-04,capacity,PLANT,0.34,1,MES downtime record,"labour shortage, 8.2 hours lost"
+2023-09-04,quality,PLANT C1,0.178,5,QMS hold notice,"reject rate 17.8% on 2015 units, 5-day hold"
 2023-09-10,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2023-09-14,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
+2023-09-11,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
+2023-09-11,logistics,lane L_C2,18,18,carrier milestone feed,L_C2 running 18 days beyond the planned 20
+2023-09-11,quality,PLANT C2,0.1744,3,QMS hold notice,"reject rate 17.4% on 1410 units, 3-day hold"
+2023-09-14,logistics,lane L_C1,15,15,carrier milestone feed,L_C1 running 15 days beyond the planned 20
+2023-09-16,quality,PLANT C3,0.055,3,QMS hold notice,"reject rate 5.5% on 1082 units, 3-day hold"
 2023-09-17,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2023-09-18,quality,PLANT C2,0.1069,2,QMS hold notice,"reject rate 10.7% on 2871 units, 2-day hold"
-2023-09-22,quality,PLANT C3,0.1825,5,QMS hold notice,"reject rate 18.2% on 1806 units, 5-day hold"
+2023-09-18,logistics,lane L_C2,21,21,carrier milestone feed,L_C2 running 21 days beyond the planned 20
+2023-09-18,logistics,lane L_C3,20,20,carrier milestone feed,L_C3 running 20 days beyond the planned 20
 2023-09-24,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2023-09-28,logistics,lane L_C3,19,19,carrier milestone feed,L_C3 running 19 days beyond the planned 20
+2023-09-25,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
+2023-09-30,quality,PLANT C1,0.0834,3,QMS hold notice,"reject rate 8.3% on 1100 units, 3-day hold"
 2023-10-01,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2023-10-01,quality,PLANT C3,0.178,5,QMS hold notice,"reject rate 17.8% on 2015 units, 5-day hold"
 2023-10-08,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2023-10-09,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
-2023-10-09,logistics,lane L_C2,18,18,carrier milestone feed,L_C2 running 18 days beyond the planned 20
-2023-10-09,quality,PLANT C1,0.1744,3,QMS hold notice,"reject rate 17.4% on 1410 units, 3-day hold"
-2023-10-12,logistics,lane L_C1,15,15,carrier milestone feed,L_C1 running 15 days beyond the planned 20
-2023-10-14,quality,PLANT C2,0.055,3,QMS hold notice,"reject rate 5.5% on 1082 units, 3-day hold"
+2023-10-09,quality,PLANT C3,0.2505,5,QMS hold notice,"reject rate 25.1% on 2808 units, 5-day hold"
 2023-10-15,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2023-10-16,logistics,lane L_C2,21,21,carrier milestone feed,L_C2 running 21 days beyond the planned 20
-2023-10-16,logistics,lane L_C3,20,20,carrier milestone feed,L_C3 running 20 days beyond the planned 20
 2023-10-22,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2023-10-23,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
-2023-10-27,quality,PLANT C3,0.0834,3,QMS hold notice,"reject rate 8.3% on 1100 units, 3-day hold"
+2023-10-23,logistics,lane L_C2,17,17,carrier milestone feed,L_C2 running 17 days beyond the planned 20
+2023-10-23,quality,PLANT C2,0.2247,1,QMS hold notice,"reject rate 22.5% on 1193 units, 1-day hold"
+2023-10-26,capacity,PLANT,0.32,1,MES downtime record,"line fault, 7.7 hours lost"
 2023-10-29,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2023-10-30,logistics,lane L_C1,11,11,carrier milestone feed,L_C1 running 11 days beyond the planned 20
+2023-10-30,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
+2023-11-02,logistics,lane L_C2,17,17,carrier milestone feed,L_C2 running 17 days beyond the planned 20
 2023-11-05,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2023-11-06,quality,PLANT C2,0.2505,5,QMS hold notice,"reject rate 25.1% on 2808 units, 5-day hold"
-2023-11-11,capacity,PLANT,0.32,1,MES downtime record,"planned maintenance, 7.7 hours lost"
+2023-11-09,capacity,PLANT,0.23,1,MES downtime record,"labour shortage, 5.5 hours lost"
 2023-11-12,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2023-11-16,logistics,lane L_C3,13,13,carrier milestone feed,L_C3 running 13 days beyond the planned 20
 2023-11-19,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2023-11-20,logistics,lane L_C2,17,17,carrier milestone feed,L_C2 running 17 days beyond the planned 20
-2023-11-20,quality,PLANT C1,0.2247,1,QMS hold notice,"reject rate 22.5% on 1193 units, 1-day hold"
+2023-11-22,quality,PLANT C2,0.2246,3,QMS hold notice,"reject rate 22.5% on 1640 units, 3-day hold"
 2023-11-26,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2023-11-27,logistics,lane L_C1,11,11,carrier milestone feed,L_C1 running 11 days beyond the planned 20
-2023-11-27,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
-2023-11-30,logistics,lane L_C2,17,17,carrier milestone feed,L_C2 running 17 days beyond the planned 20
-2023-12-01,capacity,PLANT,0.41,1,MES downtime record,"tooling changeover, 9.9 hours lost"
+2023-11-28,capacity,PLANT,0.37,1,MES downtime record,"line fault, 8.9 hours lost"
+2023-11-30,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
 2023-12-03,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2023-12-05,capacity,PLANT,0.28,1,MES downtime record,"labour shortage, 6.7 hours lost"
+2023-12-07,logistics,lane L_C1,18,18,carrier milestone feed,L_C1 running 18 days beyond the planned 20
 2023-12-10,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2023-12-14,logistics,lane L_C3,13,13,carrier milestone feed,L_C3 running 13 days beyond the planned 20
+2023-12-12,capacity,PLANT,0.29,1,MES downtime record,"tooling changeover, 7.0 hours lost"
+2023-12-14,capacity,PLANT,0.27,1,MES downtime record,"labour shortage, 6.6 hours lost"
 2023-12-15,logistics,Red Sea diversions,1.0,400,risk monitoring feed,"Sustained rerouting around the Cape of Good Hope from December 2023. Lead-time penalty reflects the longer routing, not a one-off delay."
 2023-12-17,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2023-12-18,logistics,lane L_C1,12,12,carrier milestone feed,L_C1 running 12 days beyond the planned 20
-2023-12-18,logistics,lane L_C2,14,14,carrier milestone feed,L_C2 running 14 days beyond the planned 20
+2023-12-18,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
+2023-12-18,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
 2023-12-18,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
-2023-12-20,quality,PLANT C1,0.2246,3,QMS hold notice,"reject rate 22.5% on 1640 units, 3-day hold"
 2023-12-21,logistics,lane L_C1,12,12,carrier milestone feed,L_C1 running 12 days beyond the planned 20
-2023-12-21,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
-2023-12-21,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
+2023-12-21,logistics,lane L_C2,20,20,carrier milestone feed,L_C2 running 20 days beyond the planned 20
+2023-12-21,logistics,lane L_C3,13,13,carrier milestone feed,L_C3 running 13 days beyond the planned 20
+2023-12-22,capacity,PLANT,0.37,1,MES downtime record,"line fault, 8.8 hours lost"
 2023-12-24,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2023-12-25,logistics,lane L_C1,25,25,carrier milestone feed,L_C1 running 25 days beyond the planned 20
-2023-12-25,logistics,lane L_C2,15,15,carrier milestone feed,L_C2 running 15 days beyond the planned 20
-2023-12-25,logistics,lane L_C3,29,29,carrier milestone feed,L_C3 running 29 days beyond the planned 20
-2023-12-28,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
+2023-12-25,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
+2023-12-25,logistics,lane L_C2,27,27,carrier milestone feed,L_C2 running 27 days beyond the planned 20
+2023-12-25,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
+2023-12-28,logistics,lane L_C1,23,23,carrier milestone feed,L_C1 running 23 days beyond the planned 20
 2023-12-28,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
-2023-12-28,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
+2023-12-28,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
 2023-12-31,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2024-01-01,logistics,lane L_C1,15,15,carrier milestone feed,L_C1 running 15 days beyond the planned 20
-2024-01-01,logistics,lane L_C2,15,15,carrier milestone feed,L_C2 running 15 days beyond the planned 20
-2024-01-01,logistics,lane L_C3,25,25,carrier milestone feed,L_C3 running 25 days beyond the planned 20
-2024-01-04,logistics,lane L_C1,16,16,carrier milestone feed,L_C1 running 16 days beyond the planned 20
-2024-01-04,logistics,lane L_C2,11,11,carrier milestone feed,L_C2 running 11 days beyond the planned 20
+2024-01-01,logistics,lane L_C2,22,22,carrier milestone feed,L_C2 running 22 days beyond the planned 20
+2024-01-01,logistics,lane L_C3,16,16,carrier milestone feed,L_C3 running 16 days beyond the planned 20
+2024-01-02,capacity,PLANT,0.32,1,MES downtime record,"labour shortage, 7.7 hours lost"
+2024-01-04,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
+2024-01-04,logistics,lane L_C2,14,14,carrier milestone feed,L_C2 running 14 days beyond the planned 20
 2024-01-04,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
 2024-01-07,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-01-08,logistics,lane L_C1,20,20,carrier milestone feed,L_C1 running 20 days beyond the planned 20
+2024-01-08,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
 2024-01-08,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
-2024-01-08,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
-2024-01-09,capacity,PLANT,0.17,1,MES downtime record,"line fault, 4.1 hours lost"
-2024-01-11,logistics,lane L_C1,11,11,carrier milestone feed,L_C1 running 11 days beyond the planned 20
+2024-01-08,logistics,lane L_C3,11,11,carrier milestone feed,L_C3 running 11 days beyond the planned 20
+2024-01-11,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
 2024-01-11,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
-2024-01-11,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
+2024-01-11,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
 2024-01-14,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-01-15,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
-2024-01-15,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
-2024-01-15,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
-2024-01-18,logistics,lane L_C1,26,26,carrier milestone feed,L_C1 running 26 days beyond the planned 20
+2024-01-15,logistics,lane L_C1,12,12,carrier milestone feed,L_C1 running 12 days beyond the planned 20
+2024-01-15,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
+2024-01-15,logistics,lane L_C3,11,11,carrier milestone feed,L_C3 running 11 days beyond the planned 20
+2024-01-18,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
 2024-01-18,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
-2024-01-18,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
+2024-01-18,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
 2024-01-21,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-01-22,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
-2024-01-22,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
+2024-01-22,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
+2024-01-22,logistics,lane L_C2,15,15,carrier milestone feed,L_C2 running 15 days beyond the planned 20
 2024-01-22,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
 2024-01-25,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
-2024-01-25,logistics,lane L_C2,11,11,carrier milestone feed,L_C2 running 11 days beyond the planned 20
-2024-01-25,logistics,lane L_C3,13,13,carrier milestone feed,L_C3 running 13 days beyond the planned 20
+2024-01-25,logistics,lane L_C2,10,10,carrier milestone feed,L_C2 running 10 days beyond the planned 20
+2024-01-25,logistics,lane L_C3,22,22,carrier milestone feed,L_C3 running 22 days beyond the planned 20
 2024-01-28,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-01-29,logistics,lane L_C1,15,15,carrier milestone feed,L_C1 running 15 days beyond the planned 20
-2024-01-29,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
-2024-01-29,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
+2024-01-29,logistics,lane L_C1,12,12,carrier milestone feed,L_C1 running 12 days beyond the planned 20
+2024-01-29,logistics,lane L_C2,15,15,carrier milestone feed,L_C2 running 15 days beyond the planned 20
+2024-01-29,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
 2024-02-01,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
-2024-02-01,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
-2024-02-01,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
+2024-02-01,logistics,lane L_C2,15,15,carrier milestone feed,L_C2 running 15 days beyond the planned 20
+2024-02-01,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
 2024-02-04,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-02-05,logistics,lane L_C1,11,11,carrier milestone feed,L_C1 running 11 days beyond the planned 20
-2024-02-05,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
-2024-02-05,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
-2024-02-08,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
+2024-02-05,logistics,lane L_C1,10,10,carrier milestone feed,L_C1 running 10 days beyond the planned 20
+2024-02-05,logistics,lane L_C2,11,11,carrier milestone feed,L_C2 running 11 days beyond the planned 20
+2024-02-05,logistics,lane L_C3,11,11,carrier milestone feed,L_C3 running 11 days beyond the planned 20
+2024-02-08,logistics,lane L_C1,15,15,carrier milestone feed,L_C1 running 15 days beyond the planned 20
 2024-02-08,logistics,lane L_C2,14,14,carrier milestone feed,L_C2 running 14 days beyond the planned 20
-2024-02-08,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
+2024-02-08,logistics,lane L_C3,16,16,carrier milestone feed,L_C3 running 16 days beyond the planned 20
 2024-02-11,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-02-12,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
-2024-02-12,logistics,lane L_C2,14,14,carrier milestone feed,L_C2 running 14 days beyond the planned 20
+2024-02-12,logistics,lane L_C1,25,25,carrier milestone feed,L_C1 running 25 days beyond the planned 20
+2024-02-12,logistics,lane L_C2,19,19,carrier milestone feed,L_C2 running 19 days beyond the planned 20
 2024-02-12,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
+2024-02-13,capacity,PLANT,0.35,1,MES downtime record,"labour shortage, 8.5 hours lost"
 2024-02-15,logistics,lane L_C1,16,16,carrier milestone feed,L_C1 running 16 days beyond the planned 20
-2024-02-15,logistics,lane L_C2,30,30,carrier milestone feed,L_C2 running 30 days beyond the planned 20
+2024-02-15,logistics,lane L_C2,17,17,carrier milestone feed,L_C2 running 17 days beyond the planned 20
 2024-02-15,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
 2024-02-18,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-02-19,logistics,lane L_C1,10,10,carrier milestone feed,L_C1 running 10 days beyond the planned 20
-2024-02-19,logistics,lane L_C2,22,22,carrier milestone feed,L_C2 running 22 days beyond the planned 20
-2024-02-19,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
+2024-02-19,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
+2024-02-19,logistics,lane L_C2,16,16,carrier milestone feed,L_C2 running 16 days beyond the planned 20
+2024-02-19,logistics,lane L_C3,16,16,carrier milestone feed,L_C3 running 16 days beyond the planned 20
 2024-02-22,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
-2024-02-22,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
-2024-02-22,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
+2024-02-22,logistics,lane L_C2,15,15,carrier milestone feed,L_C2 running 15 days beyond the planned 20
+2024-02-22,logistics,lane L_C3,16,16,carrier milestone feed,L_C3 running 16 days beyond the planned 20
 2024-02-25,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-02-26,logistics,lane L_C1,16,16,carrier milestone feed,L_C1 running 16 days beyond the planned 20
-2024-02-26,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
-2024-02-26,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
-2024-02-27,capacity,PLANT,0.23,1,MES downtime record,"planned maintenance, 5.4 hours lost"
-2024-02-29,logistics,lane L_C1,11,11,carrier milestone feed,L_C1 running 11 days beyond the planned 20
-2024-02-29,logistics,lane L_C2,11,11,carrier milestone feed,L_C2 running 11 days beyond the planned 20
-2024-02-29,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
+2024-02-26,logistics,lane L_C1,15,15,carrier milestone feed,L_C1 running 15 days beyond the planned 20
+2024-02-26,logistics,lane L_C2,11,11,carrier milestone feed,L_C2 running 11 days beyond the planned 20
+2024-02-26,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
+2024-02-29,logistics,lane L_C1,15,15,carrier milestone feed,L_C1 running 15 days beyond the planned 20
+2024-02-29,logistics,lane L_C2,14,14,carrier milestone feed,L_C2 running 14 days beyond the planned 20
+2024-02-29,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
 2024-03-03,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-03-04,logistics,lane L_C1,12,12,carrier milestone feed,L_C1 running 12 days beyond the planned 20
-2024-03-04,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
-2024-03-04,logistics,lane L_C3,13,13,carrier milestone feed,L_C3 running 13 days beyond the planned 20
-2024-03-07,logistics,lane L_C1,11,11,carrier milestone feed,L_C1 running 11 days beyond the planned 20
-2024-03-07,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
-2024-03-07,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
+2024-03-04,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
+2024-03-04,logistics,lane L_C2,15,15,carrier milestone feed,L_C2 running 15 days beyond the planned 20
+2024-03-04,logistics,lane L_C3,21,21,carrier milestone feed,L_C3 running 21 days beyond the planned 20
+2024-03-07,logistics,lane L_C1,15,15,carrier milestone feed,L_C1 running 15 days beyond the planned 20
+2024-03-07,logistics,lane L_C2,17,17,carrier milestone feed,L_C2 running 17 days beyond the planned 20
+2024-03-07,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
+2024-03-07,capacity,PLANT,0.4,1,MES downtime record,"labour shortage, 9.5 hours lost"
 2024-03-10,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-03-11,logistics,lane L_C1,12,12,carrier milestone feed,L_C1 running 12 days beyond the planned 20
-2024-03-11,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
-2024-03-11,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
-2024-03-14,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
-2024-03-14,logistics,lane L_C2,17,17,carrier milestone feed,L_C2 running 17 days beyond the planned 20
-2024-03-14,logistics,lane L_C3,13,13,carrier milestone feed,L_C3 running 13 days beyond the planned 20
+2024-03-10,quality,PLANT C2,0.2556,3,QMS hold notice,"reject rate 25.6% on 2596 units, 3-day hold"
+2024-03-11,logistics,lane L_C1,11,11,carrier milestone feed,L_C1 running 11 days beyond the planned 20
+2024-03-11,logistics,lane L_C2,11,11,carrier milestone feed,L_C2 running 11 days beyond the planned 20
+2024-03-11,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
+2024-03-14,logistics,lane L_C1,20,20,carrier milestone feed,L_C1 running 20 days beyond the planned 20
+2024-03-14,logistics,lane L_C2,18,18,carrier milestone feed,L_C2 running 18 days beyond the planned 20
+2024-03-14,logistics,lane L_C3,16,16,carrier milestone feed,L_C3 running 16 days beyond the planned 20
 2024-03-17,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-03-18,logistics,lane L_C1,12,12,carrier milestone feed,L_C1 running 12 days beyond the planned 20
-2024-03-18,logistics,lane L_C2,20,20,carrier milestone feed,L_C2 running 20 days beyond the planned 20
-2024-03-18,logistics,lane L_C3,16,16,carrier milestone feed,L_C3 running 16 days beyond the planned 20
-2024-03-21,logistics,lane L_C1,16,16,carrier milestone feed,L_C1 running 16 days beyond the planned 20
+2024-03-18,logistics,lane L_C1,29,29,carrier milestone feed,L_C1 running 29 days beyond the planned 20
+2024-03-18,logistics,lane L_C2,18,18,carrier milestone feed,L_C2 running 18 days beyond the planned 20
+2024-03-18,logistics,lane L_C3,28,28,carrier milestone feed,L_C3 running 28 days beyond the planned 20
+2024-03-21,logistics,lane L_C1,18,18,carrier milestone feed,L_C1 running 18 days beyond the planned 20
 2024-03-21,logistics,lane L_C2,18,18,carrier milestone feed,L_C2 running 18 days beyond the planned 20
-2024-03-21,logistics,lane L_C3,16,16,carrier milestone feed,L_C3 running 16 days beyond the planned 20
+2024-03-21,logistics,lane L_C3,38,38,carrier milestone feed,L_C3 running 38 days beyond the planned 20
 2024-03-24,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-03-25,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
-2024-03-25,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
-2024-03-25,logistics,lane L_C3,13,13,carrier milestone feed,L_C3 running 13 days beyond the planned 20
-2024-03-28,logistics,lane L_C1,24,24,carrier milestone feed,L_C1 running 24 days beyond the planned 20
-2024-03-28,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
-2024-03-28,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
-2024-03-30,capacity,PLANT,0.23,1,MES downtime record,"labour shortage, 5.5 hours lost"
+2024-03-25,logistics,lane L_C1,21,21,carrier milestone feed,L_C1 running 21 days beyond the planned 20
+2024-03-25,logistics,lane L_C2,25,25,carrier milestone feed,L_C2 running 25 days beyond the planned 20
+2024-03-25,logistics,lane L_C3,17,17,carrier milestone feed,L_C3 running 17 days beyond the planned 20
+2024-03-26,logistics,Baltimore Key Bridge collapse,1.0,70,risk monitoring feed,Most of the port of Baltimore's marine terminals closed after the Key Bridge collapsed. Cargo rerouted and arrived delayed rather than lost.
+2024-03-28,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
+2024-03-28,logistics,lane L_C3,11,11,carrier milestone feed,L_C3 running 11 days beyond the planned 20
+2024-03-30,quality,PLANT C1,0.1306,3,QMS hold notice,"reject rate 13.1% on 1614 units, 3-day hold"
 2024-03-31,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-04-01,logistics,lane L_C1,30,30,carrier milestone feed,L_C1 running 30 days beyond the planned 20
+2024-04-01,logistics,lane L_C1,11,11,carrier milestone feed,L_C1 running 11 days beyond the planned 20
 2024-04-01,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
-2024-04-01,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
-2024-04-04,logistics,lane L_C1,27,27,carrier milestone feed,L_C1 running 27 days beyond the planned 20
-2024-04-04,logistics,lane L_C2,25,25,carrier milestone feed,L_C2 running 25 days beyond the planned 20
-2024-04-04,logistics,lane L_C3,16,16,carrier milestone feed,L_C3 running 16 days beyond the planned 20
-2024-04-04,capacity,PLANT,0.22,1,MES downtime record,"material starvation, 5.2 hours lost"
+2024-04-04,logistics,lane L_C2,10,10,carrier milestone feed,L_C2 running 10 days beyond the planned 20
+2024-04-04,logistics,lane L_C3,11,11,carrier milestone feed,L_C3 running 11 days beyond the planned 20
 2024-04-07,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-04-07,quality,PLANT C1,0.2556,3,QMS hold notice,"reject rate 25.6% on 2596 units, 3-day hold"
-2024-04-08,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
+2024-04-08,logistics,lane L_C1,11,11,carrier milestone feed,L_C1 running 11 days beyond the planned 20
 2024-04-08,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
-2024-04-08,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
-2024-04-11,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
-2024-04-11,logistics,lane L_C2,14,14,carrier milestone feed,L_C2 running 14 days beyond the planned 20
-2024-04-11,logistics,lane L_C3,13,13,carrier milestone feed,L_C3 running 13 days beyond the planned 20
+2024-04-08,logistics,lane L_C3,19,19,carrier milestone feed,L_C3 running 19 days beyond the planned 20
+2024-04-11,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
+2024-04-11,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
+2024-04-11,capacity,PLANT,0.25,1,MES downtime record,"tooling changeover, 5.9 hours lost"
 2024-04-14,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-04-15,logistics,lane L_C1,12,12,carrier milestone feed,L_C1 running 12 days beyond the planned 20
-2024-04-15,logistics,lane L_C2,14,14,carrier milestone feed,L_C2 running 14 days beyond the planned 20
-2024-04-15,logistics,lane L_C3,20,20,carrier milestone feed,L_C3 running 20 days beyond the planned 20
-2024-04-18,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
-2024-04-18,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
-2024-04-18,logistics,lane L_C3,13,13,carrier milestone feed,L_C3 running 13 days beyond the planned 20
+2024-04-15,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
+2024-04-15,logistics,lane L_C3,16,16,carrier milestone feed,L_C3 running 16 days beyond the planned 20
+2024-04-18,logistics,lane L_C1,15,15,carrier milestone feed,L_C1 running 15 days beyond the planned 20
+2024-04-18,logistics,lane L_C2,16,16,carrier milestone feed,L_C2 running 16 days beyond the planned 20
+2024-04-18,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
+2024-04-20,capacity,PLANT,0.25,1,MES downtime record,"line fault, 6.0 hours lost"
 2024-04-21,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-04-22,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
-2024-04-22,logistics,lane L_C2,23,23,carrier milestone feed,L_C2 running 23 days beyond the planned 20
-2024-04-22,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
-2024-04-25,logistics,lane L_C1,15,15,carrier milestone feed,L_C1 running 15 days beyond the planned 20
-2024-04-25,logistics,lane L_C2,14,14,carrier milestone feed,L_C2 running 14 days beyond the planned 20
-2024-04-25,logistics,lane L_C3,27,27,carrier milestone feed,L_C3 running 27 days beyond the planned 20
-2024-04-26,quality,PLANT C3,0.1306,3,QMS hold notice,"reject rate 13.1% on 1614 units, 3-day hold"
+2024-04-22,logistics,lane L_C1,29,29,carrier milestone feed,L_C1 running 29 days beyond the planned 20
+2024-04-22,logistics,lane L_C2,14,14,carrier milestone feed,L_C2 running 14 days beyond the planned 20
+2024-04-22,logistics,lane L_C3,16,16,carrier milestone feed,L_C3 running 16 days beyond the planned 20
+2024-04-25,logistics,lane L_C2,17,17,carrier milestone feed,L_C2 running 17 days beyond the planned 20
+2024-04-25,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
 2024-04-28,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-04-29,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
-2024-04-29,logistics,lane L_C2,15,15,carrier milestone feed,L_C2 running 15 days beyond the planned 20
-2024-04-29,logistics,lane L_C3,25,25,carrier milestone feed,L_C3 running 25 days beyond the planned 20
-2024-05-02,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
-2024-05-02,logistics,lane L_C2,14,14,carrier milestone feed,L_C2 running 14 days beyond the planned 20
-2024-05-02,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
+2024-04-29,logistics,lane L_C2,22,22,carrier milestone feed,L_C2 running 22 days beyond the planned 20
+2024-05-02,logistics,lane L_C1,17,17,carrier milestone feed,L_C1 running 17 days beyond the planned 20
 2024-05-05,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-05-06,logistics,lane L_C1,23,23,carrier milestone feed,L_C1 running 23 days beyond the planned 20
-2024-05-06,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
-2024-05-06,logistics,lane L_C3,18,18,carrier milestone feed,L_C3 running 18 days beyond the planned 20
-2024-05-08,capacity,PLANT,0.34,1,MES downtime record,"labour shortage, 8.2 hours lost"
-2024-05-09,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
-2024-05-09,logistics,lane L_C2,21,21,carrier milestone feed,L_C2 running 21 days beyond the planned 20
-2024-05-09,logistics,lane L_C3,16,16,carrier milestone feed,L_C3 running 16 days beyond the planned 20
+2024-05-06,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
+2024-05-06,logistics,lane L_C2,11,11,carrier milestone feed,L_C2 running 11 days beyond the planned 20
+2024-05-09,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
 2024-05-12,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-05-13,logistics,lane L_C1,16,16,carrier milestone feed,L_C1 running 16 days beyond the planned 20
-2024-05-13,logistics,lane L_C2,15,15,carrier milestone feed,L_C2 running 15 days beyond the planned 20
-2024-05-13,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
-2024-05-16,logistics,lane L_C1,31,31,carrier milestone feed,L_C1 running 31 days beyond the planned 20
-2024-05-16,logistics,lane L_C2,16,16,carrier milestone feed,L_C2 running 16 days beyond the planned 20
-2024-05-16,logistics,lane L_C3,19,19,carrier milestone feed,L_C3 running 19 days beyond the planned 20
+2024-05-13,logistics,lane L_C1,12,12,carrier milestone feed,L_C1 running 12 days beyond the planned 20
+2024-05-13,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
 2024-05-19,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-05-20,logistics,lane L_C1,19,19,carrier milestone feed,L_C1 running 19 days beyond the planned 20
-2024-05-20,logistics,lane L_C2,16,16,carrier milestone feed,L_C2 running 16 days beyond the planned 20
-2024-05-20,logistics,lane L_C3,13,13,carrier milestone feed,L_C3 running 13 days beyond the planned 20
-2024-05-23,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
-2024-05-23,logistics,lane L_C2,14,14,carrier milestone feed,L_C2 running 14 days beyond the planned 20
-2024-05-23,logistics,lane L_C3,16,16,carrier milestone feed,L_C3 running 16 days beyond the planned 20
+2024-05-20,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
+2024-05-20,logistics,lane L_C2,14,14,carrier milestone feed,L_C2 running 14 days beyond the planned 20
+2024-05-20,logistics,lane L_C3,18,18,carrier milestone feed,L_C3 running 18 days beyond the planned 20
 2024-05-26,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-05-27,logistics,lane L_C1,16,16,carrier milestone feed,L_C1 running 16 days beyond the planned 20
-2024-05-27,logistics,lane L_C2,15,15,carrier milestone feed,L_C2 running 15 days beyond the planned 20
-2024-05-27,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
-2024-05-30,logistics,lane L_C1,17,17,carrier milestone feed,L_C1 running 17 days beyond the planned 20
-2024-05-30,logistics,lane L_C2,15,15,carrier milestone feed,L_C2 running 15 days beyond the planned 20
-2024-05-30,logistics,lane L_C3,13,13,carrier milestone feed,L_C3 running 13 days beyond the planned 20
+2024-05-27,logistics,lane L_C1,9,9,carrier milestone feed,L_C1 running 9 days beyond the planned 20
+2024-05-27,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
+2024-05-30,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
+2024-05-30,logistics,lane L_C2,20,20,carrier milestone feed,L_C2 running 20 days beyond the planned 20
+2024-05-30,logistics,lane L_C3,16,16,carrier milestone feed,L_C3 running 16 days beyond the planned 20
 2024-06-02,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-06-03,logistics,lane L_C1,15,15,carrier milestone feed,L_C1 running 15 days beyond the planned 20
-2024-06-03,logistics,lane L_C2,16,16,carrier milestone feed,L_C2 running 16 days beyond the planned 20
-2024-06-03,logistics,lane L_C3,13,13,carrier milestone feed,L_C3 running 13 days beyond the planned 20
+2024-06-03,logistics,lane L_C1,10,10,carrier milestone feed,L_C1 running 10 days beyond the planned 20
+2024-06-03,logistics,lane L_C2,8,8,carrier milestone feed,L_C2 running 8 days beyond the planned 20
+2024-06-03,logistics,lane L_C3,11,11,carrier milestone feed,L_C3 running 11 days beyond the planned 20
 2024-06-06,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
-2024-06-06,logistics,lane L_C2,15,15,carrier milestone feed,L_C2 running 15 days beyond the planned 20
-2024-06-06,logistics,lane L_C3,11,11,carrier milestone feed,L_C3 running 11 days beyond the planned 20
+2024-06-06,logistics,lane L_C2,24,24,carrier milestone feed,L_C2 running 24 days beyond the planned 20
+2024-06-06,logistics,lane L_C3,23,23,carrier milestone feed,L_C3 running 23 days beyond the planned 20
 2024-06-09,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-06-10,logistics,lane L_C1,12,12,carrier milestone feed,L_C1 running 12 days beyond the planned 20
-2024-06-10,logistics,lane L_C2,14,14,carrier milestone feed,L_C2 running 14 days beyond the planned 20
-2024-06-10,logistics,lane L_C3,16,16,carrier milestone feed,L_C3 running 16 days beyond the planned 20
-2024-06-13,logistics,lane L_C1,17,17,carrier milestone feed,L_C1 running 17 days beyond the planned 20
-2024-06-13,logistics,lane L_C2,16,16,carrier milestone feed,L_C2 running 16 days beyond the planned 20
-2024-06-13,logistics,lane L_C3,21,21,carrier milestone feed,L_C3 running 21 days beyond the planned 20
+2024-06-10,logistics,lane L_C1,22,22,carrier milestone feed,L_C1 running 22 days beyond the planned 20
+2024-06-10,logistics,lane L_C2,18,18,carrier milestone feed,L_C2 running 18 days beyond the planned 20
+2024-06-10,logistics,lane L_C3,13,13,carrier milestone feed,L_C3 running 13 days beyond the planned 20
+2024-06-13,logistics,lane L_C1,23,23,carrier milestone feed,L_C1 running 23 days beyond the planned 20
+2024-06-13,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
+2024-06-13,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
 2024-06-16,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-06-17,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
-2024-06-17,logistics,lane L_C2,29,29,carrier milestone feed,L_C2 running 29 days beyond the planned 20
-2024-06-17,logistics,lane L_C3,13,13,carrier milestone feed,L_C3 running 13 days beyond the planned 20
-2024-06-20,logistics,lane L_C1,15,15,carrier milestone feed,L_C1 running 15 days beyond the planned 20
-2024-06-20,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
+2024-06-17,logistics,lane L_C1,10,10,carrier milestone feed,L_C1 running 10 days beyond the planned 20
+2024-06-17,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
+2024-06-17,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
+2024-06-20,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
+2024-06-20,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
 2024-06-20,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
 2024-06-23,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-06-24,logistics,lane L_C1,23,23,carrier milestone feed,L_C1 running 23 days beyond the planned 20
-2024-06-24,logistics,lane L_C2,18,18,carrier milestone feed,L_C2 running 18 days beyond the planned 20
-2024-06-24,logistics,lane L_C3,13,13,carrier milestone feed,L_C3 running 13 days beyond the planned 20
-2024-06-27,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
+2024-06-24,logistics,lane L_C1,10,10,carrier milestone feed,L_C1 running 10 days beyond the planned 20
+2024-06-24,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
+2024-06-24,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
+2024-06-27,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
 2024-06-27,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
-2024-06-27,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
-2024-06-29,capacity,PLANT,0.32,1,MES downtime record,"line fault, 7.7 hours lost"
+2024-06-27,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
 2024-06-30,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-07-01,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
+2024-07-01,logistics,lane L_C1,27,27,carrier milestone feed,L_C1 running 27 days beyond the planned 20
 2024-07-01,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
-2024-07-01,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
-2024-07-04,logistics,lane L_C1,21,21,carrier milestone feed,L_C1 running 21 days beyond the planned 20
-2024-07-04,logistics,lane L_C2,17,17,carrier milestone feed,L_C2 running 17 days beyond the planned 20
-2024-07-04,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
+2024-07-01,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
+2024-07-04,logistics,lane L_C1,12,12,carrier milestone feed,L_C1 running 12 days beyond the planned 20
+2024-07-04,logistics,lane L_C2,14,14,carrier milestone feed,L_C2 running 14 days beyond the planned 20
+2024-07-04,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
 2024-07-07,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2024-07-08,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
 2024-07-08,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
-2024-07-08,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
-2024-07-11,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
+2024-07-08,logistics,lane L_C3,13,13,carrier milestone feed,L_C3 running 13 days beyond the planned 20
+2024-07-08,capacity,PLANT,0.41,1,MES downtime record,"tooling changeover, 9.9 hours lost"
+2024-07-09,capacity,PLANT,0.35,1,MES downtime record,"line fault, 8.4 hours lost"
+2024-07-11,logistics,lane L_C1,12,12,carrier milestone feed,L_C1 running 12 days beyond the planned 20
 2024-07-11,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
-2024-07-11,logistics,lane L_C3,29,29,carrier milestone feed,L_C3 running 29 days beyond the planned 20
-2024-07-13,capacity,PLANT,0.23,1,MES downtime record,"labour shortage, 5.5 hours lost"
+2024-07-11,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
 2024-07-14,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-07-15,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
-2024-07-15,logistics,lane L_C2,16,16,carrier milestone feed,L_C2 running 16 days beyond the planned 20
-2024-07-15,logistics,lane L_C3,13,13,carrier milestone feed,L_C3 running 13 days beyond the planned 20
+2024-07-15,logistics,lane L_C1,15,15,carrier milestone feed,L_C1 running 15 days beyond the planned 20
+2024-07-15,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
+2024-07-15,logistics,lane L_C3,17,17,carrier milestone feed,L_C3 running 17 days beyond the planned 20
 2024-07-18,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
-2024-07-18,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
-2024-07-18,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
+2024-07-18,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
+2024-07-18,logistics,lane L_C3,11,11,carrier milestone feed,L_C3 running 11 days beyond the planned 20
+2024-07-18,capacity,PLANT,0.2,1,MES downtime record,"labour shortage, 4.7 hours lost"
+2024-07-19,quality,PLANT C1,0.2612,3,QMS hold notice,"reject rate 26.1% on 1782 units, 3-day hold"
+2024-07-20,capacity,PLANT,0.24,1,MES downtime record,"labour shortage, 5.8 hours lost"
 2024-07-21,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2024-07-22,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
-2024-07-22,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
-2024-07-22,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
-2024-07-25,logistics,lane L_C1,15,15,carrier milestone feed,L_C1 running 15 days beyond the planned 20
-2024-07-25,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
-2024-07-25,logistics,lane L_C3,13,13,carrier milestone feed,L_C3 running 13 days beyond the planned 20
+2024-07-22,logistics,lane L_C2,19,19,carrier milestone feed,L_C2 running 19 days beyond the planned 20
+2024-07-22,logistics,lane L_C3,13,13,carrier milestone feed,L_C3 running 13 days beyond the planned 20
+2024-07-25,logistics,lane L_C1,12,12,carrier milestone feed,L_C1 running 12 days beyond the planned 20
+2024-07-25,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
+2024-07-25,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
 2024-07-28,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-07-29,logistics,lane L_C1,11,11,carrier milestone feed,L_C1 running 11 days beyond the planned 20
-2024-07-29,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
-2024-07-29,logistics,lane L_C3,13,13,carrier milestone feed,L_C3 running 13 days beyond the planned 20
-2024-08-01,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
+2024-07-29,logistics,lane L_C1,10,10,carrier milestone feed,L_C1 running 10 days beyond the planned 20
+2024-07-29,logistics,lane L_C2,22,22,carrier milestone feed,L_C2 running 22 days beyond the planned 20
+2024-07-29,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
+2024-08-01,logistics,lane L_C1,22,22,carrier milestone feed,L_C1 running 22 days beyond the planned 20
 2024-08-01,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
-2024-08-01,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
-2024-08-01,capacity,PLANT,0.37,1,MES downtime record,"line fault, 8.9 hours lost"
+2024-08-01,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
+2024-08-02,quality,PLANT C1,0.1874,3,QMS hold notice,"reject rate 18.7% on 436 units, 3-day hold"
 2024-08-04,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-08-05,logistics,lane L_C1,15,15,carrier milestone feed,L_C1 running 15 days beyond the planned 20
+2024-08-05,logistics,lane L_C1,23,23,carrier milestone feed,L_C1 running 23 days beyond the planned 20
 2024-08-05,logistics,lane L_C2,16,16,carrier milestone feed,L_C2 running 16 days beyond the planned 20
-2024-08-05,logistics,lane L_C3,18,18,carrier milestone feed,L_C3 running 18 days beyond the planned 20
-2024-08-08,logistics,lane L_C1,25,25,carrier milestone feed,L_C1 running 25 days beyond the planned 20
-2024-08-08,logistics,lane L_C2,15,15,carrier milestone feed,L_C2 running 15 days beyond the planned 20
-2024-08-08,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
+2024-08-05,logistics,lane L_C3,17,17,carrier milestone feed,L_C3 running 17 days beyond the planned 20
+2024-08-07,capacity,PLANT,0.4,1,MES downtime record,"planned maintenance, 9.6 hours lost"
+2024-08-08,logistics,lane L_C1,22,22,carrier milestone feed,L_C1 running 22 days beyond the planned 20
+2024-08-08,logistics,lane L_C2,17,17,carrier milestone feed,L_C2 running 17 days beyond the planned 20
+2024-08-08,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
 2024-08-11,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-08-12,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
-2024-08-12,logistics,lane L_C2,16,16,carrier milestone feed,L_C2 running 16 days beyond the planned 20
-2024-08-12,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
-2024-08-15,logistics,lane L_C1,16,16,carrier milestone feed,L_C1 running 16 days beyond the planned 20
-2024-08-15,logistics,lane L_C2,15,15,carrier milestone feed,L_C2 running 15 days beyond the planned 20
-2024-08-15,logistics,lane L_C3,16,16,carrier milestone feed,L_C3 running 16 days beyond the planned 20
-2024-08-15,capacity,PLANT,0.29,1,MES downtime record,"tooling changeover, 7.0 hours lost"
-2024-08-15,quality,PLANT C3,0.2612,3,QMS hold notice,"reject rate 26.1% on 1782 units, 3-day hold"
-2024-08-17,capacity,PLANT,0.27,1,MES downtime record,"labour shortage, 6.6 hours lost"
+2024-08-12,logistics,lane L_C1,17,17,carrier milestone feed,L_C1 running 17 days beyond the planned 20
+2024-08-12,logistics,lane L_C2,18,18,carrier milestone feed,L_C2 running 18 days beyond the planned 20
+2024-08-12,logistics,lane L_C3,19,19,carrier milestone feed,L_C3 running 19 days beyond the planned 20
+2024-08-15,logistics,lane L_C1,19,19,carrier milestone feed,L_C1 running 19 days beyond the planned 20
+2024-08-15,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
+2024-08-15,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
 2024-08-18,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-08-19,logistics,lane L_C1,12,12,carrier milestone feed,L_C1 running 12 days beyond the planned 20
-2024-08-19,logistics,lane L_C2,25,25,carrier milestone feed,L_C2 running 25 days beyond the planned 20
-2024-08-19,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
-2024-08-22,logistics,lane L_C1,18,18,carrier milestone feed,L_C1 running 18 days beyond the planned 20
-2024-08-22,logistics,lane L_C2,24,24,carrier milestone feed,L_C2 running 24 days beyond the planned 20
-2024-08-22,logistics,lane L_C3,24,24,carrier milestone feed,L_C3 running 24 days beyond the planned 20
+2024-08-19,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
+2024-08-19,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
+2024-08-19,logistics,lane L_C3,16,16,carrier milestone feed,L_C3 running 16 days beyond the planned 20
+2024-08-22,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
+2024-08-22,logistics,lane L_C2,11,11,carrier milestone feed,L_C2 running 11 days beyond the planned 20
+2024-08-22,logistics,lane L_C3,11,11,carrier milestone feed,L_C3 running 11 days beyond the planned 20
+2024-08-23,quality,PLANT C1,0.0777,3,QMS hold notice,"reject rate 7.8% on 2095 units, 3-day hold"
 2024-08-25,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-08-26,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
-2024-08-26,logistics,lane L_C2,11,11,carrier milestone feed,L_C2 running 11 days beyond the planned 20
-2024-08-26,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
-2024-08-26,capacity,PLANT,0.37,1,MES downtime record,"line fault, 8.8 hours lost"
+2024-08-26,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
+2024-08-26,logistics,lane L_C2,16,16,carrier milestone feed,L_C2 running 16 days beyond the planned 20
+2024-08-26,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
 2024-08-29,logistics,lane L_C1,15,15,carrier milestone feed,L_C1 running 15 days beyond the planned 20
 2024-08-29,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
-2024-08-29,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
-2024-08-29,quality,PLANT C3,0.1874,3,QMS hold notice,"reject rate 18.7% on 436 units, 3-day hold"
+2024-08-29,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
 2024-09-01,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2024-09-02,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
-2024-09-02,logistics,lane L_C2,14,14,carrier milestone feed,L_C2 running 14 days beyond the planned 20
-2024-09-02,logistics,lane L_C3,24,24,carrier milestone feed,L_C3 running 24 days beyond the planned 20
-2024-09-05,logistics,lane L_C1,10,10,carrier milestone feed,L_C1 running 10 days beyond the planned 20
-2024-09-05,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
-2024-09-05,logistics,lane L_C3,24,24,carrier milestone feed,L_C3 running 24 days beyond the planned 20
-2024-09-05,capacity,PLANT,0.32,1,MES downtime record,"labour shortage, 7.7 hours lost"
+2024-09-02,logistics,lane L_C2,15,15,carrier milestone feed,L_C2 running 15 days beyond the planned 20
+2024-09-02,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
+2024-09-05,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
+2024-09-05,logistics,lane L_C2,23,23,carrier milestone feed,L_C2 running 23 days beyond the planned 20
+2024-09-05,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
 2024-09-08,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-09-09,logistics,lane L_C1,16,16,carrier milestone feed,L_C1 running 16 days beyond the planned 20
-2024-09-09,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
+2024-09-09,logistics,lane L_C1,15,15,carrier milestone feed,L_C1 running 15 days beyond the planned 20
+2024-09-09,logistics,lane L_C2,14,14,carrier milestone feed,L_C2 running 14 days beyond the planned 20
 2024-09-09,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
 2024-09-12,logistics,lane L_C1,11,11,carrier milestone feed,L_C1 running 11 days beyond the planned 20
-2024-09-12,logistics,lane L_C2,14,14,carrier milestone feed,L_C2 running 14 days beyond the planned 20
-2024-09-12,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
+2024-09-12,logistics,lane L_C2,15,15,carrier milestone feed,L_C2 running 15 days beyond the planned 20
+2024-09-12,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
 2024-09-15,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-09-16,logistics,lane L_C1,11,11,carrier milestone feed,L_C1 running 11 days beyond the planned 20
-2024-09-16,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
-2024-09-16,logistics,lane L_C3,11,11,carrier milestone feed,L_C3 running 11 days beyond the planned 20
-2024-09-19,logistics,lane L_C1,26,26,carrier milestone feed,L_C1 running 26 days beyond the planned 20
-2024-09-19,logistics,lane L_C2,21,21,carrier milestone feed,L_C2 running 21 days beyond the planned 20
-2024-09-19,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
-2024-09-19,quality,PLANT C3,0.0777,3,QMS hold notice,"reject rate 7.8% on 2095 units, 3-day hold"
+2024-09-16,logistics,lane L_C1,22,22,carrier milestone feed,L_C1 running 22 days beyond the planned 20
+2024-09-16,logistics,lane L_C2,10,10,carrier milestone feed,L_C2 running 10 days beyond the planned 20
+2024-09-16,logistics,lane L_C3,13,13,carrier milestone feed,L_C3 running 13 days beyond the planned 20
+2024-09-19,logistics,lane L_C1,10,10,carrier milestone feed,L_C1 running 10 days beyond the planned 20
+2024-09-19,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
+2024-09-19,logistics,lane L_C3,23,23,carrier milestone feed,L_C3 running 23 days beyond the planned 20
 2024-09-22,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-09-23,logistics,lane L_C1,16,16,carrier milestone feed,L_C1 running 16 days beyond the planned 20
-2024-09-23,logistics,lane L_C2,14,14,carrier milestone feed,L_C2 running 14 days beyond the planned 20
-2024-09-23,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
-2024-09-26,logistics,lane L_C1,16,16,carrier milestone feed,L_C1 running 16 days beyond the planned 20
+2024-09-23,logistics,lane L_C1,34,34,carrier milestone feed,L_C1 running 34 days beyond the planned 20
+2024-09-23,logistics,lane L_C2,24,24,carrier milestone feed,L_C2 running 24 days beyond the planned 20
+2024-09-23,logistics,lane L_C3,24,24,carrier milestone feed,L_C3 running 24 days beyond the planned 20
+2024-09-26,logistics,lane L_C1,15,15,carrier milestone feed,L_C1 running 15 days beyond the planned 20
 2024-09-26,logistics,lane L_C2,15,15,carrier milestone feed,L_C2 running 15 days beyond the planned 20
-2024-09-26,logistics,lane L_C3,13,13,carrier milestone feed,L_C3 running 13 days beyond the planned 20
+2024-09-26,logistics,lane L_C3,17,17,carrier milestone feed,L_C3 running 17 days beyond the planned 20
 2024-09-29,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-09-30,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
-2024-09-30,logistics,lane L_C2,23,23,carrier milestone feed,L_C2 running 23 days beyond the planned 20
-2024-09-30,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
-2024-10-03,logistics,lane L_C1,12,12,carrier milestone feed,L_C1 running 12 days beyond the planned 20
-2024-10-03,logistics,lane L_C2,16,16,carrier milestone feed,L_C2 running 16 days beyond the planned 20
-2024-10-03,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
+2024-09-29,quality,PLANT C3,0.1207,2,QMS hold notice,"reject rate 12.1% on 2487 units, 2-day hold"
+2024-09-30,logistics,lane L_C1,18,18,carrier milestone feed,L_C1 running 18 days beyond the planned 20
+2024-09-30,logistics,lane L_C2,18,18,carrier milestone feed,L_C2 running 18 days beyond the planned 20
+2024-09-30,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
+2024-10-03,logistics,lane L_C1,16,16,carrier milestone feed,L_C1 running 16 days beyond the planned 20
+2024-10-03,logistics,lane L_C2,27,27,carrier milestone feed,L_C2 running 27 days beyond the planned 20
+2024-10-03,logistics,lane L_C3,21,21,carrier milestone feed,L_C3 running 21 days beyond the planned 20
 2024-10-06,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-10-07,logistics,lane L_C1,12,12,carrier milestone feed,L_C1 running 12 days beyond the planned 20
+2024-10-07,logistics,lane L_C1,15,15,carrier milestone feed,L_C1 running 15 days beyond the planned 20
 2024-10-07,logistics,lane L_C2,16,16,carrier milestone feed,L_C2 running 16 days beyond the planned 20
-2024-10-07,logistics,lane L_C3,13,13,carrier milestone feed,L_C3 running 13 days beyond the planned 20
-2024-10-10,logistics,lane L_C1,11,11,carrier milestone feed,L_C1 running 11 days beyond the planned 20
-2024-10-10,logistics,lane L_C2,11,11,carrier milestone feed,L_C2 running 11 days beyond the planned 20
-2024-10-10,logistics,lane L_C3,23,23,carrier milestone feed,L_C3 running 23 days beyond the planned 20
+2024-10-07,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
+2024-10-10,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
+2024-10-10,logistics,lane L_C2,21,21,carrier milestone feed,L_C2 running 21 days beyond the planned 20
+2024-10-10,logistics,lane L_C3,16,16,carrier milestone feed,L_C3 running 16 days beyond the planned 20
 2024-10-13,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-10-14,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
-2024-10-14,logistics,lane L_C2,20,20,carrier milestone feed,L_C2 running 20 days beyond the planned 20
-2024-10-14,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
+2024-10-14,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
+2024-10-14,logistics,lane L_C2,28,28,carrier milestone feed,L_C2 running 28 days beyond the planned 20
+2024-10-14,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
 2024-10-17,logistics,lane L_C1,11,11,carrier milestone feed,L_C1 running 11 days beyond the planned 20
-2024-10-17,logistics,lane L_C2,11,11,carrier milestone feed,L_C2 running 11 days beyond the planned 20
-2024-10-17,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
-2024-10-17,capacity,PLANT,0.35,1,MES downtime record,"labour shortage, 8.5 hours lost"
+2024-10-17,logistics,lane L_C2,10,10,carrier milestone feed,L_C2 running 10 days beyond the planned 20
+2024-10-17,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
+2024-10-18,capacity,PLANT,0.35,1,MES downtime record,"labour shortage, 8.4 hours lost"
 2024-10-20,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-10-21,logistics,lane L_C1,11,11,carrier milestone feed,L_C1 running 11 days beyond the planned 20
-2024-10-21,logistics,lane L_C2,21,21,carrier milestone feed,L_C2 running 21 days beyond the planned 20
-2024-10-21,logistics,lane L_C3,13,13,carrier milestone feed,L_C3 running 13 days beyond the planned 20
-2024-10-24,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
-2024-10-24,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
-2024-10-24,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
+2024-10-21,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
+2024-10-21,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
+2024-10-21,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
+2024-10-24,logistics,lane L_C1,10,10,carrier milestone feed,L_C1 running 10 days beyond the planned 20
+2024-10-24,logistics,lane L_C2,11,11,carrier milestone feed,L_C2 running 11 days beyond the planned 20
+2024-10-24,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
 2024-10-27,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-10-27,quality,PLANT C2,0.1207,2,QMS hold notice,"reject rate 12.1% on 2487 units, 2-day hold"
-2024-10-28,logistics,lane L_C1,15,15,carrier milestone feed,L_C1 running 15 days beyond the planned 20
-2024-10-28,logistics,lane L_C2,11,11,carrier milestone feed,L_C2 running 11 days beyond the planned 20
-2024-10-28,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
-2024-10-31,logistics,lane L_C1,12,12,carrier milestone feed,L_C1 running 12 days beyond the planned 20
-2024-10-31,logistics,lane L_C2,15,15,carrier milestone feed,L_C2 running 15 days beyond the planned 20
-2024-10-31,logistics,lane L_C3,24,24,carrier milestone feed,L_C3 running 24 days beyond the planned 20
+2024-10-28,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
+2024-10-28,logistics,lane L_C2,27,27,carrier milestone feed,L_C2 running 27 days beyond the planned 20
+2024-10-28,logistics,lane L_C3,34,34,carrier milestone feed,L_C3 running 34 days beyond the planned 20
+2024-10-31,logistics,lane L_C1,15,15,carrier milestone feed,L_C1 running 15 days beyond the planned 20
+2024-10-31,logistics,lane L_C2,14,14,carrier milestone feed,L_C2 running 14 days beyond the planned 20
+2024-10-31,logistics,lane L_C3,21,21,carrier milestone feed,L_C3 running 21 days beyond the planned 20
 2024-11-03,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-11-04,logistics,lane L_C1,15,15,carrier milestone feed,L_C1 running 15 days beyond the planned 20
-2024-11-04,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
-2024-11-04,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
-2024-11-07,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
-2024-11-07,logistics,lane L_C2,14,14,carrier milestone feed,L_C2 running 14 days beyond the planned 20
-2024-11-07,logistics,lane L_C3,11,11,carrier milestone feed,L_C3 running 11 days beyond the planned 20
-2024-11-09,capacity,PLANT,0.4,1,MES downtime record,"labour shortage, 9.5 hours lost"
+2024-11-04,logistics,lane L_C1,11,11,carrier milestone feed,L_C1 running 11 days beyond the planned 20
+2024-11-04,logistics,lane L_C2,20,20,carrier milestone feed,L_C2 running 20 days beyond the planned 20
+2024-11-04,logistics,lane L_C3,13,13,carrier milestone feed,L_C3 running 13 days beyond the planned 20
+2024-11-07,logistics,lane L_C1,15,15,carrier milestone feed,L_C1 running 15 days beyond the planned 20
+2024-11-07,logistics,lane L_C2,15,15,carrier milestone feed,L_C2 running 15 days beyond the planned 20
+2024-11-07,logistics,lane L_C3,10,10,carrier milestone feed,L_C3 running 10 days beyond the planned 20
+2024-11-07,quality,PLANT C3,0.2183,5,QMS hold notice,"reject rate 21.8% on 1227 units, 5-day hold"
 2024-11-10,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-11-11,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
-2024-11-11,logistics,lane L_C2,14,14,carrier milestone feed,L_C2 running 14 days beyond the planned 20
-2024-11-11,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
-2024-11-14,logistics,lane L_C1,24,24,carrier milestone feed,L_C1 running 24 days beyond the planned 20
-2024-11-14,logistics,lane L_C2,25,25,carrier milestone feed,L_C2 running 25 days beyond the planned 20
-2024-11-14,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
+2024-11-11,logistics,lane L_C1,12,12,carrier milestone feed,L_C1 running 12 days beyond the planned 20
+2024-11-11,logistics,lane L_C2,27,27,carrier milestone feed,L_C2 running 27 days beyond the planned 20
+2024-11-11,logistics,lane L_C3,11,11,carrier milestone feed,L_C3 running 11 days beyond the planned 20
+2024-11-14,logistics,lane L_C1,15,15,carrier milestone feed,L_C1 running 15 days beyond the planned 20
+2024-11-14,logistics,lane L_C2,15,15,carrier milestone feed,L_C2 running 15 days beyond the planned 20
+2024-11-14,logistics,lane L_C3,17,17,carrier milestone feed,L_C3 running 17 days beyond the planned 20
 2024-11-17,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-11-18,logistics,lane L_C1,12,12,carrier milestone feed,L_C1 running 12 days beyond the planned 20
-2024-11-18,logistics,lane L_C2,16,16,carrier milestone feed,L_C2 running 16 days beyond the planned 20
-2024-11-18,logistics,lane L_C3,13,13,carrier milestone feed,L_C3 running 13 days beyond the planned 20
-2024-11-21,logistics,lane L_C1,16,16,carrier milestone feed,L_C1 running 16 days beyond the planned 20
-2024-11-21,logistics,lane L_C2,16,16,carrier milestone feed,L_C2 running 16 days beyond the planned 20
-2024-11-21,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
+2024-11-18,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
+2024-11-18,logistics,lane L_C2,14,14,carrier milestone feed,L_C2 running 14 days beyond the planned 20
+2024-11-18,logistics,lane L_C3,11,11,carrier milestone feed,L_C3 running 11 days beyond the planned 20
+2024-11-21,logistics,lane L_C1,12,12,carrier milestone feed,L_C1 running 12 days beyond the planned 20
+2024-11-21,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
+2024-11-21,logistics,lane L_C3,11,11,carrier milestone feed,L_C3 running 11 days beyond the planned 20
+2024-11-23,capacity,PLANT,0.22,1,MES downtime record,"planned maintenance, 5.3 hours lost"
+2024-11-23,quality,PLANT C2,0.232,3,QMS hold notice,"reject rate 23.2% on 2210 units, 3-day hold"
 2024-11-24,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-11-25,logistics,lane L_C1,12,12,carrier milestone feed,L_C1 running 12 days beyond the planned 20
-2024-11-25,logistics,lane L_C2,28,28,carrier milestone feed,L_C2 running 28 days beyond the planned 20
-2024-11-25,logistics,lane L_C3,11,11,carrier milestone feed,L_C3 running 11 days beyond the planned 20
-2024-11-28,logistics,lane L_C1,19,19,carrier milestone feed,L_C1 running 19 days beyond the planned 20
+2024-11-25,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
+2024-11-25,logistics,lane L_C2,21,21,carrier milestone feed,L_C2 running 21 days beyond the planned 20
+2024-11-25,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
+2024-11-28,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
 2024-11-28,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
-2024-11-28,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
+2024-11-28,logistics,lane L_C3,16,16,carrier milestone feed,L_C3 running 16 days beyond the planned 20
 2024-12-01,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-12-02,logistics,lane L_C1,18,18,carrier milestone feed,L_C1 running 18 days beyond the planned 20
-2024-12-02,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
-2024-12-02,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
-2024-12-05,logistics,lane L_C1,10,10,carrier milestone feed,L_C1 running 10 days beyond the planned 20
+2024-12-02,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
+2024-12-02,logistics,lane L_C2,14,14,carrier milestone feed,L_C2 running 14 days beyond the planned 20
+2024-12-02,logistics,lane L_C3,24,24,carrier milestone feed,L_C3 running 24 days beyond the planned 20
+2024-12-05,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
 2024-12-05,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
 2024-12-05,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
-2024-12-05,quality,PLANT C2,0.2183,5,QMS hold notice,"reject rate 21.8% on 1227 units, 5-day hold"
 2024-12-08,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-12-09,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
-2024-12-09,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
-2024-12-09,logistics,lane L_C3,11,11,carrier milestone feed,L_C3 running 11 days beyond the planned 20
-2024-12-12,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
-2024-12-12,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
-2024-12-12,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
-2024-12-14,capacity,PLANT,0.25,1,MES downtime record,"tooling changeover, 5.9 hours lost"
+2024-12-09,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
+2024-12-09,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
+2024-12-09,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
+2024-12-12,logistics,lane L_C1,15,15,carrier milestone feed,L_C1 running 15 days beyond the planned 20
+2024-12-12,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
+2024-12-12,logistics,lane L_C3,25,25,carrier milestone feed,L_C3 running 25 days beyond the planned 20
+2024-12-12,capacity,PLANT,0.23,1,MES downtime record,"line fault, 5.5 hours lost"
 2024-12-15,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2024-12-16,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
-2024-12-16,logistics,lane L_C2,11,11,carrier milestone feed,L_C2 running 11 days beyond the planned 20
-2024-12-16,logistics,lane L_C3,16,16,carrier milestone feed,L_C3 running 16 days beyond the planned 20
-2024-12-19,logistics,lane L_C1,17,17,carrier milestone feed,L_C1 running 17 days beyond the planned 20
-2024-12-19,logistics,lane L_C2,18,18,carrier milestone feed,L_C2 running 18 days beyond the planned 20
-2024-12-19,logistics,lane L_C3,17,17,carrier milestone feed,L_C3 running 17 days beyond the planned 20
-2024-12-21,quality,PLANT C1,0.232,3,QMS hold notice,"reject rate 23.2% on 2210 units, 3-day hold"
+2024-12-16,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
+2024-12-16,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
+2024-12-19,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
+2024-12-19,logistics,lane L_C2,16,16,carrier milestone feed,L_C2 running 16 days beyond the planned 20
+2024-12-19,logistics,lane L_C3,11,11,carrier milestone feed,L_C3 running 11 days beyond the planned 20
 2024-12-22,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-12-23,logistics,lane L_C1,12,12,carrier milestone feed,L_C1 running 12 days beyond the planned 20
-2024-12-23,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
-2024-12-23,logistics,lane L_C3,27,27,carrier milestone feed,L_C3 running 27 days beyond the planned 20
-2024-12-24,capacity,PLANT,0.25,1,MES downtime record,"line fault, 6.0 hours lost"
-2024-12-26,logistics,lane L_C1,11,11,carrier milestone feed,L_C1 running 11 days beyond the planned 20
-2024-12-26,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
-2024-12-26,logistics,lane L_C3,29,29,carrier milestone feed,L_C3 running 29 days beyond the planned 20
+2024-12-23,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
+2024-12-23,logistics,lane L_C2,15,15,carrier milestone feed,L_C2 running 15 days beyond the planned 20
+2024-12-23,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
+2024-12-26,logistics,lane L_C1,12,12,carrier milestone feed,L_C1 running 12 days beyond the planned 20
+2024-12-26,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
+2024-12-26,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
 2024-12-29,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2024-12-30,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
-2024-12-30,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
-2024-12-30,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
-2025-01-02,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
-2025-01-02,logistics,lane L_C2,14,14,carrier milestone feed,L_C2 running 14 days beyond the planned 20
-2025-01-02,logistics,lane L_C3,13,13,carrier milestone feed,L_C3 running 13 days beyond the planned 20
+2024-12-30,logistics,lane L_C1,12,12,carrier milestone feed,L_C1 running 12 days beyond the planned 20
+2024-12-30,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
+2024-12-30,logistics,lane L_C3,13,13,carrier milestone feed,L_C3 running 13 days beyond the planned 20
+2024-12-31,quality,PLANT C2,0.2855,5,QMS hold notice,"reject rate 28.5% on 2880 units, 5-day hold"
+2025-01-02,logistics,lane L_C1,16,16,carrier milestone feed,L_C1 running 16 days beyond the planned 20
+2025-01-02,logistics,lane L_C2,18,18,carrier milestone feed,L_C2 running 18 days beyond the planned 20
+2025-01-02,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
 2025-01-05,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2025-01-06,logistics,lane L_C1,11,11,carrier milestone feed,L_C1 running 11 days beyond the planned 20
-2025-01-06,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
-2025-01-06,logistics,lane L_C3,10,10,carrier milestone feed,L_C3 running 10 days beyond the planned 20
-2025-01-09,logistics,lane L_C1,24,24,carrier milestone feed,L_C1 running 24 days beyond the planned 20
+2025-01-06,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
+2025-01-06,logistics,lane L_C2,14,14,carrier milestone feed,L_C2 running 14 days beyond the planned 20
+2025-01-06,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
+2025-01-09,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
 2025-01-09,logistics,lane L_C2,15,15,carrier milestone feed,L_C2 running 15 days beyond the planned 20
-2025-01-09,logistics,lane L_C3,16,16,carrier milestone feed,L_C3 running 16 days beyond the planned 20
+2025-01-09,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
 2025-01-12,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2025-01-13,logistics,lane L_C1,15,15,carrier milestone feed,L_C1 running 15 days beyond the planned 20
-2025-01-13,logistics,lane L_C2,16,16,carrier milestone feed,L_C2 running 16 days beyond the planned 20
-2025-01-13,logistics,lane L_C3,25,25,carrier milestone feed,L_C3 running 25 days beyond the planned 20
-2025-01-16,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
-2025-01-16,logistics,lane L_C2,14,14,carrier milestone feed,L_C2 running 14 days beyond the planned 20
-2025-01-16,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
+2025-01-13,logistics,lane L_C1,22,22,carrier milestone feed,L_C1 running 22 days beyond the planned 20
+2025-01-13,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
+2025-01-13,logistics,lane L_C3,28,28,carrier milestone feed,L_C3 running 28 days beyond the planned 20
+2025-01-16,logistics,lane L_C1,15,15,carrier milestone feed,L_C1 running 15 days beyond the planned 20
+2025-01-16,logistics,lane L_C2,19,19,carrier milestone feed,L_C2 running 19 days beyond the planned 20
+2025-01-16,logistics,lane L_C3,18,18,carrier milestone feed,L_C3 running 18 days beyond the planned 20
 2025-01-19,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2025-01-23,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
 2025-01-26,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2025-01-28,quality,PLANT C1,0.2855,5,QMS hold notice,"reject rate 28.5% on 2880 units, 5-day hold"
-2025-01-30,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
 2025-02-02,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2025-02-06,logistics,lane L_C1,15,15,carrier milestone feed,L_C1 running 15 days beyond the planned 20
+2025-02-03,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
+2025-02-04,capacity,PLANT,0.19,1,MES downtime record,"planned maintenance, 4.5 hours lost"
 2025-02-09,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2025-02-13,logistics,lane L_C3,9,9,carrier milestone feed,L_C3 running 9 days beyond the planned 20
+2025-02-10,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
 2025-02-16,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2025-02-17,logistics,lane L_C1,19,19,carrier milestone feed,L_C1 running 19 days beyond the planned 20
 2025-02-23,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2025-02-27,logistics,lane L_C1,10,10,carrier milestone feed,L_C1 running 10 days beyond the planned 20
+2025-02-27,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
 2025-03-02,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2025-03-03,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
+2025-03-06,quality,PLANT C3,0.1036,2,QMS hold notice,"reject rate 10.4% on 1040 units, 2-day hold"
+2025-03-07,capacity,PLANT,0.31,1,MES downtime record,"planned maintenance, 7.5 hours lost"
 2025-03-09,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2025-03-12,capacity,PLANT,0.41,1,MES downtime record,"tooling changeover, 9.9 hours lost"
-2025-03-13,logistics,lane L_C3,16,16,carrier milestone feed,L_C3 running 16 days beyond the planned 20
-2025-03-13,capacity,PLANT,0.35,1,MES downtime record,"line fault, 8.4 hours lost"
+2025-03-15,quality,PLANT C3,0.185,2,QMS hold notice,"reject rate 18.5% on 2676 units, 2-day hold"
 2025-03-16,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2025-03-22,capacity,PLANT,0.2,1,MES downtime record,"labour shortage, 4.7 hours lost"
+2025-03-17,capacity,PLANT,0.27,1,MES downtime record,"planned maintenance, 6.5 hours lost"
+2025-03-22,quality,PLANT C1,0.084,1,QMS hold notice,"reject rate 8.4% on 782 units, 1-day hold"
 2025-03-23,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2025-03-25,capacity,PLANT,0.24,1,MES downtime record,"labour shortage, 5.8 hours lost"
+2025-03-27,logistics,lane L_C1,16,16,carrier milestone feed,L_C1 running 16 days beyond the planned 20
+2025-03-27,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
 2025-03-30,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2025-03-31,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
-2025-04-03,quality,PLANT C2,0.1036,2,QMS hold notice,"reject rate 10.4% on 1040 units, 2-day hold"
+2025-03-31,logistics,lane L_C2,18,18,carrier milestone feed,L_C2 running 18 days beyond the planned 20
+2025-03-31,quality,PLANT C2,0.2477,5,QMS hold notice,"reject rate 24.8% on 417 units, 5-day hold"
+2025-04-03,logistics,lane L_C2,17,17,carrier milestone feed,L_C2 running 17 days beyond the planned 20
+2025-04-04,supply,"China rare-earth export controls, first wave",1.0,90,risk monitoring feed,"China restricted exports of seven heavy rare earth elements and permanent magnets. Within weeks automakers in the US, Europe and Japan reported disruptions that threatened to halt production. A 90-day truce followed. Modelled as licensing delay cutting delivered quantities, not cancelling orders."
+2025-04-05,quality,PLANT C3,0.138,1,QMS hold notice,"reject rate 13.8% on 1155 units, 1-day hold"
 2025-04-06,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2025-04-11,capacity,PLANT,0.4,1,MES downtime record,"planned maintenance, 9.6 hours lost"
-2025-04-12,quality,PLANT C2,0.185,2,QMS hold notice,"reject rate 18.5% on 2676 units, 2-day hold"
+2025-04-10,logistics,lane L_C2,20,20,carrier milestone feed,L_C2 running 20 days beyond the planned 20
 2025-04-13,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2025-04-17,logistics,lane L_C1,12,12,carrier milestone feed,L_C1 running 12 days beyond the planned 20
-2025-04-18,quality,PLANT C3,0.084,1,QMS hold notice,"reject rate 8.4% on 782 units, 1-day hold"
+2025-04-18,capacity,PLANT,0.28,1,MES downtime record,"tooling changeover, 6.8 hours lost"
 2025-04-20,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2025-04-24,logistics,lane L_C1,11,11,carrier milestone feed,L_C1 running 11 days beyond the planned 20
 2025-04-27,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2025-04-28,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
-2025-04-28,quality,PLANT C1,0.2477,5,QMS hold notice,"reject rate 24.8% on 417 units, 5-day hold"
-2025-05-03,quality,PLANT C2,0.138,1,QMS hold notice,"reject rate 13.8% on 1155 units, 1-day hold"
+2025-05-01,logistics,lane L_C1,10,10,carrier milestone feed,L_C1 running 10 days beyond the planned 20
+2025-05-01,logistics,lane L_C2,11,11,carrier milestone feed,L_C2 running 11 days beyond the planned 20
 2025-05-04,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2025-05-11,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2025-05-18,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2025-05-25,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2025-05-29,logistics,lane L_C2,10,10,carrier milestone feed,L_C2 running 10 days beyond the planned 20
 2025-06-01,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2025-06-08,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2025-06-12,capacity,PLANT,0.25,1,MES downtime record,"power interruption, 6.1 hours lost"
 2025-06-15,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2025-06-16,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
+2025-06-16,capacity,PLANT,0.34,1,MES downtime record,"power interruption, 8.2 hours lost"
 2025-06-22,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2025-06-23,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
-2025-06-23,capacity,PLANT,0.35,1,MES downtime record,"labour shortage, 8.4 hours lost"
+2025-06-22,quality,PLANT C1,0.1155,5,QMS hold notice,"reject rate 11.6% on 1603 units, 5-day hold"
+2025-06-26,logistics,lane L_C1,15,15,carrier milestone feed,L_C1 running 15 days beyond the planned 20
 2025-06-29,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2025-07-01,capacity,PLANT,0.4,1,MES downtime record,"tooling changeover, 9.6 hours lost"
 2025-07-06,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2025-07-13,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2025-07-19,quality,PLANT C3,0.1155,5,QMS hold notice,"reject rate 11.6% on 1603 units, 5-day hold"
+2025-07-19,quality,PLANT C3,0.2829,1,QMS hold notice,"reject rate 28.3% on 711 units, 1-day hold"
 2025-07-20,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2025-07-24,logistics,lane L_C2,9,9,carrier milestone feed,L_C2 running 9 days beyond the planned 20
 2025-07-27,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2025-07-29,capacity,PLANT,0.22,1,MES downtime record,"planned maintenance, 5.3 hours lost"
-2025-07-31,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
 2025-08-03,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2025-08-09,quality,PLANT C1,0.2336,2,QMS hold notice,"reject rate 23.4% on 819 units, 2-day hold"
 2025-08-10,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2025-08-14,logistics,lane L_C1,12,12,carrier milestone feed,L_C1 running 12 days beyond the planned 20
-2025-08-16,capacity,PLANT,0.23,1,MES downtime record,"line fault, 5.5 hours lost"
-2025-08-16,quality,PLANT C2,0.2829,1,QMS hold notice,"reject rate 28.3% on 711 units, 1-day hold"
+2025-08-11,quality,PLANT C1,0.0828,3,QMS hold notice,"reject rate 8.3% on 1015 units, 3-day hold"
+2025-08-12,capacity,PLANT,0.37,1,MES downtime record,"power interruption, 8.8 hours lost"
+2025-08-14,logistics,lane L_C2,21,21,carrier milestone feed,L_C2 running 21 days beyond the planned 20
 2025-08-17,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2025-08-19,capacity,PLANT,0.19,1,MES downtime record,"tooling changeover, 4.6 hours lost"
+2025-08-21,logistics,lane L_C2,10,10,carrier milestone feed,L_C2 running 10 days beyond the planned 20
 2025-08-24,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2025-08-28,logistics,lane L_C2,11,11,carrier milestone feed,L_C2 running 11 days beyond the planned 20
+2025-08-25,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
+2025-08-27,capacity,PLANT,0.29,1,MES downtime record,"labour shortage, 6.9 hours lost"
 2025-08-31,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2025-09-05,quality,PLANT C3,0.2336,2,QMS hold notice,"reject rate 23.4% on 819 units, 2-day hold"
+2025-09-01,quality,PLANT C2,0.1012,1,QMS hold notice,"reject rate 10.1% on 2804 units, 1-day hold"
 2025-09-07,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2025-09-07,quality,PLANT C3,0.0828,3,QMS hold notice,"reject rate 8.3% on 1015 units, 3-day hold"
+2025-09-12,quality,PLANT C1,0.2037,1,QMS hold notice,"reject rate 20.4% on 2413 units, 1-day hold"
 2025-09-14,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2025-09-15,logistics,lane L_C3,19,19,carrier milestone feed,L_C3 running 19 days beyond the planned 20
 2025-09-21,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2025-09-28,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2025-09-29,quality,PLANT C1,0.1012,1,QMS hold notice,"reject rate 10.1% on 2804 units, 1-day hold"
-2025-10-02,logistics,lane L_C3,14,14,carrier milestone feed,L_C3 running 14 days beyond the planned 20
+2025-10-02,capacity,PLANT,0.2,1,MES downtime record,"power interruption, 4.9 hours lost"
+2025-10-04,capacity,PLANT,0.38,1,MES downtime record,"material starvation, 9.1 hours lost"
 2025-10-05,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2025-10-09,capacity,PLANT,0.19,1,MES downtime record,"planned maintenance, 4.5 hours lost"
-2025-10-09,quality,PLANT C3,0.2037,1,QMS hold notice,"reject rate 20.4% on 2413 units, 1-day hold"
+2025-10-09,supply,"China export controls, second wave",1.0,21,risk monitoring feed,"Stricter controls as the truce ended, adding a foreign direct product rule. The October package reached lithium-battery and graphite-anode materials, which is why it belongs in a battery-pack model. Suspended for one year from 30 October 2025."
 2025-10-12,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2025-10-16,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
+2025-10-13,capacity,PLANT,0.41,1,MES downtime record,"line fault, 9.9 hours lost"
+2025-10-16,logistics,lane L_C3,13,13,carrier milestone feed,L_C3 running 13 days beyond the planned 20
 2025-10-19,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2025-10-24,capacity,PLANT,0.32,1,MES downtime record,"line fault, 7.6 hours lost"
 2025-10-26,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2025-10-27,logistics,lane L_C1,17,17,carrier milestone feed,L_C1 running 17 days beyond the planned 20
+2025-10-30,logistics,lane L_C1,16,16,carrier milestone feed,L_C1 running 16 days beyond the planned 20
 2025-11-02,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2025-11-03,logistics,lane L_C3,16,16,carrier milestone feed,L_C3 running 16 days beyond the planned 20
-2025-11-06,logistics,lane L_C1,17,17,carrier milestone feed,L_C1 running 17 days beyond the planned 20
+2025-11-03,logistics,lane L_C2,15,15,carrier milestone feed,L_C2 running 15 days beyond the planned 20
 2025-11-09,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2025-11-10,capacity,PLANT,0.31,1,MES downtime record,"planned maintenance, 7.5 hours lost"
+2025-11-10,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
+2025-11-13,capacity,PLANT,0.17,1,MES downtime record,"line fault, 4.1 hours lost"
 2025-11-16,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2025-11-19,capacity,PLANT,0.27,1,MES downtime record,"planned maintenance, 6.5 hours lost"
-2025-11-20,logistics,lane L_C2,17,17,carrier milestone feed,L_C2 running 17 days beyond the planned 20
+2025-11-19,capacity,PLANT,0.32,1,MES downtime record,"material starvation, 7.7 hours lost"
 2025-11-23,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2025-11-27,logistics,lane L_C3,19,19,carrier milestone feed,L_C3 running 19 days beyond the planned 20
 2025-11-30,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2025-12-01,logistics,lane L_C2,11,11,carrier milestone feed,L_C2 running 11 days beyond the planned 20
+2025-12-01,logistics,lane L_C3,8,8,carrier milestone feed,L_C3 running 8 days beyond the planned 20
 2025-12-07,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2025-12-08,logistics,lane L_C1,11,11,carrier milestone feed,L_C1 running 11 days beyond the planned 20
 2025-12-14,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2025-12-15,logistics,lane L_C2,20,20,carrier milestone feed,L_C2 running 20 days beyond the planned 20
-2025-12-18,logistics,lane L_C2,19,19,carrier milestone feed,L_C2 running 19 days beyond the planned 20
+2025-12-15,capacity,PLANT,0.38,1,MES downtime record,"power interruption, 9.2 hours lost"
 2025-12-21,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2025-12-22,capacity,PLANT,0.28,1,MES downtime record,"tooling changeover, 6.8 hours lost"
+2025-12-22,logistics,lane L_C3,13,13,carrier milestone feed,L_C3 running 13 days beyond the planned 20
+2025-12-25,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
+2025-12-26,capacity,PLANT,0.39,1,MES downtime record,"power interruption, 9.3 hours lost"
 2025-12-28,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2026-01-01,logistics,lane L_C2,10,10,carrier milestone feed,L_C2 running 10 days beyond the planned 20
 2026-01-04,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2026-01-05,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
+2026-01-05,quality,PLANT C2,0.1803,3,QMS hold notice,"reject rate 18.0% on 2983 units, 3-day hold"
+2026-01-08,logistics,lane L_C1,8,8,carrier milestone feed,L_C1 running 8 days beyond the planned 20
 2026-01-11,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2026-01-18,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2026-01-22,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
 2026-01-25,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2026-01-26,logistics,lane L_C3,10,10,carrier milestone feed,L_C3 running 10 days beyond the planned 20
-2026-01-29,logistics,lane L_C1,17,17,carrier milestone feed,L_C1 running 17 days beyond the planned 20
+2026-01-25,quality,PLANT C3,0.1723,1,QMS hold notice,"reject rate 17.2% on 2534 units, 1-day hold"
 2026-02-01,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2026-02-02,logistics,lane L_C2,11,11,carrier milestone feed,L_C2 running 11 days beyond the planned 20
-2026-02-02,quality,PLANT C1,0.1803,3,QMS hold notice,"reject rate 18.0% on 2983 units, 3-day hold"
+2026-02-02,logistics,lane L_C2,9,9,carrier milestone feed,L_C2 running 9 days beyond the planned 20
 2026-02-08,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2026-02-14,capacity,PLANT,0.25,1,MES downtime record,"power interruption, 6.1 hours lost"
 2026-02-15,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2026-02-18,capacity,PLANT,0.34,1,MES downtime record,"power interruption, 8.2 hours lost"
+2026-02-16,logistics,lane L_C3,19,19,carrier milestone feed,L_C3 running 19 days beyond the planned 20
+2026-02-16,quality,PLANT C3,0.1915,1,QMS hold notice,"reject rate 19.1% on 581 units, 1-day hold"
 2026-02-22,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2026-02-22,quality,PLANT C2,0.1723,1,QMS hold notice,"reject rate 17.2% on 2534 units, 1-day hold"
 2026-03-01,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2026-03-02,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
-2026-03-05,capacity,PLANT,0.4,1,MES downtime record,"tooling changeover, 9.6 hours lost"
+2026-03-07,quality,PLANT C1,0.1621,5,QMS hold notice,"reject rate 16.2% on 1043 units, 5-day hold"
 2026-03-08,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2026-03-08,quality,PLANT C3,0.1223,2,QMS hold notice,"reject rate 12.2% on 2585 units, 2-day hold"
+2026-03-14,quality,PLANT C3,0.285,5,QMS hold notice,"reject rate 28.5% on 1707 units, 5-day hold"
 2026-03-15,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2026-03-16,quality,PLANT C2,0.1915,1,QMS hold notice,"reject rate 19.1% on 581 units, 1-day hold"
+2026-03-16,logistics,lane L_C3,11,11,carrier milestone feed,L_C3 running 11 days beyond the planned 20
 2026-03-22,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2026-03-26,logistics,lane L_C3,10,10,carrier milestone feed,L_C3 running 10 days beyond the planned 20
+2026-03-26,logistics,lane L_C1,11,11,carrier milestone feed,L_C1 running 11 days beyond the planned 20
 2026-03-29,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2026-03-30,logistics,lane L_C2,9,9,carrier milestone feed,L_C2 running 9 days beyond the planned 20
-2026-04-03,quality,PLANT C3,0.1621,5,QMS hold notice,"reject rate 16.2% on 1043 units, 5-day hold"
+2026-03-29,quality,PLANT C3,0.0617,5,QMS hold notice,"reject rate 6.2% on 1020 units, 5-day hold"
+2026-03-30,logistics,lane L_C1,8,8,carrier milestone feed,L_C1 running 8 days beyond the planned 20
+2026-04-04,capacity,PLANT,0.25,1,MES downtime record,"planned maintenance, 6.1 hours lost"
 2026-04-05,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2026-04-05,quality,PLANT C2,0.1223,2,QMS hold notice,"reject rate 12.2% on 2585 units, 2-day hold"
-2026-04-06,logistics,lane L_C3,13,13,carrier milestone feed,L_C3 running 13 days beyond the planned 20
-2026-04-11,quality,PLANT C2,0.285,5,QMS hold notice,"reject rate 28.5% on 1707 units, 5-day hold"
+2026-04-06,capacity,PLANT,0.18,1,MES downtime record,"planned maintenance, 4.3 hours lost"
+2026-04-09,logistics,lane L_C1,15,15,carrier milestone feed,L_C1 running 15 days beyond the planned 20
+2026-04-09,quality,PLANT C2,0.2836,3,QMS hold notice,"reject rate 28.4% on 2931 units, 3-day hold"
 2026-04-12,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2026-04-16,capacity,PLANT,0.37,1,MES downtime record,"power interruption, 8.8 hours lost"
+2026-04-13,logistics,lane L_C3,20,20,carrier milestone feed,L_C3 running 20 days beyond the planned 20
+2026-04-16,logistics,lane L_C1,11,11,carrier milestone feed,L_C1 running 11 days beyond the planned 20
+2026-04-16,logistics,lane L_C3,11,11,carrier milestone feed,L_C3 running 11 days beyond the planned 20
 2026-04-19,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2026-04-23,capacity,PLANT,0.19,1,MES downtime record,"tooling changeover, 4.6 hours lost"
+2026-04-20,logistics,lane L_C1,11,11,carrier milestone feed,L_C1 running 11 days beyond the planned 20
 2026-04-26,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2026-04-26,quality,PLANT C2,0.0617,5,QMS hold notice,"reject rate 6.2% on 1020 units, 5-day hold"
-2026-05-01,capacity,PLANT,0.29,1,MES downtime record,"labour shortage, 6.9 hours lost"
+2026-04-30,capacity,PLANT,0.37,1,MES downtime record,"power interruption, 8.9 hours lost"
 2026-05-03,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2026-05-07,quality,PLANT C1,0.2836,3,QMS hold notice,"reject rate 28.4% on 2931 units, 3-day hold"
 2026-05-10,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2026-05-11,logistics,lane L_C1,13,13,carrier milestone feed,L_C1 running 13 days beyond the planned 20
 2026-05-17,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2026-05-18,logistics,lane L_C3,8,8,carrier milestone feed,L_C3 running 8 days beyond the planned 20
 2026-05-24,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2026-05-24,quality,PLANT C1,0.0892,2,QMS hold notice,"reject rate 8.9% on 2600 units, 2-day hold"
 2026-05-31,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2026-06-04,logistics,lane L_C2,17,17,carrier milestone feed,L_C2 running 17 days beyond the planned 20
-2026-06-06,capacity,PLANT,0.2,1,MES downtime record,"power interruption, 4.9 hours lost"
 2026-06-07,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2026-06-09,capacity,PLANT,0.38,1,MES downtime record,"material starvation, 9.1 hours lost"
-2026-06-11,logistics,lane L_C1,15,15,carrier milestone feed,L_C1 running 15 days beyond the planned 20
+2026-06-10,quality,PLANT C1,0.0671,1,QMS hold notice,"reject rate 6.7% on 960 units, 1-day hold"
 2026-06-14,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2026-06-17,capacity,PLANT,0.41,1,MES downtime record,"line fault, 9.9 hours lost"
-2026-06-18,logistics,lane L_C2,14,14,carrier milestone feed,L_C2 running 14 days beyond the planned 20
-2026-06-20,quality,PLANT C3,0.0892,2,QMS hold notice,"reject rate 8.9% on 2600 units, 2-day hold"
 2026-06-21,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2026-06-25,capacity,PLANT,0.27,1,MES downtime record,"line fault, 6.5 hours lost"
+2026-06-26,quality,PLANT C1,0.2007,5,QMS hold notice,"reject rate 20.1% on 2608 units, 5-day hold"
 2026-06-28,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2026-06-29,capacity,PLANT,0.32,1,MES downtime record,"line fault, 7.6 hours lost"
+2026-07-02,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
 2026-07-05,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2026-07-07,quality,PLANT C3,0.0671,1,QMS hold notice,"reject rate 6.7% on 960 units, 1-day hold"
-2026-07-09,logistics,lane L_C3,11,11,carrier milestone feed,L_C3 running 11 days beyond the planned 20
+2026-07-09,logistics,lane L_C3,17,17,carrier milestone feed,L_C3 running 17 days beyond the planned 20
+2026-07-09,quality,PLANT C2,0.1429,3,QMS hold notice,"reject rate 14.3% on 2795 units, 3-day hold"
 2026-07-12,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2026-07-13,logistics,lane L_C3,19,19,carrier milestone feed,L_C3 running 19 days beyond the planned 20
-2026-07-18,capacity,PLANT,0.17,1,MES downtime record,"line fault, 4.1 hours lost"
 2026-07-19,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2026-07-23,quality,PLANT C3,0.2007,5,QMS hold notice,"reject rate 20.1% on 2608 units, 5-day hold"
-2026-07-24,capacity,PLANT,0.32,1,MES downtime record,"material starvation, 7.7 hours lost"
+2026-07-23,logistics,lane L_C3,10,10,carrier milestone feed,L_C3 running 10 days beyond the planned 20
 2026-07-26,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2026-07-30,logistics,lane L_C3,15,15,carrier milestone feed,L_C3 running 15 days beyond the planned 20
+2026-07-28,capacity,PLANT,0.4,1,MES downtime record,"material starvation, 9.6 hours lost"
+2026-07-30,capacity,PLANT,0.31,1,MES downtime record,"power interruption, 7.4 hours lost"
 2026-08-02,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2026-08-06,quality,PLANT C1,0.1429,3,QMS hold notice,"reject rate 14.3% on 2795 units, 3-day hold"
+2026-08-05,capacity,PLANT,0.22,1,MES downtime record,"line fault, 5.3 hours lost"
 2026-08-09,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2026-08-10,logistics,lane L_C2,17,17,carrier milestone feed,L_C2 running 17 days beyond the planned 20
+2026-08-13,quality,PLANT C3,0.212,1,QMS hold notice,"reject rate 21.2% on 2969 units, 1-day hold"
+2026-08-15,quality,PLANT C2,0.1875,3,QMS hold notice,"reject rate 18.8% on 1550 units, 3-day hold"
 2026-08-16,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2026-08-17,logistics,lane L_C2,17,17,carrier milestone feed,L_C2 running 17 days beyond the planned 20
-2026-08-19,capacity,PLANT,0.38,1,MES downtime record,"power interruption, 9.2 hours lost"
-2026-08-20,logistics,lane L_C2,11,11,carrier milestone feed,L_C2 running 11 days beyond the planned 20
-2026-08-20,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
 2026-08-23,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2026-08-27,logistics,lane L_C3,9,9,carrier milestone feed,L_C3 running 9 days beyond the planned 20
+2026-08-24,logistics,lane L_C2,16,16,carrier milestone feed,L_C2 running 16 days beyond the planned 20
+2026-08-25,capacity,PLANT,0.29,1,MES downtime record,"tooling changeover, 6.9 hours lost"
+2026-08-27,logistics,lane L_C3,16,16,carrier milestone feed,L_C3 running 16 days beyond the planned 20
 2026-08-30,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2026-08-31,capacity,PLANT,0.39,1,MES downtime record,"power interruption, 9.3 hours lost"
 2026-09-06,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2026-09-10,quality,PLANT C2,0.212,1,QMS hold notice,"reject rate 21.2% on 2969 units, 1-day hold"
-2026-09-12,quality,PLANT C1,0.1875,3,QMS hold notice,"reject rate 18.8% on 1550 units, 3-day hold"
+2026-09-11,capacity,PLANT,0.37,1,MES downtime record,"line fault, 8.9 hours lost"
 2026-09-13,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2026-09-14,quality,PLANT C2,0.2925,3,QMS hold notice,"reject rate 29.2% on 1401 units, 3-day hold"
 2026-09-20,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2026-09-27,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2026-09-28,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
+2026-10-01,logistics,lane L_C3,11,11,carrier milestone feed,L_C3 running 11 days beyond the planned 20
 2026-10-04,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2026-10-04,quality,PLANT C3,0.0884,2,QMS hold notice,"reject rate 8.8% on 2829 units, 2-day hold"
+2026-10-05,logistics,lane L_C2,13,13,carrier milestone feed,L_C2 running 13 days beyond the planned 20
 2026-10-11,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2026-10-12,quality,PLANT C1,0.2925,3,QMS hold notice,"reject rate 29.2% on 1401 units, 3-day hold"
+2026-10-14,capacity,PLANT,0.25,1,MES downtime record,"power interruption, 6.1 hours lost"
 2026-10-18,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2026-10-19,logistics,lane L_C1,16,16,carrier milestone feed,L_C1 running 16 days beyond the planned 20
-2026-10-19,logistics,lane L_C2,17,17,carrier milestone feed,L_C2 running 17 days beyond the planned 20
+2026-10-19,logistics,lane L_C1,14,14,carrier milestone feed,L_C1 running 14 days beyond the planned 20
 2026-10-25,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2026-10-27,quality,PLANT C3,0.2855,2,QMS hold notice,"reject rate 28.5% on 2423 units, 2-day hold"
+2026-10-29,logistics,lane L_C1,20,20,carrier milestone feed,L_C1 running 20 days beyond the planned 20
 2026-11-01,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2026-11-01,quality,PLANT C2,0.0884,2,QMS hold notice,"reject rate 8.8% on 2829 units, 2-day hold"
+2026-11-05,logistics,lane L_C3,12,12,carrier milestone feed,L_C3 running 12 days beyond the planned 20
 2026-11-08,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2026-11-12,logistics,lane L_C3,16,16,carrier milestone feed,L_C3 running 16 days beyond the planned 20
+2026-11-10,capacity,PLANT,0.38,1,MES downtime record,"material starvation, 9.1 hours lost"
+2026-11-12,capacity,PLANT,0.28,1,MES downtime record,"tooling changeover, 6.7 hours lost"
 2026-11-15,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
 2026-11-22,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2026-11-24,quality,PLANT C2,0.2855,2,QMS hold notice,"reject rate 28.5% on 2423 units, 2-day hold"
 2026-11-29,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2026-12-03,logistics,lane L_C2,12,12,carrier milestone feed,L_C2 running 12 days beyond the planned 20
 2026-12-06,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
-2026-12-08,capacity,PLANT,0.25,1,MES downtime record,"planned maintenance, 6.1 hours lost"
-2026-12-09,capacity,PLANT,0.18,1,MES downtime record,"planned maintenance, 4.3 hours lost"
-2026-12-10,logistics,lane L_C1,12,12,carrier milestone feed,L_C1 running 12 days beyond the planned 20
 2026-12-13,capacity,PLANT,1.0,1,MES downtime record,"weekly shutdown, 24.0 hours lost"
+2026-12-14,logistics,lane L_C3,9,9,carrier milestone feed,L_C3 running 9 days beyond the planned 20

@@ -57,6 +57,43 @@ REAL_EVENTS = [
          kind='logistics', start='2021-08-11', days=16, extra_lead=(5, 11),
          source='https://www.freightwaves.com/news/2021s-top-shipping-stories-from-ever-given-to-epic-california-port-pileup',
          note='Partial closure of the port of Ningbo in August 2021.'),
+    dict(name='Baltimore Key Bridge collapse',
+         kind='logistics', start='2024-03-26', days=70, extra_lead=(4, 12),
+         source='https://www.spglobal.com/market-intelligence/en/news-insights/research/spectacle-of-shipping-disruptions-overshadows-manageable-impac',
+         note='Most of the port of Baltimore\'s marine terminals closed after the Key '
+              'Bridge collapsed. Cargo rerouted and arrived delayed rather than lost.'),
+    dict(name='China rare-earth export controls, first wave',
+         kind='supply', start='2025-04-04', days=90, short=(0.25, 0.55),
+         source='https://www.csis.org/analysis/rare-earth-export-restrictions-one-year-later',
+         note='China restricted exports of seven heavy rare earth elements and permanent '
+              'magnets. Within weeks automakers in the US, Europe and Japan reported '
+              'disruptions that threatened to halt production. A 90-day truce followed. '
+              'Modelled as licensing delay cutting delivered quantities, not cancelling orders.'),
+    dict(name='China export controls, second wave',
+         kind='supply', start='2025-10-09', days=21, short=(0.30, 0.60),
+         source='https://www.iea.org/reports/global-critical-minerals-outlook-2026',
+         note='Stricter controls as the truce ended, adding a foreign direct product rule. '
+              'The October package reached lithium-battery and graphite-anode materials, '
+              'which is why it belongs in a battery-pack model. Suspended for one year '
+              'from 30 October 2025.'),
+    dict(name='Shenzhen lockdown',
+         kind='logistics', start='2022-03-14', days=12, extra_lead=(5, 12),
+         source='https://www.freightwaves.com/news/what-china-covid-spike-massive-lockdowns-mean-to-shipping',
+         note='Shenzhen, the third largest container port, locked down 14-20 March 2022, '
+              'closing factories. Effects ran past the reopening.'),
+    dict(name='Shanghai lockdown, port congestion',
+         kind='logistics', start='2022-03-28', days=80, extra_lead=(8, 20),
+         source='https://safety4sea.com/wp-content/uploads/2022/05/Windward-LA-and-China-Congestion-Analysis-2022_05.pdf',
+         note='Partial lockdown became full city-wide on 5 April 2022; strictest measures '
+              'lifted around 1 June. Trucking restricted and drivers barred from lockdown '
+              'zones, so the constraint was landside, not berths.'),
+    dict(name='Shanghai lockdown, factory output',
+         kind='supply', start='2022-04-05', days=57, short=(0.25, 0.60),
+         source='https://fortune.com/2022/05/27/covid-supply-chain-crisis-shanghai-lockdown-delay-los-angeles-long-beach-oakland-port/',
+         note='Factories closed as workers stayed home and could not get parts. '
+              '260,000 TEU of export cargo went unshipped from Shanghai in April alone. '
+              'Modelled alongside the congestion entry because the lockdown hit both '
+              'production and movement.'),
     dict(name='Red Sea diversions',
          kind='logistics', start='2023-12-15', days=400, extra_lead=(10, 14),
          source='https://lot.dhl.com/container-shipping-turned-upside-down-by-red-sea-crisis/',

@@ -158,9 +158,18 @@ def run_range(start, end, bases=('p50', 'p80'), every=1):
 
 if __name__ == '__main__':
     import sys
-    end = dt.date(2025, 12, 15) + dt.timedelta(days=364 - 14)
-    start = end - dt.timedelta(days=int(sys.argv[1]) if len(sys.argv) > 1 else 89)
-    path, rows = run_range(start, end, every=int(sys.argv[2]) if len(sys.argv) > 2 else 3)
+    import history as H
+
+    # Replay the whole span the history actually covers, rather than a fixed
+    # window. With the real-event history that means 2021 onward, so the
+    # replay passes through the Suez blockage, Yantian, Vietnam, Ningbo and
+    # the Red Sea diversions instead of sitting in a quiet year.
+    first = H.START + dt.timedelta(days=30)          # warm-up
+    last = H.START + dt.timedelta(days=H.DAYS - 1 - 14)   # leave the horizon room
+    every = int(sys.argv[1]) if len(sys.argv) > 1 else max(1, (last - first).days // 110)
+
+    print(f'Replaying {first} to {last}, every {every} days')
+    path, rows = run_range(first, last, every=every)
     p50 = [r for r in rows if r['lead_basis'] == 'p50']
     p80 = [r for r in rows if r['lead_basis'] == 'p80']
     print(f'{len(rows)} runs written to {path}\n')

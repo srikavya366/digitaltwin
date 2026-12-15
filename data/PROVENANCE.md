@@ -12,6 +12,12 @@ The event timeline only: when each disruption began, how long it ran, and roughl
 | Yantian port closure | 2021-05-25 | 30 | logistics | https://fortune.com/2021/06/18/guangzhou-covid-cases-shipping-delays-suez-canal/ |
 | Vietnam factory closures | 2021-07-01 | 60 | supply | https://www.freightwaves.com/news/2021s-top-shipping-stories-from-ever-given-to-epic-california-port-pileup |
 | Ningbo Meishan terminal closure | 2021-08-11 | 16 | logistics | https://www.freightwaves.com/news/2021s-top-shipping-stories-from-ever-given-to-epic-california-port-pileup |
+| Baltimore Key Bridge collapse | 2024-03-26 | 70 | logistics | https://www.spglobal.com/market-intelligence/en/news-insights/research/spectacle-of-shipping-disruptions-overshadows-manageable-impac |
+| China rare-earth export controls, first wave | 2025-04-04 | 90 | supply | https://www.csis.org/analysis/rare-earth-export-restrictions-one-year-later |
+| China export controls, second wave | 2025-10-09 | 21 | supply | https://www.iea.org/reports/global-critical-minerals-outlook-2026 |
+| Shenzhen lockdown | 2022-03-14 | 12 | logistics | https://www.freightwaves.com/news/what-china-covid-spike-massive-lockdowns-mean-to-shipping |
+| Shanghai lockdown, port congestion | 2022-03-28 | 80 | logistics | https://safety4sea.com/wp-content/uploads/2022/05/Windward-LA-and-China-Congestion-Analysis-2022_05.pdf |
+| Shanghai lockdown, factory output | 2022-04-05 | 57 | supply | https://fortune.com/2022/05/27/covid-supply-chain-crisis-shanghai-lockdown-delay-los-angeles-long-beach-oakland-port/ |
 | Red Sea diversions | 2023-12-15 | 400 | logistics | https://lot.dhl.com/container-shipping-turned-upside-down-by-red-sea-crisis/ |
 
 ## What is modelled

@@ -48,7 +48,7 @@ def parse_alert(text):
                   'contaminated', 'defective', 'nonconforming', 'inspection')
     shortage = has('shortage', 'short', 'shortfall') or phrase('short ship')
     if quality or shortage:
-        day = days[0] if days else 66
+        day = days[0] if days else 6
         comp = 'C1'
         for c in C.COMPONENTS:
             if re.search(rf'\b{c.lower()}\b', t):
@@ -64,7 +64,7 @@ def parse_alert(text):
 
     if has('hold', 'held', 'customs', 'licence', 'license', 'delay', 'delayed',
            'delays', 'stuck', 'port', 'blocked', 'detained', 'congestion'):
-        frm = days[0] if days else 66
+        frm = days[0] if days else 6
         words = dict(one=1, two=2, three=3, four=4, five=5, six=6, seven=7,
                      eight=8, nine=9, ten=10, eleven=11, twelve=12, fourteen=14)
         nums += [words[w] for w in re.findall(

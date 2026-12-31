@@ -16,7 +16,7 @@ def section(t):
 
 def main():
     base = engine.base_inputs()
-    dis = engine.apply_disruption(base, 'shipment_delay', from_day=66, to_day=72)
+    dis = engine.apply_disruption(base, 'shipment_delay', from_day=6, to_day=12)
 
     section('1. VALIDATION')
     print('   a) simulator against the published three-component workbook')
@@ -52,11 +52,11 @@ def main():
           f'({c6["delivered_total"]-b["delivered_total"]:+,.0f}),  net value '
           f'{usd(c6["net"] - b["net"])} better')
     print(f'   capacity binds on days          {", ".join(map(str, b["capacity_binding_days"]))}')
-    print('   -> capacity never limits VOLUME: the material does. But when the day-66')
+    print('   -> capacity never limits VOLUME: the material does. But when the day-6')
     print('      shipment lands, the 294 cap binds for a few days and delays packs, which')
     print('      costs penalties. Capacity is a timing constraint, not a volume one.')
 
-    section('3. DISRUPTION  (export-licence hold: day-66 shipment arrives day 72)')
+    section('3. DISRUPTION  (export-licence hold: day-6 shipment arrives day 12)')
     print(f'   structural shortfall first: {b["delivered_total"]:,.0f} of '
           f'{sum(b["demanded"].values()):,.0f} demanded can be delivered '
           f'({b["delivered_total"]/sum(b["demanded"].values()):.0%}) before anything goes wrong')

@@ -189,7 +189,7 @@ SENSITIVITY_CASES = [
     ('EV delay penalty', ('segments', 'EV', 'penalty_pct_per_day'), [0.002, 0.005, 0.015]),
     ('EV contribution margin', ('segments', 'EV', 'margin'), [0.06, 0.12, 0.20]),
     ('Industrial margin', ('segments', 'IND', 'margin'), [0.08, 0.14, 0.22]),
-    ('EV lost share at day 74', ('segments', 'EV', 'lost_share'), [0.0, 0.25, 0.75]),
+    ('EV lost share at day 14', ('segments', 'EV', 'lost_share'), [0.0, 0.25, 0.75]),
     ('EV strategic weight ($/pack)', ('segments', 'EV', 'strategic_weight'), [0.0, 250.0, 500.0],
      ('base (none)', 'medium', 'high')),
 ]

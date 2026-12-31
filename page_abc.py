@@ -66,7 +66,7 @@ scenario_label = 'Baseline, no disruption'
 if mode.startswith('Paste'):
     txt = st.sidebar.text_area(
         'Paste the alert',
-        'Customs have placed an export licence hold on the shipment due day 66. '
+        'Customs have placed an export licence hold on the shipment due day 6. '
         'Expected to clear in 6 days.', height=110)
     parsed = agent.parse_alert(txt)
     if parsed:
@@ -83,17 +83,17 @@ elif mode.startswith('Set it myself'):
                                              'capacity_cut': 'The plant loses capacity',
                                              'material_shortage': 'A receipt is short or rejected'}.get)
     if kind == 'shipment_delay':
-        frm = st.sidebar.selectbox('Shipment due on day', [61, 66, 73], index=1)
-        to = st.sidebar.slider('Now arriving on day', frm, 85, min(frm + 6, 85))
+        frm = st.sidebar.selectbox('Shipment due on day', [1, 6, 13], index=1)
+        to = st.sidebar.slider('Now arriving on day', frm, 25, min(frm + 6, 25))
         scenario = dict(kind='shipment_delay', from_day=frm, to_day=to)
         scenario_label = f'Shipment due day {frm} arrives day {to}'
     elif kind == 'capacity_cut':
-        a, b = st.sidebar.slider('Days affected', C.FIRST, C.LAST, (63, 65))
+        a, b = st.sidebar.slider('Days affected', C.FIRST, C.LAST, (3, 5))
         sev = st.sidebar.slider('How much capacity is lost', 0.0, 1.0, 0.30, 0.05)
         scenario = dict(kind='capacity_cut', start=a, end=b, severity=sev)
         scenario_label = f'Capacity down {sev:.0%}, days {a}-{b}'
     else:
-        day = st.sidebar.selectbox('Receipt on day', [61, 66, 73], index=1)
+        day = st.sidebar.selectbox('Receipt on day', [1, 6, 13], index=1)
         comp = st.sidebar.selectbox('Component', C.COMPONENTS)
         sev = st.sidebar.slider('How much is missing', 0.0, 1.0, 0.50, 0.05)
         scenario = dict(kind='material_shortage', day=day, component=comp, severity=sev)
@@ -137,7 +137,7 @@ else:
             help='A priority set by Supply Planning with Sales. It steers the plan towards the '
                  'strategic account but is not money, so it is excluded from every reported figure.')
         G['EV']['lost_share'] = st.slider(
-            'EV packs lost if still owed on day 74', 0.0, 1.0, G['EV']['lost_share'], 0.05)
+            'EV packs lost if still owed on day 14', 0.0, 1.0, G['EV']['lost_share'], 0.05)
 
 use = tuple(k for k, on in (('air', use_air), ('overtime', use_ot),
                             ('alternate', use_alt), ('reposition', use_rep)) if on)
@@ -222,7 +222,7 @@ cols[0].metric('Revenue at risk', ui.short_money(rec['risk_total']['revenue_at_r
                     'still recover, not money lost. Exactly '
                     + ui.exact_money(rec['risk_total']['revenue_at_risk']) + '.')
 cols[1].metric('Confirmed loss', ui.short_money(rec['risk_total']['revenue_lost']),
-               help='Packs still owed on day 74 that the customer will not wait for. '
+               help='Packs still owed on day 14 that the customer will not wait for. '
                     'This is gone. Exactly '
                     + ui.exact_money(rec['risk_total']['revenue_lost']) + '.')
 bind_txt = S.binding_constraints(rec, top=1)
@@ -259,7 +259,7 @@ below compare them.
 | Revenue at risk | Exposure you can still recover by acting. Not a loss. |
 | Confirmed loss | Orders the customer will not wait for. Gone. |
 | Tier 1 | A hard contractual commitment. Never traded away quietly. |
-| End-of-horizon cost | What packs still owed on the last day cost you afterwards. |
+| End-of-horizon cost | What packs still owed on day 14 cost you afterwards. |
 """)
 
 tabs = st.tabs(['What should we do?', 'What are the choices?',
@@ -326,7 +326,7 @@ with tabs[3]:
     st.subheader('Revenue at risk, kept apart from confirmed loss')
     st.caption('Packs at risk are those not delivered on their due date (oldest order first, '
                'each counted once). They split, with nothing counted twice, into packs '
-               'recovered late inside the horizon, packs carried past day 74, and packs lost.')
+               'recovered late inside the horizon, packs carried past day 14, and packs lost.')
 
     def risk_rows(result):
         out = []

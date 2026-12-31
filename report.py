@@ -39,7 +39,7 @@ def put(ws, r, vals, fmts=None, bold=False, fill=None):
 
 def build():
     base = engine.base_inputs()
-    dis = engine.apply_disruption(base, 'shipment_delay', from_day=66, to_day=72)
+    dis = engine.apply_disruption(base, 'shipment_delay', from_day=6, to_day=12)
     sim = engine.simulate(base, segments=('EV',))
     b = engine.optimise(base, use=(), label='baseline')
     d0 = engine.optimise(dis, use=(), label='disrupted')
@@ -108,7 +108,7 @@ def build():
     for col, w in zip('ABCDEF', (46, 18, 18, 18, 18, 46)):
         ws.column_dimensions[col].width = w
     ws['A1'] = 'Recommendation'; ws['A1'].font = TITLE
-    ws['A2'] = ('Scenario: export-licence hold on the day-66 shipment, arriving day 72 instead. '
+    ws['A2'] = ('Scenario: export-licence hold on the day-6 shipment, arriving day 12 instead. '
                 'All options evaluated against this same disrupted state.'); ws['A2'].font = SUB
     head(ws, 4, ['Measure', 'Baseline', 'Disrupted', 'Recommended', 'vs disrupted', 'Note'])
     best = max(bench, key=lambda x: x['net_after_recovery'])
@@ -118,7 +118,7 @@ def build():
         ('Contribution', b['contribution'], d0['contribution'], rec['contribution'], '=D7-C7', USD, ''),
         ('Delay penalties', b['delay_cost'], d0['delay_cost'], rec['delay_cost'], '=D8-C8', USD, 'Lower is better.'),
         ('End-of-horizon cost', b['terminal_cost'], d0['terminal_cost'], rec['terminal_cost'], '=D9-C9', USD,
-         'Packs still owed on day 74: lost share x contribution + the rest x 8 more days of penalty.'),
+         'Packs still owed on day 14: lost share x contribution + the rest x 8 more days of penalty.'),
         ('Recovery cost', 0, 0, rec['recovery_cost'], '=D10-C10', USD,
          'Air freight, alternate source, repositioning, overtime.'),
         ('Net value', '=B7-B8-B9-B10', '=C7-C8-C9-C10', '=D7-D8-D9-D10', '=D11-C11', USD,
@@ -128,7 +128,7 @@ def build():
         ('Revenue at risk', b['risk_total']['revenue_at_risk'], d0['risk_total']['revenue_at_risk'],
          rec['risk_total']['revenue_at_risk'], '=D13-C13', USD, 'Packs not delivered on their due date, at price. Exposure.'),
         ('Confirmed revenue loss', b['risk_total']['revenue_lost'], d0['risk_total']['revenue_lost'],
-         rec['risk_total']['revenue_lost'], '=D14-C14', USD, 'Packs still owed on day 74 that the customer will not wait for.'),
+         rec['risk_total']['revenue_lost'], '=D14-C14', USD, 'Packs still owed on day 14 that the customer will not wait for.'),
     ]
     r = 6
     for lab, v1, v2, v3, dlt, fmt, note in rows:
@@ -266,7 +266,7 @@ def build():
                 'SQLite database with a copy of the inputs behind every decision.'); ws['A2'].font = SUB
     head(ws, 4, ['Rec ID', 'Scenario', 'Proposed action', 'Cost', 'Binding constraint',
                  'Status', 'Approver', 'Timestamp', 'Override reason and expected impact'])
-    put(ws, 5, ['REC-001', 'Day-66 licence hold',
+    put(ws, 5, ['REC-001', 'Day-6 licence hold',
                 f"Air {rec['air_kits']:.0f} kits, alternate {rec['alt_kits']:.0f} kits, "
                 f"reposition {rec['repo_packs']:.0f} packs, overtime {rec['overtime_packs']:.0f} packs",
                 rec['recovery_cost'], 'Component availability', 'PROPOSED', '', '', ''],
@@ -357,13 +357,13 @@ def build():
          'Team: $60 truck transfer + $100 premium to rebuild that buffer later. Tested; no change.'),
         ('Repositioning lead time', C.RECOVERY['reposition']['lead_days'], '-', '-', 'days',
          'Team: domestic truck transfer to the ABC store, then the normal 1-day leg to the customer.'),
-        ('EV lost share at day 74', C.SEGMENTS['EV']['lost_share'], 0.0, 0.75, '% of packs owed',
+        ('EV lost share at day 14', C.SEGMENTS['EV']['lost_share'], 0.0, 0.75, '% of packs owed',
          'Team, illustrative: needs the Industry Partner (customer tolerance). Changes net value, not the plan.'),
-        ('Industrial lost share at day 74', C.SEGMENTS['IND']['lost_share'], '-', '-', '% of packs owed',
+        ('Industrial lost share at day 14', C.SEGMENTS['IND']['lost_share'], '-', '-', '% of packs owed',
          'Team, illustrative: an industrial buyer short after the horizon buys elsewhere.'),
-        ('Grid lost share at day 74', C.SEGMENTS['GRID']['lost_share'], '-', '-', '% of packs owed',
+        ('Grid lost share at day 14', C.SEGMENTS['GRID']['lost_share'], '-', '-', '% of packs owed',
          'Team, illustrative: project batches slip rather than cancel.'),
-        ('Carry-over days after day 74', C.CARRY_DAYS, '-', '-', 'days',
+        ('Carry-over days after day 14', C.CARRY_DAYS, '-', '-', 'days',
          'Derived from source: next supply is the day-80 shipment, built and delivered by day 82.'),
         ('EV strategic weight (tier 3)', C.SEGMENTS['EV']['strategic_weight'], 0, 500, '$/pack, not money',
          'Governance input owned by Supply Planning with Sales. Default 0 (no value given yet). '

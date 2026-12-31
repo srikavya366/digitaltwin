@@ -4,9 +4,11 @@ Source data   : Moetz, Quetschlich & Otto (2020), Mendeley Data, CC BY 4.0,
                 doi.org/10.17632/pr3sdy5vp3.1  -- unchanged.
 Extension layer: team assumptions, labelled illustrative, every one with a rationale.
 One period = one day (20-day ocean transit sits inside the normal 20-45 day range).
+Horizon days are numbered 1..14. The source numbers the same window 61..74; every
+day here is that number minus 60, so the data still reconciles to the published set.
 """
 
-HORIZON = list(range(61, 75))          # days 61..74
+HORIZON = list(range(1, 15))           # days 1..14  (source days 61..74)
 FIRST, LAST = HORIZON[0], HORIZON[-1]
 
 # ---------------------------------------------------------------- source data
@@ -15,10 +17,10 @@ BOM = {'C1': 10, 'C2': 6, 'C3': 4}      # units per battery pack
 
 # component arrivals at the ABC plant: (day, {component: units})
 COMPONENT_ARRIVALS = {
-    61: {'C1': 930,  'C2': 558,  'C3': 372},    # opening stock  ->  93 packs
-    66: {'C1': 9470, 'C2': 5682, 'C3': 3788},   # sailed day 46  -> 947 packs
-    73: {'C1': 4220, 'C2': 2532, 'C3': 1688},   # sailed day 53  -> 422 packs
-    80: {'C1': 4240, 'C2': 2544, 'C3': 1696},   # sailed day 60  -> after horizon
+     1: {'C1': 930,  'C2': 558,  'C3': 372},    # opening stock   ->  93 packs
+     6: {'C1': 9470, 'C2': 5682, 'C3': 3788},   # sailed 20d back -> 947 packs
+    13: {'C1': 4220, 'C2': 2532, 'C3': 1688},   # sailed 20d back -> 422 packs
+    20: {'C1': 4240, 'C2': 2544, 'C3': 1696},   # after horizon, cannot help
 }
 
 BUILD_CAPACITY = 294                    # packs per day, source capacity_at_arc
@@ -27,11 +29,11 @@ LEAD_STORE_TO_CUSTOMER = 1
 LEAD_BUILD_TO_CUSTOMER = LEAD_BUILD_TO_STORE + LEAD_STORE_TO_CUSTOMER
 
 # finished packs already in the pipeline: day they reach the customer
-FINISHED_PIPELINE = {61: 52 + 200, 62: 159}
+FINISHED_PIPELINE = {1: 52 + 200, 2: 159}
 
 # EV demand, straight from the source demand + BOM tables
-EV_DEMAND = {61: 52, 62: 293, 63: 159, 64: 709, 65: 76, 66: 64, 67: 384,
-             68: 59, 69: 275, 70: 182, 71: 68, 72: 274, 73: 357, 74: 51}
+EV_DEMAND = {1: 52, 2: 293, 3: 159, 4: 709, 5: 76, 6: 64, 7: 384,
+             8: 59, 9: 275, 10: 182, 11: 68, 12: 274, 13: 357, 14: 51}
 
 # ------------------------------------------------------- extension layer
 PACK_KWH = 60.0
@@ -44,7 +46,7 @@ SEGMENTS = {
         penalty_pct_per_day=0.0050,     # line-stop exposure, just-in-sequence
         tier1_minimum=1000,             # ring-fenced platform commitment, packs
         strategic_weight=0.0,           # governance weight per pack, NOT money (see below)
-        lost_share=0.25,                # share of packs still open at day 74 that are lost
+        lost_share=0.25,                # share of packs still open at day 14 that are lost
         why='Traction pack for a BEV platform, delivered just-in-sequence.',
     ),
     'IND': dict(
@@ -74,7 +76,7 @@ SEGMENTS = {
 #   IND     = 20% of EV horizon volume, spread evenly across the 14 days
 #   GRID    = 12% of EV horizon volume, delivered in two project batches
 IND_SHARE, GRID_SHARE = 0.20, 0.12
-GRID_BATCH_DAYS = [68, 74]
+GRID_BATCH_DAYS = [8, 14]
 
 # Contract tiers (Industry Partner, 13 Nov): 1 hard, 2 soft contractual,
 # 3 strategic, 4 commercial. Tier 1 = tier1_minimum (escalated, never relaxed).
@@ -85,13 +87,13 @@ GRID_BATCH_DAYS = [68, 74]
 # the team has not been given a value; the sensitivity run shows where it bites.
 # Tier 4 = contribution, penalties and recovery cost in the objective.
 
-# End of horizon. Packs still owed on day 74 do not vanish. Each segment loses
+# End of horizon. Packs still owed on day 14 do not vanish. Each segment loses
 # lost_share of them outright (contribution forgone); the rest are carried to
-# the next supply, the day-80 shipment, built and delivered by day 82, so they
+# the next supply, the day-20 shipment, built and delivered by day 22, so they
 # pay CARRY_DAYS more days of delay penalty. Without this, shorting a customer
 # late in the horizon would look almost free.
 TERMINAL_VALUATION = True
-CARRY_DAYS = 8                  # day 74 -> day 82 (day-80 receipts + 2 days)
+CARRY_DAYS = 8                  # day 14 -> day 22 (day-20 receipts + 2 days)
 
 ESCALATION_PENALTY = 50_000.0   # per pack of tier-1 shortfall: forces escalation,
                                 # never a quiet relaxation of the commitment

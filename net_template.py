@@ -19,9 +19,9 @@ TITLE = Font(name='Arial', size=13, bold=True)
 BOLD = Font(name='Arial', size=10, bold=True)
 th = Side(style='thin', color='BFBFBF'); BOX = Border(left=th, right=th, top=th, bottom=th)
 
-EV_DEMAND = {61: 52, 62: 293, 63: 159, 64: 709, 65: 76, 66: 64, 67: 384,
-             68: 59, 69: 275, 70: 182, 71: 68, 72: 274, 73: 357, 74: 51}
-DAYS = list(range(61, 75))
+EV_DEMAND = {1: 52, 2: 293, 3: 159, 4: 709, 5: 76, 6: 64, 7: 384,
+             8: 59, 9: 275, 10: 182, 11: 68, 12: 274, 13: 357, 14: 51}
+DAYS = list(range(1, 15))
 
 
 def sheet(wb, name, headers, rows, widths, note=None):
@@ -100,7 +100,7 @@ def write(path):
         if f: c.font = f
 
     sheet(wb, 'Settings', ['Setting', 'Value'], [
-        ['Horizon first day', 61], ['Horizon last day', 74],
+        ['Horizon first day', 1], ['Horizon last day', 14],
         ['Escalation penalty per unit', 50000], ['Currency', 'USD'],
         ['Carry-over days after horizon', 8]],
         [34, 16])
@@ -144,14 +144,14 @@ def write(path):
            ['EV', 'PACK', 52]], [14, 14, 14])
 
     rec = []
-    for day, mult in ((66, (9470, 5682, 3788)), (73, (4220, 2532, 1688)),
-                      (80, (4240, 2544, 1696))):
+    for day, mult in ((6, (9470, 5682, 3788)), (13, (4220, 2532, 1688)),
+                      (20, (4240, 2544, 1696))):
         for comp, q in zip(('C1', 'C2', 'C3'), mult):
             rec.append(['PLANT', comp, day, q])
-    rec += [['EV', 'PACK', 61, 200], ['EV', 'PACK', 62, 159]]
+    rec += [['EV', 'PACK', 1, 200], ['EV', 'PACK', 2, 159]]
     sheet(wb, 'Scheduled receipts', ['Node', 'Material', 'Day', 'Quantity'], rec,
           [14, 14, 10, 14],
-          note='Confirmed arrivals. The day-80 rows land after the horizon and cannot help: that is the point.')
+          note='Confirmed arrivals. The day-20 rows land after the horizon and cannot help: that is the point.')
 
     # ring-fenced EV platform commitment: the first 1,000 packs of the horizon
     # (52 + 293 + 159 + 496) are tier 1, matching tier1_minimum in config.py
@@ -171,8 +171,8 @@ def write(path):
     per, rem = 601 // 14, 601 % 14
     for i, d in enumerate(DAYS):
         dem.append(['IND', 'PACK', d, per + (1 if i < rem else 0), 3, *IND])
-    dem.append(['GRID', 'PACK', 68, 180, 4, *GRID])
-    dem.append(['GRID', 'PACK', 74, 180, 4, *GRID])
+    dem.append(['GRID', 'PACK', 8, 180, 4, *GRID])
+    dem.append(['GRID', 'PACK', 14, 180, 4, *GRID])
     sheet(wb, 'Demand', ['Customer node', 'Material', 'Day', 'Quantity', 'Tier',
                          'Price per unit', 'Variable cost per unit',
                          'Penalty per unit per day', 'Lost share if unmet at end',

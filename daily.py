@@ -16,7 +16,7 @@ import config as C, engine, forecast
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, 'data')
-HOR = C.HORIZON                   # day numbers the engine speaks: 61..74
+HOR = C.HORIZON                   # day numbers the engine speaks: 1..14
 LOOKBACK_LEADTIME = 120
 
 
@@ -41,7 +41,7 @@ def _latest_on_or_before(rows, as_of, date_key, group_keys):
 def build_inputs(as_of, lead_quantile='p50', demand_case='point'):
     """Assemble the twin's inputs for a planning run made on `as_of`.
 
-    Horizon day 61 is as_of + 1, through day 74 = as_of + 14.
+    Horizon day 1 is as_of + 1, through day 14 = as_of + 14.
     """
     day_of = {HOR[i]: as_of + dt.timedelta(days=i + 1) for i in range(len(HOR))}
     date_to_day = {v: k for k, v in day_of.items()}
